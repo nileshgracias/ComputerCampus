@@ -318,3 +318,34 @@ Sieben Grundprinzipien: Privacy by Design, Privacy by Default, Need-to-know, Lea
 | Gast | – | – | – | – | – | – |
 
 S = aufgabenbezogener Zugriff, E = gesondert autorisierter Zugriff, – = kein regulärer Zugriff. KD Konten/Stammdaten, SP Spielprofil, LF Lernfortschritte, LB Leistungsbewertungen, NA Nachteilsausgleich, SD System-/Sicherheitsdaten. Maximal vorgesehene reguläre Zugriffsmöglichkeiten, keine pauschalen Lese-/Schreibrechte; Schüler/private Lernende nur eigene personenbezogene Daten und vorgesehene Ergebnisse, freigegebene fremde Spielprofile getrennt. Keine automatische pädagogische Dateneinsicht durch administrative Hierarchie. Vertretungen wenden bestehende Maßnahmen ohne unnötige Offenlegung an. Keine medizinischen Diagnosen, Gutachten, Therapieberichte, Medikamentenlisten oder medizinischen Begründungen erheben. Mehrschul-Lehrkräfte wechseln autorisierte Arbeitsbereiche ohne Datenvermischung; schulübergreifende Materialien ohne unzulässige personenbezogene Weitergabe. Ausnahmezugriff: Zweck und Umfang dokumentieren, zunächst anonymisierte/fiktive Daten, Erforderlichkeit und Rechtsgrundlage prüfen, ausdrückliche Autorisierung möglichst Vier-Augen-Prinzip, zeitlich und sachlich begrenzt möglichst lesend, automatischer Entzug und Protokollierung. D-008 unverändert: nur fiktive Testdaten in Entwicklung, keine realen Schülerdaten in KI-Prompts oder GitHub. Auswertungen: Lehrkraft zuständige SuS; Fachschaftsleitung/Schulleitung vorrangig anonymisierte fach-/schulbezogene Auswertungen; Schulträger notwendige technische/statistische Daten; Entwickler technische Fehlerberichte ohne reale Schülerdaten; Redakteure anonymisierte Qualitätsinformationen; Mitschüler freigegebene Spielinformationen unter Alias. Schutz vor Reidentifikation insbesondere bei kleinen Gruppen; Exporte ausdrücklich autorisiert und datensparsam. AK-02 regelt Zugriff, AK-16 Rechtsgrundlagen, Verantwortlichkeiten, Verschlüsselung, Löschkonzept, TOM, Betroffenenrechte, DSFA und Sicherheitsmaßnahmen. Katalog bei Bedarf erweiterbar mit gesonderter fachlicher Freigabe. Technische Detailkriterien und abschließende datenschutzrechtliche Prüfung offen. Keine technische Arbeits- oder Produktivfreigabe.
+
+## AK-02-007 – Berechtigungsvergabe, Änderungen und Entzug (D-035, fachlich freigegeben)
+- PERM-01: Rollenabhängige Standardberechtigungen
+- PERM-02: Individuelle zusätzliche Berechtigungen
+- PERM-03: Gesonderte Vergabebefugnisse
+- PERM-04: Organisations- und zuständigkeitsbezogene Berechtigungsvergabe
+- PERM-05: Verhinderung eigenmächtiger Rechteerweiterungen
+- PERM-06: Vorrang verbindlicher Zugriffsbeschränkungen
+- PERM-07: Klassifizierung von Berechtigungsänderungen nach Sicherheitsstufen
+- PERM-08: Digitaler Berechtigungsassistent
+- PERM-09: Antragssystem für zusätzliche Berechtigungen
+- PERM-10: Rollenabhängige Genehmigungsverfahren
+- PERM-11: Verbindliches Vier-Augen-Prinzip bei sicherheitskritischen Berechtigungen
+- PERM-12: Begründungspflicht bei erweiterten und sicherheitskritischen Berechtigungen
+- PERM-13: Zeitlich begrenzte Berechtigungsvergabe
+- PERM-14: Berechtigungsvergabe bis zum Widerruf
+- PERM-15: Automatischer Entzug abgelaufener Berechtigungen
+- PERM-16: Manueller Entzug durch autorisierte Personen
+- PERM-17: Überprüfung der Berechtigungen bei Zuständigkeitsänderungen
+- PERM-18: Unverzügliche Sicherheitssperren
+- PERM-19: Berücksichtigung von Rechteänderungen in laufenden Benutzersitzungen
+- PERM-20: Regelmäßige Rezertifizierung bestehender Berechtigungen
+- PERM-21: Konfigurierbare Prüfintervalle und Erinnerungen
+- PERM-22: Zentrale Übersicht über Berechtigungen und Anträge
+- PERM-23: Benachrichtigung bei Vergabe, Änderung und Entzug
+- PERM-24: Nachvollziehbare Historie der Berechtigungsänderungen
+- PERM-25: Sichere Gültigkeits- und Widerrufsregeln im Offlinebetrieb
+
+Hybrides Modell: Rollenstandardrechte plus autorisierte individuelle Rechte, gebunden an Organisation, Zuständigkeit, Datenschutz, Gültigkeit und vorrangige Zugriffssperren; Prüfung bei jedem geschützten Zugriff. Keine Selbstberechtigung. Besitz eines Rechts begründet keine Vergabebefugnis. Systemadministrator vergibt autorisierte plattformbezogene/technische Rechte; Schuladministrator schulbezogene organisatorische Rechte; Fachschaftsleitung autorisierte fachbezogene Rechte; Lehrkraft zulässige gruppenbezogene Rechte, jeweils nur mit ausdrücklicher Vergabebefugnis. Entwickler, Redakteure, Schüler, private Lernende und Gäste keine reguläre Vergabebefugnis.
+
+Sicherheitsstufe 1: direkte autorisierte Vergabe, z.B. Lernstationsfreischaltung, Gruppenzuordnung, reguläre kurzfristige Vertretung. Stufe 2: ausdrückliche Genehmigung und dokumentierte Begründung, z.B. zusätzliche Bewertungsrechte, dauerhafte Gruppenübernahme, erweiterte personenbezogene Exportrechte. Stufe 3: verbindliches Vier-Augen-Prinzip mit zwei unabhängig autorisierten Personen und Begründung, z.B. Schul-/Systemadministratorrechte, besonders geschützter Ausnahmezugriff, zentrale Vergabebefugnisse. Aktivierung erst nach erforderlichen Genehmigungen; Antragsteller genehmigen eigene Anträge nicht. Eigenständig arbeitende Lehrkräfte können reguläre pädagogische Tätigkeiten ohne zweite Person ausüben; keine Selbstgenehmigung kritischer Rechte. Assistent mit Person, Recht, Geltungsbereich, Sicherheitsstufe, Gültigkeit und Begründung; Übersicht mit aktiven, ausstehenden, abgelaufenen und entzogenen Rechten; Anträge einschließlich abgelehnter/zurückgezogener innerhalb Aufbewahrungsfristen nachvollziehbar. Ablauf automatisch, manueller Entzug sofort durch Autorisierte, Zuständigkeitsänderung löst Prüfung aus, Sicherheitsvorfall unverzügliche Sperrung; rechtmäßig erstellte Eintragungen und historische Bewertungen bleiben erhalten. Laufende Sitzungen berücksichtigen Rechteentzug; getrennte Offlinegeräte benötigen gesonderte Gültigkeits-/Synchronisationsregeln. Vorgeschlagene konfigurierbare Prüfintervalle: Systemadministratoren vierteljährlich, Schuladministratoren halbjährlich, Fachschaftsleitungen und Lehrkräfte/Gruppenzuordnungen zum Schuljahreswechsel, Sonderrechte halbjährlich oder bei Fristablauf, Vertretungen automatisch bei Ende. Initiale Plattformadministration, sichere Wiederherstellung administrativer Zugänge, konkrete Offline-Sicherheitsmechanismen und technische Abnahmekriterien offen. Protokollierungsdetails AK-02-008. Keine technische Arbeits- oder Produktivfreigabe.
