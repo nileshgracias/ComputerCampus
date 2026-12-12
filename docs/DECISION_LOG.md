@@ -47,3 +47,5 @@
 
 
 D-031 (12.12.2026, Nilesh, freigegeben): Technische Arbeitsfreigabe für die Nachprüfung und Nachbesserung von WO-003 gemäß vorbereitetem Arbeitsauftrag: doppelte/widersprüchliche Ergebnisse, verbindliche Browsermatrix, weitere Auswertungsprüfungen (fehlende/beschädigte/unvollständige Berichte, ungültige Konfigurationen, nicht registrierte Tests, Pflichtprüfungen, Zusammenführung und Manifestintegrität), Selbsttests, vollständige CI und ergänzter Übergabebericht. Ausschließlich work/wo-003, fiktive Testdaten, keine Anwendungsänderungen, kein WO-004, keine Repository-Einstellungsänderungen, keine Integration, kein Merge und keine Produktivsetzung. Abschließende Abnahme bleibt offen.
+
+- D-032 (12.12.2026, Nilesh): AK-02-004 fachlich freigegeben einschließlich USR-01 bis USR-32, verbindlichem Alias, pädagogischem Infotext, Klarname- und Jugendschutzprüfung sowie ergänzenden Verwaltungsregeln gemäß REQUIREMENTS.md. Keine technische Arbeits- oder Produktivfreigabe.
