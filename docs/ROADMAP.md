@@ -1,0 +1,2 @@
+# Roadmap – Entwurf
+M-00 Dokumentationsgrundlage und Übergabe. Danach Anforderungsdefinition AK-01 bis AK-20 und parallel freigegebene technische Bestandsaufnahme; Architektur und Machbarkeitsprüfung; freigegebene Implementierung, unabhängige QS, Abnahme und gesonderte Produktivfreigabe. Bestehende Spiele erhalten und integrieren; weitere Lernwelten und Operation Geheimcode später. Keine verbindlichen Termine oder Technologieauswahl.
