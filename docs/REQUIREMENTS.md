@@ -148,3 +148,24 @@ Die Produktzuordnung ist keine konkrete Datenzugriffsberechtigung. Local bezeich
 Sicherheitsgrundsätze: minimale Berechtigungen; Datentrennung zwischen Schulen; Entwickler und Redakteure ohne automatischen Zugriff auf personenbezogene Schülerdaten; organisationsbezogene Rollen auch bei Tätigkeit an mehreren Schulen; Nutzung durch einzelne Lehrkräfte ohne Schuladministrator oder Fachschaftsleitung ermöglichen; keine eigenmächtige administrative Rechtevergabe.
 
 Alle neun Rollen konzeptionell berücksichtigen; technische Einführungsreihenfolge und konkrete Rechte, Akzeptanzkriterien sowie Implementierungsfreigabe bleiben offen. D-008 gilt weiterhin.
+
+### AK-02-002 – Rollen- und Berechtigungsmatrix
+Status: fachliches Konzept freigegeben (D-025); detaillierte Einzelrechte und technische Akzeptanzkriterien offen.
+
+Hybrides Berechtigungssystem: rollenbasierte Rechte (RBAC), individuelle Berechtigungen und abgegrenzte Zuständigkeitsbereiche. Berechtigungsarten: Anzeigen, Erstellen, Bearbeiten, Löschen, Archivieren, Exportieren, Importieren, Prüfen, Freigeben, Veröffentlichen, Verwalten, Berechtigungen vergeben. Prüfung, Freigabe und Veröffentlichung getrennt behandeln.
+
+Konzeptionelle Matrix: V = Verwaltung, E = eingeschränkt, – = kein Zugriff. Alle Rechte gelten nur im zugewiesenen Zuständigkeitsbereich; keine pauschalen Datenzugriffsrechte.
+
+| Rolle | Gesamtplattform | Schulverwaltung | Lehrkräfteverwaltung | Lerngruppen | Lernangebote | Lernfortschritte/Bewertungen | Lehrpläne | Softwareentwicklung | Inhaltsverwaltung | Lokaler Betrieb | Produktivfreigaben |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Systemadministrator | V | V | V | – | – | – | – | – | V | V | V |
+| Entwickler | E | – | – | – | – | – | – | V | E | – | E |
+| Redakteur | – | – | – | – | – | – | – | – | V | – | – |
+| Schuladministrator | – | V | V | V | – | – | E | – | – | V | – |
+| Fachschaftsleitung | – | – | – | E | E | – | V | – | E | – | – |
+| Lehrkraft | – | – | – | V | V | V | V | – | – | E | – |
+| Schülerin/Schüler | – | – | – | – | E | E | – | – | – | – | – |
+| Privater Lernender | – | – | – | – | E | E | – | – | – | – | – |
+| Gast | – | – | – | – | E | – | – | – | – | – | – |
+
+Matrix beschreibt Verwaltungsfunktionen, nicht die bereits in AK-02-001 vorgesehene Nutzung/Vorschau von Game. Produktivfreigaben erfordern weiterhin ausdrückliche Zustimmung von Nilesh; Matrix ersetzt diese nicht. Autorisierte Administratoren können Einzelrechte vergeben und entziehen; keine Umgehung von Datenschutzgrenzen, keine Selbstprivilegierung, ausdrückliche Sperren haben Vorrang. Schutzbereiche: personenbezogene Schülerdaten nur ausdrücklich Berechtigte; Bewertungen nur zuständige Lehrkräfte und ausdrücklich Autorisierte; historische Dokumentation keine unkontrollierten Änderungen; Nachteilsausgleich nur bei pädagogischer Zuständigkeit; Systemadministration kein automatischer Zugriff auf pädagogische Daten; Produktivsetzung gesonderte Freigabe; Berechtigungsänderungen nachvollziehbar protokollieren. D-008 gilt weiterhin. Keine Implementierungsfreigabe.
