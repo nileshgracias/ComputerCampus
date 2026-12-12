@@ -30,3 +30,5 @@ D-033: AK-02-005 fachlich freigegeben (COL-01–20). AK-02: 5/8 Planungspunkte =
 D-034: AK-02-006 fachlich freigegeben (PRIV-01–25), bei Bedarf erweiterbar. AK-02: 6/8 Planungspunkte = 75 %. Nächster Punkt AK-02-007 – Berechtigungsvergabe, Änderungen und Entzug. Keine weitere technische Freigabe.
 
 D-035: AK-02-007 fachlich freigegeben (PERM-01–25). AK-02: 7/8 Planungspunkte = 87,5 %. Nächster Punkt AK-02-008 – Protokollierung und Nachvollziehbarkeit. Keine weitere technische Freigabe.
+
+D-036: AK-02-008 fachlich freigegeben mit Nutzerergänzung Datenschutzerklärung (LOG-01–34, Konkretisierung zur Abschlussprüfung). Alle acht Planungspunkte bearbeitet; AK-02 Gesamtfreigabe nach Abschlussprüfung noch offen. Zukunftsfeature moderiertes Schülerfeedback vorgemerkt. Keine weitere technische Freigabe.
