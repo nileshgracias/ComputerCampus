@@ -33,3 +33,5 @@
 - D-022 (12.12.2026, Nilesh, freigegeben): Zwölf Qualitätsziele QZ-01 bis QZ-12, fünf Entwicklungsgrundsätze und Prüf-/Abnahmeprozess gemäß AK-01-006 bestätigt. Alle sechs Planungspunkte AK-01 einzeln freigegeben; abschließende Bereichsfreigabe steht aus. Keine Implementierungsfreigabe.
 
 - D-023 (12.12.2026, Nilesh, freigegeben): Abschließende fachliche Freigabe des gesamten Anforderungsbereichs AK-01 einschließlich AK-01-001 bis AK-01-006 gemäß D-018 bis D-022. Keine technische Implementierungsfreigabe oder Produktivfreigabe. Technische Detailanforderungen und Akzeptanzkriterien in nachfolgenden Bereichen bleiben offen.
+
+- D-024 (12.12.2026, Nilesh, freigegeben): Neun Benutzerrollen, Produktzuordnung, Mehrfachrollen, Organisationsstruktur und sechs Sicherheitsgrundsätze gemäß AK-02-001 bestätigt. Konkrete Rechte und technische Einführungsreihenfolge offen. Keine Implementierungsfreigabe.
