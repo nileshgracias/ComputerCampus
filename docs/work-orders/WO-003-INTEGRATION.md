@@ -1,5 +1,5 @@
 # Integrationsauftrag WO-002 / WO-003
-Status: vorbereitet, NICHT arbeitsfreigegeben. Grundlage D-028–031, D-039; aktuelle Entscheidungen auf main lesen und erhalten.
+Status: technisch arbeitsfreigegeben gemäß D-040. Grundlage D-028–031, D-039; aktuelle Entscheidungen auf main lesen und erhalten.
 ## Auftrag
 Nach ausdrücklicher technischer Arbeitsfreigabe separaten Integrationsbranch auf aktuellem main erstellen. WO-002 und WO-003 (geprüfter Stand 4538503) kontrolliert integrieren, Konflikte dokumentieren; keine Änderungen an Anwendungsdateien. WO-004 bleibt gesondert freizugeben.
 ## Prüfwerkzeuge
@@ -11,4 +11,6 @@ Nach ausdrücklicher technischer Arbeitsfreigabe separaten Integrationsbranch au
 ## Abnahme
 Alle bisherigen Pflichtprüfungen erhalten, Änderungen nachvollziehbar. Vollständige Chromium/Firefox/WebKit CI, Selbsttests und Negativnachweise. Lizenzprüfungen nach WO-002 Integration prüfen; bekannte B-08/R-01 und neue nicht erfüllte Kriterien bleiben rot. Übergabe mit Commit-SHAs, CI-ID, tatsächlichen Ergebnissen, Rohberichten, Abweichungen und offenen Punkten. Kim prüft unabhängig. Nur synthetische Daten D-008.
 ## Grenzen
-Kein WO-004, keine Anwendungsänderung, kein Merge nach main, keine Produktivsetzung, keine Repository-Einstellungsänderung. Branch-Schutz und gepinnte Actions gesondert gemäß D-028. Keine Arbeitsfreigabe durch dieses Dokument.
+Kein WO-004, keine Anwendungsänderung, kein Merge nach main, keine Produktivsetzung, keine Repository-Einstellungsänderung. Branch-Schutz und gepinnte Actions gesondert gemäß D-028. Arbeitsfreigabe ausschließlich gemäß D-040.
+
+D-040 (12.12.2026, Nilesh): Technische Arbeitsfreigabe ausschließlich für Integration WO-002/WO-003 gemäß D-039 und WO-003-INTEGRATION.md auf separatem Integrationsbranch. Keine Freigabe WO-004, keine Anwendungsänderung, kein Merge nach main, keine Produktivsetzung, keine Repository-Einstellungsänderung. Übergabe an Kim zur unabhängigen Prüfung.
