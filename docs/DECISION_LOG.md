@@ -51,3 +51,5 @@ D-031 (12.12.2026, Nilesh, freigegeben): Technische Arbeitsfreigabe für die Nac
 - D-032 (12.12.2026, Nilesh): AK-02-004 fachlich freigegeben einschließlich USR-01 bis USR-32, verbindlichem Alias, pädagogischem Infotext, Klarname- und Jugendschutzprüfung sowie ergänzenden Verwaltungsregeln gemäß REQUIREMENTS.md. Keine technische Arbeits- oder Produktivfreigabe.
 
 - D-033 (12.12.2026, Nilesh): AK-02-005 fachlich freigegeben einschließlich COL-01 bis COL-20, gruppenbezogener Standardmatrix, Vertretungsassistent, befristeter Rechte, dauerhafter Übergabe und Konfliktbehandlung gemäß REQUIREMENTS.md. Keine technische Arbeits- oder Produktivfreigabe.
+
+- D-034 (12.12.2026, Nilesh): AK-02-006 fachlich freigegeben einschließlich PRIV-01 bis PRIV-25, Schutzklassen, Datentrennung, Zugriffsmatrix und Ausnahmezugriffsverfahren gemäß REQUIREMENTS.md. Anforderungen bei Bedarf ergänzbar und gesondert freizugeben. Keine abschließende datenschutzrechtliche Prüfung, technische Arbeits- oder Produktivfreigabe.
