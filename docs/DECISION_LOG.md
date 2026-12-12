@@ -88,3 +88,18 @@ Nilesh erteilt die fachliche Freigabe WO004-01 bis WO004-10:
 - WO004-09: Keine Verschlechterung bestehender Funktionen.
 - WO004-10: Keine neuen schwerwiegenden Barrierefreiheitsverstöße.
 Gezielte lokale CSS-Korrektur in games/index.html; R-01 und R-02 bleiben getrennt. Umsetzung erst nach unabhängiger Prüfung und Abnahme der Integration sowie gesonderter technischer Arbeitsfreigabe. Keine technische Arbeits-, Merge- oder Produktivfreigabe.
+
+
+## D-044 – Fachliche Freigabe R-01 (12.12.2026)
+Nilesh erteilt die fachliche Freigabe:
+- R01-01: Jede geschützte Lernstation besitzt eine verbindliche Zugriffskontrolle.
+- R01-02: Direkte URL-Eingabe darf eine Sperre nicht umgehen.
+- R01-03: Freischaltung durch erfolgreich absolvierte Challenges.
+- R01-04: Individuelle Freischaltung durch Lehrkräfte.
+- R01-05: Freischaltung ganzer Lerngruppen durch Lehrkräfte.
+- R01-06: Individuelle Lernpfade und Differenzierung berücksichtigen.
+- R01-07: Freischaltungen benutzerbezogen speichern.
+- R01-08: Änderungen am lokalen Browserspeicher dürfen keine autorisierten Freischaltungen vortäuschen.
+- R01-09: Online-, Offline- und Schulnetzwerkbetrieb berücksichtigen.
+- R01-10: Bisherige R-01-Pflichtprüfungen erhalten und um Sicherheitsprüfungen ergänzen.
+Phase A: clientseitige Prüfung gegen versehentlichen Direktzugriff, keine belastbare Sicherheitsgrenze. Phase B: verbindliche Autorisierung durch Backend bzw. lokalen Schulserver, vollständig getrennten Offline-Betrieb und dessen Schutzgrenzen gesondert definieren. R-01-Sicherheitsprüfungen erst bei Nachweis der jeweils geforderten Sicherheit bestanden. AK-02 und D-029 bleiben verbindlich. Keine technische Arbeits-, Merge- oder Produktivfreigabe.
