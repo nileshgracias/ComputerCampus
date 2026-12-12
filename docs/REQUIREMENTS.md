@@ -22,7 +22,7 @@ Noch keine vollständige Bereichsfreigabe. Bestehende Einzelentscheidungen siehe
 - AK-20: Qualitätssicherung, Abnahme und Freigabe
 
 ## Freigegebene übergreifende Entwicklungsstrategie
-D-006: Campuswelt zuerst, Referenzgebäude Maus & Tastatur, modularer Baukasten und parallele Gebäudeentwicklung. Backend-Architektur, Datenmodell und Schnittstellen früh berücksichtigen. Detailanforderungen und Akzeptanzkriterien bleiben offen; keine Implementierungsfreigabe.
+D-015 (ersetzt Reihenfolge D-006): Mini-Campus mit Referenzgebäude Maus & Tastatur, zweites Referenzgebäude, modularer Baukasten, vollständige Außenwelt und parallele Gebäudeentwicklung. Backend-Architektur, Datenmodell und Schnittstellen früh berücksichtigen. Detailanforderungen und Akzeptanzkriterien bleiben offen; keine Implementierungsfreigabe.
 
 ## AK-16 – Datenschutz und Informationssicherheit (Teilfreigabe)
 ### AK-16-001 – Ausschließlich fiktive Testdaten
@@ -42,3 +42,6 @@ Detailanforderungen, Akzeptanzkriterien und vollständige Bereichsfreigaben folg
 
 ## Ergänzung Belohnungssysteme (D-012)
 - AK-07 / AK-09: ComputerCampus stellt zusätzliche optionale Belohnungssysteme bereit, die Lehrkräfte aktivieren können. Lehrkräfte können eigene Belohnungssysteme und aufgabenbezogene Bedingungen einpflegen, auch für reale Belohnungen. Fachliche Grundsatzentscheidung freigegeben; konkrete Systeme, Berechtigungen, Ausgabeverfahren und Akzeptanzkriterien noch abzustimmen. D-008 gilt weiterhin. Keine Implementierungsfreigabe.
+
+## Konzeptionelle Leitlinien D-014
+Siehe docs/reviews/WO-001-KIM.md für alle neun Vorschläge einschließlich Vorbehalten. AK-17 versionierte Modulschnittstelle; AK-18 WCAG 2.2 AA als technisches Ziel und Vergleich 3D/2,5D; AK-20 automatisierte Pflichtprüfungen mit Freigabesperre, unabhängige QS und manuelle Abnahme. Detailanforderungen bleiben offen.
