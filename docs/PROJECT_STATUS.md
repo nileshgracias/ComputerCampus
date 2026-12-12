@@ -1,9 +1,11 @@
 # Projektstatus – 12.12.2026
 Phase: M-00 / Anforderungsdefinition und Vorbereitung Stabilisierung.
 Ausgangscommit: dec3fbaf211bc92749d2b4ad0c30edc3346861af. Vier Lernspiele; Maus und Touchpad angepasst, Tastatur und Tipp-Rennen nicht vollständig integriert. Kein Backend im Ausgangsstand.
-Anforderungskatalog Entwurf 0.1: 0/20 Bereiche vollständig freigegeben. Einzelentscheidungen D-008 bis D-020 beachten.
+Anforderungskatalog Entwurf 0.1: 0/20 Bereiche vollständig freigegeben. Einzelentscheidungen D-008 bis D-021 beachten.
 WO-001 fachlich abgenommen (D-013), audit/wo-001 @ f7b98ce; unabhängige Dokumenten-/Codeprüfung siehe docs/reviews/WO-001-KIM.md. Keine unabhängige Browserwiederholung oder technische Anwendungsabnahme. Auditbranch nicht gemergt.
 P-CL-001 bis P-CL-009 konzeptionell mit Vorbehalten übernommen (D-014). D-015 ersetzt Reihenfolge von D-006.
 WO-002 und WO-003 arbeitsfreigegeben (D-017), Bearbeitung durch Claude laut Nilesh gestartet. WO-004 vorbereitet, nicht arbeitsfreigegeben. Nächste Schritte: Bearbeitung WO-002/003 und AK-01. Keine Anwendungsquellcodeänderungen, kein Merge, keine Produktivsetzung freigegeben.
 
 AK-01: Übergeordnetes Projektziel (D-018) und fachliche Ausrichtung (D-019) freigegeben; Zielgruppen (D-020) ebenfalls freigegeben; Produktumfang und Qualitätsziele offen.
+
+AK-01: Produktumfang und jahrgangsstufenbezogene Entwicklungsstrategie freigegeben (D-021). Zunächst Informatik Jahrgangsstufe 5 NRW; Erweiterung nach erfolgreicher Abnahme. Grundlegende Qualitätsziele noch offen.
