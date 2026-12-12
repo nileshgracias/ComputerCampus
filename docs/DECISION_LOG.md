@@ -73,3 +73,18 @@ D-040 (12.12.2026, Nilesh): Technische Arbeitsfreigabe ausschließlich für Inte
 
 D-041 (12.12.2026, Nilesh): Fachliche Planungsfreigabe R-02: native Browser-/Betriebssystem-Doppelklickerkennung als Ziel, 450 ms nur Testwert, kein individuelles spielinternes Doppelklickintervall als Nachteilsausgleich, ggf. zusätzliche Bearbeitungszeit; falscher Doppelklick kein Treffer, erneuter Versuch möglich; Standardzeiten 10 s/8 min unverändert, Pflichtprüfungen Maus/Touchpad. Technische Machbarkeit und unterschiedliche Systemeinstellungen prüfen.
 D-042 (12.12.2026, Nilesh): Fachliche Planungsfreigabe CI-Härtung: Entwicklung/Integration/main/Veröffentlichung technisch trennen; geschütztes main, verbindliche Prüfungen, feste Action-SHAs, kontrollierte Abhängigkeitsupdates, Schutz der Prüfwerkzeuge und Referenzen; keine reguläre Umgehung roter Pflichtprüfungen, ausdrückliche Produktivfreigabe Nilesh. Konkrete GitHub-Konfiguration und Machbarkeit offen. Beide Entscheidungen ohne technische Arbeits-, Merge- oder Produktivfreigabe; unabhängige Integrationsprüfung ausstehend.
+
+
+## D-043 – Fachliche Freigabe WO-004 (12.12.2026)
+Nilesh erteilt die fachliche Freigabe WO004-01 bis WO004-10:
+- WO004-01: Gesperrte Lernstationen zeigen keinen sichtbaren Zugangslink.
+- WO004-02: Gesperrte Zugangslinks sind nicht über die Tastatur erreichbar.
+- WO004-03: Nach erfolgreicher Freischaltung erscheint der Zugangslink.
+- WO004-04: Nach der Freischaltung verschwindet der Sperrhinweis.
+- WO004-05: Bestehende Freischaltbedingungen bleiben unverändert.
+- WO004-06: Bestehende Spielstände bleiben erhalten.
+- WO004-07: Challenge- und Bewertungsregeln bleiben unverändert.
+- WO004-08: Alle 30 B-08-Prüfungen müssen bestehen.
+- WO004-09: Keine Verschlechterung bestehender Funktionen.
+- WO004-10: Keine neuen schwerwiegenden Barrierefreiheitsverstöße.
+Gezielte lokale CSS-Korrektur in games/index.html; R-01 und R-02 bleiben getrennt. Umsetzung erst nach unabhängiger Prüfung und Abnahme der Integration sowie gesonderter technischer Arbeitsfreigabe. Keine technische Arbeits-, Merge- oder Produktivfreigabe.
