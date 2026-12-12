@@ -20,3 +20,6 @@ Noch keine vollständige Bereichsfreigabe. Bestehende Einzelentscheidungen siehe
 - AK-18: Barrierefreiheit, Bedienbarkeit und Performance
 - AK-19: Systemverwaltung, Wartung und Lizenzierung
 - AK-20: Qualitätssicherung, Abnahme und Freigabe
+
+## Freigegebene übergreifende Entwicklungsstrategie
+D-006: Campuswelt zuerst, Referenzgebäude Maus & Tastatur, modularer Baukasten und parallele Gebäudeentwicklung. Backend-Architektur, Datenmodell und Schnittstellen früh berücksichtigen. Detailanforderungen und Akzeptanzkriterien bleiben offen; keine Implementierungsfreigabe.
