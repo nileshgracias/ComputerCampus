@@ -427,3 +427,7 @@ Zuordnung: AK-06 Klickbewertung/Tastatur-Challenge; AK-09/11 individuelle Freisc
 
 
 D-038 (12.12.2026, Nilesh): Abschließende fachliche Gesamtfreigabe AK-02 einschließlich aller Ergänzungen und QS-Korrekturen (D-037, LOG-31–34). Keine technische Arbeits-, Implementierungs-, Merge- oder Produktivfreigabe. Offene technische und rechtliche Detailprüfungen bleiben bestehen.
+
+
+D-041 (12.12.2026, Nilesh): Fachliche Planungsfreigabe R-02: native Browser-/Betriebssystem-Doppelklickerkennung als Ziel, 450 ms nur Testwert, kein individuelles spielinternes Doppelklickintervall als Nachteilsausgleich, ggf. zusätzliche Bearbeitungszeit; falscher Doppelklick kein Treffer, erneuter Versuch möglich; Standardzeiten 10 s/8 min unverändert, Pflichtprüfungen Maus/Touchpad. Technische Machbarkeit und unterschiedliche Systemeinstellungen prüfen.
+D-042 (12.12.2026, Nilesh): Fachliche Planungsfreigabe CI-Härtung: Entwicklung/Integration/main/Veröffentlichung technisch trennen; geschütztes main, verbindliche Prüfungen, feste Action-SHAs, kontrollierte Abhängigkeitsupdates, Schutz der Prüfwerkzeuge und Referenzen; keine reguläre Umgehung roter Pflichtprüfungen, ausdrückliche Produktivfreigabe Nilesh. Konkrete GitHub-Konfiguration und Machbarkeit offen. Beide Entscheidungen ohne technische Arbeits-, Merge- oder Produktivfreigabe; unabhängige Integrationsprüfung ausstehend.
