@@ -1,0 +1,133 @@
+# WO-003 – Automatisierte Qualitätssicherung. Keine Produktivsetzung, keine Schreibrechte.
+# Maßgeblich ist allein der Job "Gesamtstatus". Er ist nur grün, wenn Selbsttests, Manifestprüfung und die
+# Auswertung aller drei Browserberichte (verbindliche Matrix chromium/firefox/webkit) bestanden sind.
+name: QA
+
+on:
+  pull_request:
+  push:
+    branches: ['work/**', 'audit/**', 'integration/**', 'main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    name: Selbsttests und Manifestprüfung
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: qa
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # Referenzstände für den Manifestvergleich
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+      - run: npm ci
+      - name: Selbsttest Auswertung
+        run: node tools/selftest-summary.mjs
+      - name: Selbsttest Manifestprüfung
+        run: node tools/selftest-manifest.mjs
+      - name: Manifestprüfung (Schema, Testliste, Referenzvergleich)
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          refs=()
+          if [ "$EVENT_NAME" = "pull_request" ]; then refs+=("$PR_BASE"); fi
+          if [ "$EVENT_NAME" = "push" ] && [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then refs+=("$PUSH_BEFORE"); fi
+          if git rev-parse --verify -q origin/main >/dev/null; then refs+=("$(git merge-base HEAD origin/main)"); fi
+          node tools/check-manifest.mjs
+          for r in "${refs[@]}"; do echo "Referenz: $r"; node tools/check-manifest.mjs --no-list --base="$r"; done
+
+  browser-tests:
+    name: Tests (${{ matrix.project }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit]
+    defaults:
+      run:
+        working-directory: qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.project }}
+      - name: Playwright (${{ matrix.project }})
+        # Bewertung erst im Job "Gesamtstatus"; dieser Schritt darf den Lauf nicht abbrechen.
+        continue-on-error: true
+        run: npx playwright test --project=${{ matrix.project }}
+        env:
+          CI: 'true'
+          QA_REPORT_NAME: ${{ matrix.project }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-report-${{ matrix.project }}
+          path: |
+            qa/reports/
+            qa/test-results/
+          retention-days: 14
+
+  summary:
+    name: Gesamtstatus
+    runs-on: ubuntu-24.04
+    needs: [selftest, browser-tests]
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: qa-report-*
+          path: downloaded
+      - name: Berichte bewerten (ohne Kopieren; doppelte Dateien werden erkannt)
+        run: |
+          set -uo pipefail
+          mapfile -t FILES < <(find downloaded -type f -name 'results-*.json' | sort)
+          printf 'Gefundene Berichte (%s):\n' "${#FILES[@]}"; printf '  %s\n' "${FILES[@]}"
+          node qa/tools/qa-summary.mjs "${FILES[@]}"
+      - name: Selbsttests und Manifestprüfung müssen bestanden sein
+        if: needs.selftest.result != 'success'
+        run: |
+          echo "Selbsttests oder Manifestprüfung fehlgeschlagen bzw. nicht ausgeführt: ${{ needs.selftest.result }}"
+          exit 1
+
+  preview-package:
+    name: Vorschau-Paket (Artefakt, keine Veröffentlichung)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Statische Seite ohne Prüfwerkzeuge packen
+        run: |
+          mkdir -p preview
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'qa' --exclude 'preview' ./ preview/site/
+          cat > preview/LIESMICH.txt <<'TXT'
+          Vorschau dieses Standes (nicht veröffentlicht).
+          Starten: im Ordner "site" einen lokalen Webserver ausführen, z. B. "python3 -m http.server 8000",
+          dann http://localhost:8000/ öffnen. Datei:// wird nicht unterstützt (siehe WO-001, Abschnitt 10).
+          TXT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vorschau-${{ github.sha }}
+          path: preview/
+          retention-days: 14

@@ -1,0 +1,313 @@
+{
+ "requiredProjects": [
+  "chromium",
+  "firefox",
+  "webkit"
+ ],
+ "tests": [
+  {
+   "title": "F-01 Seite / lädt ohne Fehler"
+  },
+  {
+   "title": "F-01 Seite /games/ lädt ohne Fehler"
+  },
+  {
+   "title": "F-01 Seite /games/maus/ lädt ohne Fehler"
+  },
+  {
+   "title": "F-01 Seite /games/touchpad/ lädt ohne Fehler"
+  },
+  {
+   "title": "F-01 Seite /games/tastatur/ lädt ohne Fehler"
+  },
+  {
+   "title": "F-01 Seite /games/tipp-rennen/ lädt ohne Fehler"
+  },
+  {
+   "title": "F-01 Seite /ATTRIBUTION.md lädt ohne Fehler"
+  },
+  {
+   "title": "F-02 Gemeinsames Stylesheet wird geladen und wirkt"
+  },
+  {
+   "title": "F-03 Geräteauswahl: Hinweis ohne Auswahl, Speicherung, Vorbelegung nach Neuladen"
+  },
+  {
+   "title": "F-04 Freischaltlogik Gerät=mouse Fortschritt={}"
+  },
+  {
+   "title": "B-08a Gesperrter Tastatur-Link nicht sichtbar/fokussierbar/bedienbar – Gerät=mouse Fortschritt={}"
+  },
+  {
+   "title": "F-04 Freischaltlogik Gerät=mouse Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "F-05 Freigeschalteter Tastatur-Link sichtbar und bedienbar – Gerät=mouse Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "B-08b Sperrbutton nach Freischaltung verborgen – Gerät=mouse Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "F-04 Freischaltlogik Gerät=touchpad Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "B-08a Gesperrter Tastatur-Link nicht sichtbar/fokussierbar/bedienbar – Gerät=touchpad Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "F-04 Freischaltlogik Gerät=touchpad Fortschritt={\"touchpad\":true}"
+  },
+  {
+   "title": "F-05 Freigeschalteter Tastatur-Link sichtbar und bedienbar – Gerät=touchpad Fortschritt={\"touchpad\":true}"
+  },
+  {
+   "title": "B-08b Sperrbutton nach Freischaltung verborgen – Gerät=touchpad Fortschritt={\"touchpad\":true}"
+  },
+  {
+   "title": "F-04 Freischaltlogik Gerät=both Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "B-08a Gesperrter Tastatur-Link nicht sichtbar/fokussierbar/bedienbar – Gerät=both Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "F-04 Freischaltlogik Gerät=both Fortschritt={\"touchpad\":true}"
+  },
+  {
+   "title": "B-08a Gesperrter Tastatur-Link nicht sichtbar/fokussierbar/bedienbar – Gerät=both Fortschritt={\"touchpad\":true}"
+  },
+  {
+   "title": "F-04 Freischaltlogik Gerät=both Fortschritt={\"mouse\":true,\"touchpad\":true}"
+  },
+  {
+   "title": "F-05 Freigeschalteter Tastatur-Link sichtbar und bedienbar – Gerät=both Fortschritt={\"mouse\":true,\"touchpad\":true}"
+  },
+  {
+   "title": "B-08b Sperrbutton nach Freischaltung verborgen – Gerät=both Fortschritt={\"mouse\":true,\"touchpad\":true}"
+  },
+  {
+   "title": "F-04 Freischaltlogik Gerät=null Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "F-05 Freigeschalteter Tastatur-Link sichtbar und bedienbar – Gerät=null Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "B-08b Sperrbutton nach Freischaltung verborgen – Gerät=null Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "F-04 Freischaltlogik Gerät=ungueltig Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "F-05 Freigeschalteter Tastatur-Link sichtbar und bedienbar – Gerät=ungueltig Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "B-08b Sperrbutton nach Freischaltung verborgen – Gerät=ungueltig Fortschritt={\"mouse\":true}"
+  },
+  {
+   "title": "F-04 Freischaltlogik Gerät=mouse Fortschritt=kaputt{"
+  },
+  {
+   "title": "B-08a Gesperrter Tastatur-Link nicht sichtbar/fokussierbar/bedienbar – Gerät=mouse Fortschritt=kaputt{"
+  },
+  {
+   "title": "F-06 Fortschritt bleibt nach Neuladen der Stationsübersicht erhalten"
+  },
+  {
+   "title": "R-01 Gesperrte Station tastatur ist ohne Freischaltung nicht direkt startbar"
+  },
+  {
+   "title": "R-01 Gesperrte Station tipp-rennen ist ohne Freischaltung nicht direkt startbar"
+  },
+  {
+   "title": "F-10 maus: Challenge vollständig bestanden, Fortschritt gespeichert, anderer Fortschritt erhalten"
+  },
+  {
+   "title": "F-11 maus: Gesamtzeitlimit 8 Minuten beendet die Challenge (nicht vorher)"
+  },
+  {
+   "title": "F-12 maus: Einzelzeitlimit 10 s – verpasste Aufgabe zählt als Fehler"
+  },
+  {
+   "title": "F-13 maus: Nicht-Bestehen bei 11/15 in einem Bereich, Fortschritt bleibt unverändert"
+  },
+  {
+   "title": "F-14 maus: Gescheiterter Wiederholungsversuch entfernt bestandenen Fortschritt nicht"
+  },
+  {
+   "title": "F-15 maus: Einfachklick auf Doppelklick-Ziel zählt nicht als Treffer"
+  },
+  {
+   "title": "F-15 maus: Linksklick auf Rechtsklick-Ziel zählt nicht als Treffer"
+  },
+  {
+   "title": "F-15 maus: Rechtsklick auf Einfachklick-Ziel zählt nicht als Treffer"
+  },
+  {
+   "title": "F-15 maus: Klick in den Fensterinhalt statt auf ✕ zählt nicht als Treffer"
+  },
+  {
+   "title": "F-15 maus: Ablegen außerhalb der Zielzone zählt nicht als Treffer"
+  },
+  {
+   "title": "I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)"
+  },
+  {
+   "title": "F-10 touchpad: Challenge vollständig bestanden, Fortschritt gespeichert, anderer Fortschritt erhalten"
+  },
+  {
+   "title": "F-11 touchpad: Gesamtzeitlimit 8 Minuten beendet die Challenge (nicht vorher)"
+  },
+  {
+   "title": "F-12 touchpad: Einzelzeitlimit 10 s – verpasste Aufgabe zählt als Fehler"
+  },
+  {
+   "title": "F-13 touchpad: Nicht-Bestehen bei 11/15 in einem Bereich, Fortschritt bleibt unverändert"
+  },
+  {
+   "title": "F-14 touchpad: Gescheiterter Wiederholungsversuch entfernt bestandenen Fortschritt nicht"
+  },
+  {
+   "title": "F-15 touchpad: Einfachklick auf Doppelklick-Ziel zählt nicht als Treffer"
+  },
+  {
+   "title": "F-15 touchpad: Linksklick auf Rechtsklick-Ziel zählt nicht als Treffer"
+  },
+  {
+   "title": "F-15 touchpad: Rechtsklick auf Einfachklick-Ziel zählt nicht als Treffer"
+  },
+  {
+   "title": "F-15 touchpad: Klick in den Fensterinhalt statt auf ✕ zählt nicht als Treffer"
+  },
+  {
+   "title": "F-15 touchpad: Ablegen außerhalb der Zielzone zählt nicht als Treffer"
+  },
+  {
+   "title": "I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)"
+  },
+  {
+   "title": "F-20 Tastatur Stufe 1: richtige Taste erhöht die Punktzahl"
+  },
+  {
+   "title": "F-21 Tastatur Stufe 1: falsche Taste zieht 5 Punkte ab (nicht unter 0)"
+  },
+  {
+   "title": "F-22 Tastatur Stufe 2: Sonderzeichen wird über das erzeugte Zeichen erkannt"
+  },
+  {
+   "title": "F-23 Tastatur Wertung: Spiel endet nach 60 Sekunden mit Ergebnisbildschirm"
+  },
+  {
+   "title": "F-24 Tastatur Training: kein Zeitlimit (nach 120 s weiterhin aktiv)"
+  },
+  {
+   "title": "F-25 Tastatur Stufe 1: jede Aufgabe des vollständigen Aufgabenbestands wird erkannt"
+  },
+  {
+   "title": "F-25 Tastatur Stufe 2: jede Aufgabe des vollständigen Aufgabenbestands wird erkannt"
+  },
+  {
+   "title": "I-20 Tastatur: Combo-, Zeit- und Bestenlistenverhalten (nicht spezifiziert)"
+  },
+  {
+   "title": "F-30 Tipp-Rennen: fehlerfrei getippter Satz zählt einen Punkt"
+  },
+  {
+   "title": "F-31 Tipp-Rennen: falsches Zeichen wird rot markiert, Backspace korrigiert"
+  },
+  {
+   "title": "F-32 Tipp-Rennen: Satz mit Fehler zählt nicht"
+  },
+  {
+   "title": "F-33 Tipp-Rennen: Rennen endet nach 2 Minuten"
+  },
+  {
+   "title": "F-34 Tipp-Rennen: Übungsmodus ohne Zeitlimit"
+  },
+  {
+   "title": "F-35 Tipp-Rennen: alle Zeichen aller Übungssätze werden erkannt (vollständiger Satzbestand)"
+  },
+  {
+   "title": "I-10 Barrierefreiheit (axe) Startzustand /"
+  },
+  {
+   "title": "I-10 Barrierefreiheit (axe) Startzustand /games/"
+  },
+  {
+   "title": "I-10 Barrierefreiheit (axe) Startzustand /games/maus/"
+  },
+  {
+   "title": "I-10 Barrierefreiheit (axe) Startzustand /games/touchpad/"
+  },
+  {
+   "title": "I-10 Barrierefreiheit (axe) Startzustand /games/tastatur/"
+  },
+  {
+   "title": "I-10 Barrierefreiheit (axe) Startzustand /games/tipp-rennen/"
+  },
+  {
+   "title": "I-11 Barrierefreiheit (axe) laufende Maus-Challenge"
+  },
+  {
+   "title": "I-12 Performance-Basislinie /"
+  },
+  {
+   "title": "I-12 Performance-Basislinie /games/"
+  },
+  {
+   "title": "I-12 Performance-Basislinie /games/maus/"
+  },
+  {
+   "title": "I-12 Performance-Basislinie /games/touchpad/"
+  },
+  {
+   "title": "I-12 Performance-Basislinie /games/tastatur/"
+  },
+  {
+   "title": "I-12 Performance-Basislinie /games/tipp-rennen/"
+  },
+  {
+   "title": "I-13 Touch-Ziehen im Maus-Spiel (Touch-Emulation)"
+  },
+  {
+   "title": "I-14 Im Browser gespeicherte Schlüssel nach Tipp-Rennen (Datenschutzhinweis)"
+  },
+  {
+   "title": "L-01 games/maus: Lizenztext im Spielverzeichnis vorhanden",
+   "projects": "chromium-only"
+  },
+  {
+   "title": "L-02 games/maus: in ATTRIBUTION.md mit Status zugeordnet",
+   "projects": "chromium-only"
+  },
+  {
+   "title": "L-01 games/tastatur: Lizenztext im Spielverzeichnis vorhanden",
+   "projects": "chromium-only"
+  },
+  {
+   "title": "L-02 games/tastatur: in ATTRIBUTION.md mit Status zugeordnet",
+   "projects": "chromium-only"
+  },
+  {
+   "title": "L-01 games/tipp-rennen: Lizenztext im Spielverzeichnis vorhanden",
+   "projects": "chromium-only"
+  },
+  {
+   "title": "L-02 games/tipp-rennen: in ATTRIBUTION.md mit Status zugeordnet",
+   "projects": "chromium-only"
+  },
+  {
+   "title": "L-01 games/touchpad: Lizenztext im Spielverzeichnis vorhanden",
+   "projects": "chromium-only"
+  },
+  {
+   "title": "L-02 games/touchpad: in ATTRIBUTION.md mit Status zugeordnet",
+   "projects": "chromium-only"
+  },
+  {
+   "title": "L-03 Secret-Scan (secretlint, empfohlene Regeln) ohne Treffer",
+   "projects": "chromium-only"
+  },
+  {
+   "title": "L-04 Testdaten: keine E-Mail-Adressen oder Telefonnummern in Prüfwerkzeugen",
+   "projects": "chromium-only"
+  }
+ ]
+}
