@@ -1,7 +1,7 @@
 # Projektstatus – 12.12.2026
 
-## Aktueller verbindlicher Stand (D-047)
-Phase M-00. AK-01 und AK-02 abschließend fachlich freigegeben (D-023/D-038), 2/20 = 10 %; nächster fachlicher Bereich AK-03. Zukunftsfeature Schülerfeedback D-036 vorgemerkt. WO-002 dokumentarisch abgenommen D-027; Integration WO-002/003 teilweise abgenommen D-046, Nachbesserung QS-INT-001–004 technisch arbeitsfreigegeben D-047; Nachprüfung und abschließende Abnahme ausstehend. WO-004, R-01, R-02, CI-Härtung und Prozessschutz fachlich geplant, nicht technisch arbeitsfreigegeben. Kein Merge, keine Produktivsetzung. D-008 gilt.
+## Aktueller verbindlicher Stand (D-048)
+Phase M-00. AK-01/02 fachlich abgeschlossen (2/20 = 10 %), AK-03 nächster fachlicher Bereich. Integration WO-002/003 teilweise abgenommen D-046; Nachprüfung D-047 mit negativer Abnahmeempfehlung abgeschlossen, Restnachweise offen. WO-003-INTEGRATION-QS-02 fachlich freigegeben D-048, technische Arbeitsfreigabe ausstehend. WO-004, R-01/R-02, QS-INT-005/006, CI-Härtung und Prozessschutz nicht technisch arbeitsfreigegeben. Kein Merge, keine Produktivsetzung. D-008 gilt.
 
 ## Historische Statusmeldungen (nicht als aktueller Stand interpretieren)
 Phase: M-00 / Anforderungsdefinition und Vorbereitung Stabilisierung.
@@ -107,3 +107,6 @@ D-046 (12.12.2026, Nilesh): Fachliche Freigabe QS-INT-001–006 und Teilabnahme 
 
 
 D-047 (12.12.2026, Nilesh): Technische Arbeitsfreigabe WO-003-INTEGRATION-QS gemäß D-046 und vorbereitetem Arbeitsauftrag. Ausschließlich QS-INT-001–004 auf integration/wo-002-wo-003, Ausgangscommit 76575b053cf01b6e53b2c2ff84a6ddc779d09823. Keine Anwendungsänderung, kein WO-004, keine Repository-Einstellungsänderung, kein Merge und keine Produktivsetzung. QS-INT-005/006 bleiben gesonderten Aufträgen vorbehalten. Unabhängige Nachprüfung und abschließende Abnahme ausstehend.
+
+
+D-048 (Nilesh, ausdrücklich bestätigt): Fachliche Freigabe QS-NP-B01–B03 einschließlich Abnahmekriterien gemäß WO-003-INTEGRATION-QS-02. Verbindlicher historischer Bezugsstand für MC-001–018: 76575b053cf01b6e53b2c2ff84a6ddc779d09823. Vollständige Änderungsdatensätze aus qa/manifest-changes.json samt effektiver Kategorie und Browsergeltung aus den zugehörigen historischen Manifesten und Entscheidungsbezug binden; keine neuen Bestätigungen konstruieren. Künftige Bestätigungsnachweise müssen den kanonischen Datensatzhash nennen. B02: reale CI-Berichte aller drei Browser und offizielle Typdefinitionen der verwendeten Playwright-Version berücksichtigen. B03: begründete begrenzte Zeittoleranz und Grenzwerttests. Bisherige Teilabnahme D-046 bleibt bestehen; negative abschließende Abnahmeempfehlung. Keine technische Arbeits-, Merge- oder Produktivfreigabe.
