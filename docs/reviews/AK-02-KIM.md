@@ -35,3 +35,6 @@ Automatisierte Dokumentenprüfungen:
 - decision: PASS
 Fachliche Nachprüfung: strengere Ausnahmezugriffsregel ausdrücklich im Ursprungstext verankert; alle zwölf QS-Regeln wortgleich übernommen und als vorrangige Konkretisierungen gekennzeichnet; Matrixlegenden erläutert, eigenständige Lehrkraft-/Privatbereiche eingeschlossen; alte Statusmeldungen ausdrücklich historisch, acht Unterüberschriften vereinheitlicht. Keine technische Prüfung der Durchsetzung. Offene Detailentscheidungen insbesondere Grundrolle Unterstützung, Initialisierung/Wiederherstellung, Offline, Rechtsgrundlagen/Fristen, Priorisierung und Abnahmekriterien bleiben bestehen. Die QS-Regeln sind fachlich dokumentiert, nicht implementiert. Empfehlung: fachliche Gesamtfreigabe AK-02 auf Konzeptebene möglich, gesonderte Entscheidung Nilesh erforderlich.
 Keine technische Arbeits-, Merge- oder Produktivfreigabe.
+
+
+D-038 (12.12.2026, Nilesh): Abschließende fachliche Gesamtfreigabe AK-02 einschließlich aller Ergänzungen und QS-Korrekturen (D-037, LOG-31–34). Keine technische Arbeits-, Implementierungs-, Merge- oder Produktivfreigabe. Offene technische und rechtliche Detailprüfungen bleiben bestehen.
