@@ -80,3 +80,24 @@ Nilesh erteilt die fachliche Freigabe:
 - R01-09: Online-, Offline- und Schulnetzwerkbetrieb berücksichtigen.
 - R01-10: Bisherige R-01-Pflichtprüfungen erhalten und um Sicherheitsprüfungen ergänzen.
 Phase A: clientseitige Prüfung gegen versehentlichen Direktzugriff, keine belastbare Sicherheitsgrenze. Phase B: verbindliche Autorisierung durch Backend bzw. lokalen Schulserver, vollständig getrennten Offline-Betrieb und dessen Schutzgrenzen gesondert definieren. R-01-Sicherheitsprüfungen erst bei Nachweis der jeweils geforderten Sicherheit bestanden. AK-02 und D-029 bleiben verbindlich. Keine technische Arbeits-, Merge- oder Produktivfreigabe.
+
+
+## D-045 – Fachliche Freigabe Prozesssicherheit (12.12.2026)
+Nilesh erteilt die fachliche Freigabe PS-01 bis PS-15:
+- PS-01: Eindeutige Arbeitsauftrags-ID.
+- PS-02: Zulässigen Arbeitsbranch je Auftrag definieren.
+- PS-03: Repository vor Arbeitsbeginn prüfen.
+- PS-04: Aktiven Branch vor Arbeitsbeginn prüfen.
+- PS-05: Ausgangscommit dokumentieren.
+- PS-06: Ungesicherte Änderungen vor Arbeitsbeginn erkennen.
+- PS-07: Zulässigen Branch vor jedem Commit prüfen.
+- PS-08: Branch und Zielrepository vor jedem Push prüfen.
+- PS-09: Unautorisierte technische Änderungen auf main blockieren.
+- PS-10: Bei fehlgeschlagener Vorprüfung betreffende Aktion abbrechen.
+- PS-11: Versehentliche Änderungen dokumentieren und melden.
+- PS-12: Bestehende Änderungen nicht eigenmächtig löschen oder überschreiben.
+- PS-13: Schutzmechanismen durch automatisierte Positiv- und Negativtests prüfen.
+- PS-14: Verbindliche Freigabeprozesse unverändert erhalten.
+- PS-15: Lokale Schutzmechanismen durch serverseitige GitHub-Schutzmaßnahmen ergänzen.
+Grundregeln: (1) Bei versehentlichem Branchwechsel Änderungen zunächst sichern und bewerten, kein eigenmächtiges Löschen. (2) Sauberer Arbeitsbaum grundsätzlich vor Arbeitsbeginn; reguläre ungesicherte Änderungen während der Implementierung dürfen einen zulässigen Commit nicht verhindern. (3) Lokale Schutzskripte sind keine alleinige Sicherheitsgrenze; serverseitige Absicherung gemäß D-042 ergänzen.
+Fachliche Richtlinien verbindlich; technische Umsetzung und konkrete Schutzmechanismen nicht arbeitsfreigegeben. Keine technische Arbeits-, Merge- oder Produktivfreigabe. Alle fünf konzeptionellen Themen D-041 bis D-045 abgestimmt; unabhängige Integrationsprüfung weiterhin ausstehend.
