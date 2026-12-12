@@ -19,3 +19,5 @@
 - D-014 (12.12.2026, Nilesh, freigegeben): P-CL-001 bis P-CL-009 konzeptionell gemäß Kims Bewertung einschließlich Anpassungen und Vorbehalten in docs/reviews/WO-001-KIM.md übernommen. Keine Implementierungsfreigabe.
 - D-015 (12.12.2026, Nilesh, freigegeben): D-006 hinsichtlich Reihenfolge ersetzt: Stabilisierung, Anforderungen/Architektur, Machbarkeitsprototyp, Mini-Campus mit vollständigem Referenzgebäude Maus & Tastatur, zweites Referenzgebäude, Baukasten, vollständige Außenwelt, parallele Entwicklung. Backend-Grundfunktionen früh berücksichtigen. Details ROADMAP. Technologieentscheidung offen.
 - D-016 (12.12.2026, Nilesh, freigegeben): WO-002 Lizenzkorrektur, WO-003 automatisierte QS, WO-004 Tastatur-Freischaltfehler vorbereiten. Nur Auftragsvorbereitung freigegeben; Arbeitsbeginn, Merge und Produktivsetzung jeweils separat freigeben.
+
+- D-017 (12.12.2026, Nilesh, freigegeben): Arbeitsfreigabe für WO-002 und WO-003 gemäß jeweiligem Auftrag; parallele Bearbeitung in getrennten Arbeitsbranches zulässig. Kein Merge und keine Produktivsetzung freigegeben. WO-004 bleibt ohne Arbeitsfreigabe.
