@@ -5,10 +5,10 @@
 // Nicht spezifiziert und daher nur informativ: Combo-Punkte, Zeit je Zeichen, Bestenliste. Eine Tastatur-Challenge
 // mit Bestehensregel (D-009) existiert noch nicht → offen dokumentiert, nicht getestet.
 import { test, expect } from '@playwright/test';
-import { FICTIONAL_NAMES, typeKeys } from './helpers.mjs';
+import { FICTIONAL_NAMES, typeKeys, gotoWithPausedClock } from './helpers.mjs';
 
 async function startKeyboard(page, { level = 1, training = false, clock = false } = {}) {
-  await page.goto('games/tastatur/');
+  if (clock) await gotoWithPausedClock(page, 'games/tastatur/'); else await page.goto('games/tastatur/');
   await page.evaluate(() => localStorage.clear());
   await page.fill('#name-input', FICTIONAL_NAMES[1]);
   await page.click(`.lv-btn[data-lv="${level}"]`);
@@ -54,7 +54,6 @@ test('F-22 Tastatur Stufe 2: Sonderzeichen wird über das erzeugte Zeichen erkan
 });
 
 test('F-23 Tastatur Wertung: Spiel endet nach 60 Sekunden mit Ergebnisbildschirm', { tag: '@func' }, async ({ page }) => {
-  await page.clock.install();
   await startKeyboard(page, { clock: true });
   await page.clock.runFor(58_000);
   expect(await page.evaluate(() => gameActive)).toBe(true);
@@ -65,7 +64,6 @@ test('F-23 Tastatur Wertung: Spiel endet nach 60 Sekunden mit Ergebnisbildschirm
 });
 
 test('F-24 Tastatur Training: kein Zeitlimit (nach 120 s weiterhin aktiv)', { tag: '@func' }, async ({ page }) => {
-  await page.clock.install();
   await startKeyboard(page, { training: true, clock: true });
   await page.clock.runFor(120_000);
   expect(await page.evaluate(() => gameActive)).toBe(true);
@@ -111,7 +109,7 @@ test('I-20 Tastatur: Combo-, Zeit- und Bestenlistenverhalten (nicht spezifiziert
 });
 
 async function startRace(page, { practice = false, clock = false } = {}) {
-  await page.goto('games/tipp-rennen/');
+  if (clock) await gotoWithPausedClock(page, 'games/tipp-rennen/'); else await page.goto('games/tipp-rennen/');
   await page.evaluate(() => localStorage.clear());
   await page.fill('#name-input', FICTIONAL_NAMES[2]);
   await page.locator(practice ? 'button.btn-secondary' : 'button.btn-primary').first().click();
@@ -151,7 +149,6 @@ test('F-32 Tipp-Rennen: Satz mit Fehler zählt nicht', { tag: '@func' }, async (
 });
 
 test('F-33 Tipp-Rennen: Rennen endet nach 2 Minuten', { tag: '@func' }, async ({ page }) => {
-  await page.clock.install();
   await startRace(page, { clock: true });
   await page.clock.runFor(118_000);
   expect(await page.evaluate(() => gameActive)).toBe(true);
@@ -160,7 +157,6 @@ test('F-33 Tipp-Rennen: Rennen endet nach 2 Minuten', { tag: '@func' }, async ({
 });
 
 test('F-34 Tipp-Rennen: Übungsmodus ohne Zeitlimit', { tag: '@func' }, async ({ page }) => {
-  await page.clock.install();
   await startRace(page, { practice: true, clock: true });
   await page.clock.runFor(200_000);
   expect(await page.evaluate(() => gameActive)).toBe(true);

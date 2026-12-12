@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { startMouseChallenge, advanceUntil } from './helpers.mjs';
+import { startMouseChallenge, advanceUntil, gotoWithPausedClock } from './helpers.mjs';
 
 const require = createRequire(import.meta.url);
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -74,8 +74,7 @@ test('I-13 Touch-Ziehen im Maus-Spiel (Touch-Emulation)', { tag: '@info' }, asyn
 });
 
 test('I-14 Im Browser gespeicherte Schlüssel nach Tipp-Rennen (Datenschutzhinweis)', { tag: '@info' }, async ({ page }, info) => {
-  await page.clock.install();
-  await page.goto('games/tipp-rennen/');
+  await gotoWithPausedClock(page, 'games/tipp-rennen/');
   await page.evaluate(() => localStorage.clear());
   await page.fill('#name-input', 'Testkind C');
   await page.locator('button.btn-primary').first().click();

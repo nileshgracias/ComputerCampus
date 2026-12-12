@@ -2,6 +2,17 @@
 import { expect } from '@playwright/test';
 
 export const FICTIONAL_NAMES = ['Testkind A', 'Testkind B', 'Testkind C'];
+/**
+ * Deterministische Fake-Uhr: install() lässt die Zeit in Echtzeit weiterlaufen. Daher nach dem Laden anhalten,
+ * sodass nur noch page.clock.runFor() die Spielzeit vorrückt (unabhängig von Rechnergeschwindigkeit).
+ */
+export const T0 = new Date('2026-01-05T08:00:00+01:00').getTime();
+export async function gotoWithPausedClock(page, url) {
+  await page.clock.install({ time: T0 });
+  await page.goto(url);
+  await page.clock.pauseAt(T0 + 600_000);
+}
+
 export const KEYS = { device: 'computercampus-device-v1', progress: 'computercampus-progress-v1' };
 
 /** Sammelt Konsolenfehler, Seitenfehler, fehlgeschlagene Requests und HTTP-Fehler. */

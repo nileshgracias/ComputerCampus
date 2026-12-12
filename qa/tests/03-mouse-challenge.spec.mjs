@@ -2,7 +2,7 @@
 // Spezifikationsgrundlage: Regelbildschirm des Spiels (5 × 15 Aufgaben, je 12/15, max. 8 Minuten, max. 10 s je Aufgabe,
 // verpasste Aufgaben zählen als Fehler) und D-009 (8-Minuten-Gesamtlimit).
 import { test, expect } from '@playwright/test';
-import { KEYS, seedStorage, startMouseChallenge, state, solveCurrent, dragToZone, waitNext, advanceUntil, playFullChallenge } from './helpers.mjs';
+import { KEYS, gotoWithPausedClock, seedStorage, startMouseChallenge, state, solveCurrent, dragToZone, waitNext, advanceUntil, playFullChallenge } from './helpers.mjs';
 
 for (const game of ['maus', 'touchpad']) {
   const key = game === 'maus' ? 'mouse' : 'touchpad';
@@ -25,8 +25,7 @@ for (const game of ['maus', 'touchpad']) {
     });
 
     test(`F-11 ${game}: Gesamtzeitlimit 8 Minuten beendet die Challenge (nicht vorher)`, { tag: '@func' }, async ({ page }) => {
-      await page.clock.install();
-      await page.goto(`games/${game}/`);
+      await gotoWithPausedClock(page, `games/${game}/`);
       await page.evaluate(() => localStorage.clear());
       await startMouseChallenge(page, { clock: true });
       await page.clock.runFor(478_000);
@@ -42,14 +41,13 @@ for (const game of ['maus', 'touchpad']) {
     });
 
     test(`F-12 ${game}: Einzelzeitlimit 10 s – verpasste Aufgabe zählt als Fehler`, { tag: '@func' }, async ({ page }) => {
-      await page.clock.install();
-      await page.goto(`games/${game}/`);
+      await gotoWithPausedClock(page, `games/${game}/`);
       await startMouseChallenge(page, { clock: true });
       const s0 = await state(page);
-      await page.clock.runFor(9_700); // Toleranz: Startzeitpunkt ±50 ms
+      await page.clock.runFor(9_900); // Startzeitpunkt höchstens 50 ms nach Aufgabenbeginn (angehaltene Uhr)
       let s = await state(page);
       expect(s.attempts, 'vor Ablauf von 10 s noch keine Wertung').toBe(s0.attempts);
-      await page.clock.runFor(500);
+      await page.clock.runFor(200);
       s = await state(page);
       expect(s.attempts, 'nach 10 s als Versuch gewertet').toBe(s0.attempts + 1);
       const hitsSum = Object.values(s.hits).reduce((a, b) => a + b, 0);
@@ -74,8 +72,8 @@ for (const game of ['maus', 'touchpad']) {
     });
 
     test(`F-14 ${game}: Gescheiterter Wiederholungsversuch entfernt bestandenen Fortschritt nicht`, { tag: '@func' }, async ({ page }) => {
-      await page.clock.install();
-      await seedStorage(page, `games/${game}/`, { [KEYS.progress]: JSON.stringify({ [key]: true }) });
+      await gotoWithPausedClock(page, `games/${game}/`);
+      await page.evaluate((v) => { localStorage.clear(); localStorage.setItem('computercampus-progress-v1', v); }, JSON.stringify({ [key]: true }));
       await startMouseChallenge(page, { clock: true });
       await page.clock.runFor(485_000);
       await page.clock.runFor(1_000);
