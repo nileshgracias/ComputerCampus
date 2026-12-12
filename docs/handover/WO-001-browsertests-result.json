@@ -1,0 +1,242 @@
+[
+ {
+  "id": "ENV",
+  "name": "Browser",
+  "ok": true,
+  "detail": "158.0.8127.107"
+ },
+ {
+  "id": "T01",
+  "name": "Laden /",
+  "ok": true,
+  "detail": "HTTP 200; Fehler: keine"
+ },
+ {
+  "id": "T01",
+  "name": "Laden /games/",
+  "ok": true,
+  "detail": "HTTP 200; Fehler: keine"
+ },
+ {
+  "id": "T01",
+  "name": "Laden /games/maus/",
+  "ok": true,
+  "detail": "HTTP 200; Fehler: keine"
+ },
+ {
+  "id": "T01",
+  "name": "Laden /games/touchpad/",
+  "ok": true,
+  "detail": "HTTP 200; Fehler: keine"
+ },
+ {
+  "id": "T01",
+  "name": "Laden /games/tastatur/",
+  "ok": true,
+  "detail": "HTTP 200; Fehler: keine"
+ },
+ {
+  "id": "T01",
+  "name": "Laden /games/tipp-rennen/",
+  "ok": true,
+  "detail": "HTTP 200; Fehler: keine"
+ },
+ {
+  "id": "T01",
+  "name": "Laden /ATTRIBUTION.md",
+  "ok": true,
+  "detail": "HTTP 200; Fehler: keine"
+ },
+ {
+  "id": "T02",
+  "name": "Startseite: style.css enthält Regeln",
+  "ok": true,
+  "detail": "Dateigröße 2011 Byte, 32 Regeln, .hero background rgba(0, 0, 0, 0)"
+ },
+ {
+  "id": "T03a",
+  "name": "Startseite: Hinweis ohne Auswahl",
+  "ok": true,
+  "detail": "Bitte wähle zuerst deine Ausstattung aus."
+ },
+ {
+  "id": "T03b",
+  "name": "Startseite: Geräteauswahl in localStorage",
+  "ok": true,
+  "detail": "gespeichert: both"
+ },
+ {
+  "id": "T03c",
+  "name": "Startseite: Auswahl nach Reload vorbelegt",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T04a",
+  "name": "Freischaltlogik Gerät=mouse Fortschritt={}",
+  "ok": true,
+  "detail": "logisch freigeschaltet=False, erwartet=False, Fehler: keine"
+ },
+ {
+  "id": "T04b",
+  "name": "Sichtbarkeit Tastatur-Link entspricht Logik (Gerät=mouse)",
+  "ok": false,
+  "detail": "Link sichtbar=True, logisch freigeschaltet=False"
+ },
+ {
+  "id": "T04a",
+  "name": "Freischaltlogik Gerät=mouse Fortschritt={'mouse': True}",
+  "ok": true,
+  "detail": "logisch freigeschaltet=True, erwartet=True, Fehler: keine"
+ },
+ {
+  "id": "T04b",
+  "name": "Sichtbarkeit Tastatur-Link entspricht Logik (Gerät=mouse)",
+  "ok": true,
+  "detail": "Link sichtbar=True, logisch freigeschaltet=True"
+ },
+ {
+  "id": "T04a",
+  "name": "Freischaltlogik Gerät=touchpad Fortschritt={'mouse': True}",
+  "ok": true,
+  "detail": "logisch freigeschaltet=False, erwartet=False, Fehler: keine"
+ },
+ {
+  "id": "T04b",
+  "name": "Sichtbarkeit Tastatur-Link entspricht Logik (Gerät=touchpad)",
+  "ok": false,
+  "detail": "Link sichtbar=True, logisch freigeschaltet=False"
+ },
+ {
+  "id": "T04a",
+  "name": "Freischaltlogik Gerät=touchpad Fortschritt={'touchpad': True}",
+  "ok": true,
+  "detail": "logisch freigeschaltet=True, erwartet=True, Fehler: keine"
+ },
+ {
+  "id": "T04b",
+  "name": "Sichtbarkeit Tastatur-Link entspricht Logik (Gerät=touchpad)",
+  "ok": true,
+  "detail": "Link sichtbar=True, logisch freigeschaltet=True"
+ },
+ {
+  "id": "T04a",
+  "name": "Freischaltlogik Gerät=both Fortschritt={'mouse': True}",
+  "ok": true,
+  "detail": "logisch freigeschaltet=False, erwartet=False, Fehler: keine"
+ },
+ {
+  "id": "T04b",
+  "name": "Sichtbarkeit Tastatur-Link entspricht Logik (Gerät=both)",
+  "ok": false,
+  "detail": "Link sichtbar=True, logisch freigeschaltet=False"
+ },
+ {
+  "id": "T04a",
+  "name": "Freischaltlogik Gerät=both Fortschritt={'mouse': True, 'touchpad': True}",
+  "ok": true,
+  "detail": "logisch freigeschaltet=True, erwartet=True, Fehler: keine"
+ },
+ {
+  "id": "T04b",
+  "name": "Sichtbarkeit Tastatur-Link entspricht Logik (Gerät=both)",
+  "ok": true,
+  "detail": "Link sichtbar=True, logisch freigeschaltet=True"
+ },
+ {
+  "id": "T04a",
+  "name": "Freischaltlogik Gerät=None Fortschritt={'mouse': True}",
+  "ok": true,
+  "detail": "logisch freigeschaltet=True, erwartet=True, Fehler: keine"
+ },
+ {
+  "id": "T04b",
+  "name": "Sichtbarkeit Tastatur-Link entspricht Logik (Gerät=None)",
+  "ok": true,
+  "detail": "Link sichtbar=True, logisch freigeschaltet=True"
+ },
+ {
+  "id": "T04a",
+  "name": "Freischaltlogik Gerät=ungueltig Fortschritt={'mouse': True}",
+  "ok": true,
+  "detail": "logisch freigeschaltet=True, erwartet=True, Fehler: keine"
+ },
+ {
+  "id": "T04b",
+  "name": "Sichtbarkeit Tastatur-Link entspricht Logik (Gerät=ungueltig)",
+  "ok": true,
+  "detail": "Link sichtbar=True, logisch freigeschaltet=True"
+ },
+ {
+  "id": "T04a",
+  "name": "Freischaltlogik Gerät=mouse Fortschritt=kaputt{",
+  "ok": true,
+  "detail": "logisch freigeschaltet=False, erwartet=False, Fehler: keine"
+ },
+ {
+  "id": "T04b",
+  "name": "Sichtbarkeit Tastatur-Link entspricht Logik (Gerät=mouse)",
+  "ok": false,
+  "detail": "Link sichtbar=True, logisch freigeschaltet=False"
+ },
+ {
+  "id": "T05",
+  "name": "Gesperrte Station per Direkt-URL erreichbar (Sperre nur in der Oberfläche)",
+  "ok": true,
+  "detail": "Tipp-Rennen ohne Fortschritt startbar"
+ },
+ {
+  "id": "T06",
+  "name": "maus: Challenge fehlerfrei durchgespielt",
+  "ok": true,
+  "detail": "Dauer 40.3 s, Treffer {'single': 15, 'double': 15, 'right': 15, 'close': 15, 'drag': 15}, 'Challenge bestanden! 🎉', Fortschritt {\"mouse\":true}, Fehler: keine"
+ },
+ {
+  "id": "T08",
+  "name": "maus: Bestehen schaltet Tastatur frei (logisch)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T07",
+  "name": "touchpad: Challenge fehlerfrei durchgespielt",
+  "ok": true,
+  "detail": "Dauer 40.5 s, Treffer {'single': 15, 'double': 15, 'right': 15, 'close': 15, 'drag': 15}, 'Challenge bestanden! 🎉', Fortschritt {\"touchpad\":true}, Fehler: keine"
+ },
+ {
+  "id": "T09",
+  "name": "touchpad: Bestehen schaltet Tastatur frei (logisch)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T10",
+  "name": "maus: 4 ausgelassene Aufgaben führen zu Nicht-Bestehen",
+  "ok": true,
+  "detail": "Dauer 79.4 s, Treffer {'single': 11, 'double': 15, 'right': 15, 'close': 15, 'drag': 15}, 'Weiter üben! 💪', Fortschritt None"
+ },
+ {
+  "id": "T11",
+  "name": "maus/touchpad: Touch- oder Pointer-Ereignisse für Ziehen vorhanden",
+  "ok": false,
+  "detail": "nur mousedown/mousemove/mouseup im Quelltext gefunden"
+ },
+ {
+  "id": "T12a",
+  "name": "tastatur: richtige Taste erhöht Punktzahl",
+  "ok": true,
+  "detail": "Taste Digit9, Punkte 0 -> 10, Fehler: keine"
+ },
+ {
+  "id": "T12b",
+  "name": "tipp-rennen: korrekt getippter Satz wird gezählt",
+  "ok": true,
+  "detail": "Satz 'Update fertig: 100 % geschafft, super!', gezählt 1, Fehler: keine"
+ },
+ {
+  "id": "T13",
+  "name": "Gespeicherte localStorage-Schlüssel (Information)",
+  "ok": true,
+  "detail": "[]"
+ }
+]
