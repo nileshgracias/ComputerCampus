@@ -10,13 +10,16 @@ Prüfwerkzeuge, kein Anwendungscode. Testdaten sind ausschließlich fiktiv (D-00
 | Befehl | Zweck |
 |---|---|
 | `npm ci` | Abhängigkeiten exakt nach `package-lock.json` |
-| `npm run qa:local` | Selbsttest, alle drei Browser, Auswertung (Exit ≠ 0 bei rotem Gesamtstatus) |
+| `npm run qa:local` | Selbsttests, Manifestprüfung, alle drei Browser, verbindliche Auswertung |
+| `QA_PROJECTS=chromium npm run qa:local` | lokale **Teilprüfung** (Auswertung mit `--partial`, Exit 3 statt 0 – kein Freigabelauf) |
 | `npx playwright test --project=chromium` | einzelnes Browserprojekt |
-| `node tools/qa-summary.mjs reports/results-*.json` | Auswertung vorhandener Berichte |
-| `QA_REQUIRED_PROJECTS=chromium node tools/qa-summary.mjs reports/results-chromium.json` | Auswertung nur gegen Chromium (lokale Teilprüfung, im Bericht kennzeichnen) |
-| `node tools/selftest-summary.mjs` | Selbsttest der Statuslogik mit synthetischen Berichten |
-| `node tools/make-manifest.mjs` | Manifest der erwarteten Prüfungen neu erzeugen (Änderung im Review prüfen) |
-| `npm run secrets` | Secret-Scan (secretlint) über das Repository |
+| `npm run summary` | verbindliche Auswertung der drei Berichte `reports/results-{chromium,firefox,webkit}.json` |
+| `node tools/qa-summary.mjs --partial=chromium reports/results-chromium.json` | Teilprüfung einzelner Browser |
+| `npm run selftest` | Selbsttests Auswertung (51 Fälle) und Manifestprüfung (17 Fälle) |
+| `npm run manifest:check` | Manifest: Schema und Abgleich mit der tatsächlichen Testliste |
+| `node tools/check-manifest.mjs --base=<ref>` | zusätzlich Vergleich mit Referenzstand (entfernte/herabgestufte Pflichtprüfungen) |
+| `node tools/make-manifest.mjs` | Manifest neu erzeugen (Änderung im Review prüfen) |
+| `npm run secrets` | Secret-Scan (secretlint) über versionierte und neue Dateien |
 
 ## Kategorien und Statusregeln
 | Präfix | Kategorie | Pflicht | Bedeutung von Rot |
@@ -27,10 +30,16 @@ Prüfwerkzeuge, kein Anwendungscode. Testdaten sind ausschließlich fiktiv (D-00
 | L | Repository-Prüfung (Lizenz, Secrets, Testdaten) | ja (nur einmal, Chromium) | Verstoß gefunden oder Prüfung nicht ausführbar |
 | I | Informativ | nein | – (Ergebnisse als Annotation, Warnung bei Fehlern) |
 
-Gesamtstatus „BESTANDEN“ nur, wenn **jede** Pflichtprüfung des Manifests (`qa-manifest.json`) in **jedem** geforderten Browser ausgeführt und bestanden wurde. Nicht ausgeführt, übersprungen, Zeitüberschreitung, „flaky“, `test.fail()` oder nicht registrierte Tests → „NICHT BESTANDEN“. Wiederholungen (`retries`) sind abgeschaltet.
+**Verbindliche Browsermatrix:** chromium, firefox, webkit – fest im Code (`tools/manifest-lib.mjs`) und im Manifest; nicht per Umgebung änderbar. `QA_REQUIRED_PROJECTS` wird abgelehnt (Exit 2).
+
+**Exit-Codes der Auswertung:** `0` Freigabelauf bestanden · `1` nicht bestanden · `2` Aufruf-/Konfigurationsfehler · `3` Teilprüfung ohne Befund (kein Freigabelauf).
+
+**„BESTANDEN“** nur, wenn jede Pflichtprüfung des Manifests in jedem der drei Browser genau einmal ausgeführt und bestanden wurde. Rot sind u. a.: nicht ausgeführt, übersprungen, Zeitüberschreitung, flaky, `test.fail()`, doppelte oder widersprüchliche Ergebnisse, nicht registrierte Tests, fehlende/beschädigte/unvollständige Berichte (Zählstatistik), falsch zugeordnete oder mehrfache Berichtsdateien, unzulässige Browserprojekte, globale Berichtsfehler, ungültiges Manifest.
+
+**Manifest-Integrität:** Entfernen, Umbenennen oder Herabstufen von Pflichtprüfungen sowie Einschränken auf chromium-only gegenüber dem Referenzstand nur mit Eintrag in `qa/manifest-changes.json` (`{"approvals":[{"title":…, "decision":"D-0xx", "reason":…}]}`); die Entscheidung muss in `docs/DECISION_LOG.md` stehen. In der CI wird gegen PR-Basis, vorherigen Push und Verzweigungspunkt von `main` verglichen.
 
 ## Ablage
 - `tests/` – Testfälle, `tests/helpers.mjs` – gemeinsame Schritte
-- `tools/` – Webserver, Auswertung, Selbsttest, Manifest, lokaler Lauf
+- `tools/` – Webserver, Auswertung (`qa-summary.mjs`), Manifestregeln (`manifest-lib.mjs`), Manifestprüfung (`check-manifest.mjs`), Selbsttests, Manifest-Erzeugung, lokaler Lauf
 - `legacy/WO-001-browsertests.py` – Ausgangsskript aus `audit/wo-001` (`f7b98ce`), nur zur Nachvollziehbarkeit
 - `.github/workflows/qa.yml` – CI für Pull Requests und Arbeitsbranches

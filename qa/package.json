@@ -6,9 +6,12 @@
   "scripts": {
     "test": "playwright test",
     "test:chromium": "playwright test --project=chromium",
-    "summary": "node tools/qa-summary.mjs reports/results-*.json",
+    "summary": "node tools/qa-summary.mjs reports/results-chromium.json reports/results-firefox.json reports/results-webkit.json",
     "secrets": "cd .. && git ls-files --cached --others --exclude-standard | grep -v package-lock.json | xargs qa/node_modules/.bin/secretlint --secretlintrc qa/.secretlintrc.json",
-    "qa:local": "node tools/run-local.mjs"
+    "qa:local": "node tools/run-local.mjs",
+    "summary:partial:chromium": "node tools/qa-summary.mjs --partial=chromium reports/results-chromium.json",
+    "selftest": "node tools/selftest-summary.mjs && node tools/selftest-manifest.mjs",
+    "manifest:check": "node tools/check-manifest.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -1,10 +1,12 @@
 # WO-003 – Automatisierte Qualitätssicherung. Keine Produktivsetzung, keine Schreibrechte.
+# Maßgeblich ist allein der Job "Gesamtstatus". Er ist nur grün, wenn Selbsttests, Manifestprüfung und die
+# Auswertung aller drei Browserberichte (verbindliche Matrix chromium/firefox/webkit) bestanden sind.
 name: QA
 
 on:
   pull_request:
   push:
-    branches: ['work/**', 'audit/**', 'main']
+    branches: ['work/**', 'audit/**', 'integration/**', 'main']
   workflow_dispatch:
 
 permissions:
@@ -16,13 +18,38 @@ concurrency:
 
 jobs:
   selftest:
-    name: Selbsttest Auswertung
+    name: Selbsttests und Manifestprüfung
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: qa
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # Referenzstände für den Manifestvergleich
       - uses: actions/setup-node@v4
-        with: { node-version: '22' }
-      - run: node qa/tools/selftest-summary.mjs
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+      - run: npm ci
+      - name: Selbsttest Auswertung
+        run: node tools/selftest-summary.mjs
+      - name: Selbsttest Manifestprüfung
+        run: node tools/selftest-manifest.mjs
+      - name: Manifestprüfung (Schema, Testliste, Referenzvergleich)
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          refs=()
+          if [ "$EVENT_NAME" = "pull_request" ]; then refs+=("$PR_BASE"); fi
+          if [ "$EVENT_NAME" = "push" ] && [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then refs+=("$PUSH_BEFORE"); fi
+          if git rev-parse --verify -q origin/main >/dev/null; then refs+=("$(git merge-base HEAD origin/main)"); fi
+          node tools/check-manifest.mjs
+          for r in "${refs[@]}"; do echo "Referenz: $r"; node tools/check-manifest.mjs --no-list --base="$r"; done
 
   browser-tests:
     name: Tests (${{ matrix.project }})
@@ -45,7 +72,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.project }}
       - name: Playwright (${{ matrix.project }})
-        # Ergebnis wird erst im Job "Gesamtstatus" bewertet; dieser Schritt darf den Lauf nicht abbrechen.
+        # Bewertung erst im Job "Gesamtstatus"; dieser Schritt darf den Lauf nicht abbrechen.
         continue-on-error: true
         run: npx playwright test --project=${{ matrix.project }}
         env:
@@ -73,16 +100,16 @@ jobs:
         with:
           pattern: qa-report-*
           path: downloaded
-      - name: Berichte zusammenführen und bewerten
+      - name: Berichte bewerten (ohne Kopieren; doppelte Dateien werden erkannt)
         run: |
-          mkdir -p qa/reports
-          find downloaded -name 'results-*.json' -exec cp {} qa/reports/ \;
-          ls -la qa/reports
-          node qa/tools/qa-summary.mjs qa/reports/results-*.json
-      - name: Selbsttest muss bestanden sein
+          set -uo pipefail
+          mapfile -t FILES < <(find downloaded -type f -name 'results-*.json' | sort)
+          printf 'Gefundene Berichte (%s):\n' "${#FILES[@]}"; printf '  %s\n' "${FILES[@]}"
+          node qa/tools/qa-summary.mjs "${FILES[@]}"
+      - name: Selbsttests und Manifestprüfung müssen bestanden sein
         if: needs.selftest.result != 'success'
         run: |
-          echo "Selbsttest der Auswertung fehlgeschlagen oder nicht ausgeführt"
+          echo "Selbsttests oder Manifestprüfung fehlgeschlagen bzw. nicht ausgeführt: ${{ needs.selftest.result }}"
           exit 1
 
   preview-package:
