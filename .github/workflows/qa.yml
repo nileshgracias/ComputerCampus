@@ -120,6 +120,9 @@ jobs:
               playwrightExitCode: code, reportFile: report, reportSha256: crypto.createHash("sha256").update(fs.readFileSync("reports/" + report)).digest("hex") };
             fs.writeFileSync(`reports/run-meta-${e.PROJECT}.json`, JSON.stringify(meta, null, 1));
             console.log(meta);'
+      - name: Barrierefreiheits-Befunde protokollieren (nur Information)
+        if: always()
+        run: node tools/print-a11y-captures.mjs "reports/results-${{ matrix.project }}.json" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
