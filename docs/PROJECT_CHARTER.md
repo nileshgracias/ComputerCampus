@@ -12,3 +12,7 @@ ComputerCampus soll langfristig schulform-, jahrgangsstufen- und bundeslandüber
 
 ## Bisheriger Entwicklungsschwerpunkt
 Zehn informatische Lernwelten, pädagogische Begleitung und modulare Lehrpläne. Entwickler- und Lehrkräfte-Backend sowie Schüleroberfläche; Online- und Offlinebetrieb. Rollen und Freigaben siehe CLAUDE.md. Detailumfang im Anforderungskatalog; keine darüber hinausgehende technische Umsetzung freigegeben.
+
+## Fachliche Ausrichtung (D-019)
+
+ComputerCampus konzentriert sich in seiner ersten Entwicklungsphase auf die Vermittlung von Fachwissen und den digitalen Kompetenzerwerb im Unterrichtsfach Informatik. Die Plattform wird so konzipiert, dass sie langfristig auch um Lerninhalte, Lernwelten, Aufgaben und Kompetenzmodelle weiterer Unterrichtsfächer erweitert werden kann, ohne die grundlegende Systemarchitektur neu entwickeln zu müssen. Die Entwicklung weiterer Unterrichtsfächer ist zunächst nicht Bestandteil des Projektumfangs und bedarf einer gesonderten Freigabe.
