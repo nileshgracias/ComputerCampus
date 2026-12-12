@@ -349,3 +349,58 @@ S = aufgabenbezogener Zugriff, E = gesondert autorisierter Zugriff, – = kein r
 Hybrides Modell: Rollenstandardrechte plus autorisierte individuelle Rechte, gebunden an Organisation, Zuständigkeit, Datenschutz, Gültigkeit und vorrangige Zugriffssperren; Prüfung bei jedem geschützten Zugriff. Keine Selbstberechtigung. Besitz eines Rechts begründet keine Vergabebefugnis. Systemadministrator vergibt autorisierte plattformbezogene/technische Rechte; Schuladministrator schulbezogene organisatorische Rechte; Fachschaftsleitung autorisierte fachbezogene Rechte; Lehrkraft zulässige gruppenbezogene Rechte, jeweils nur mit ausdrücklicher Vergabebefugnis. Entwickler, Redakteure, Schüler, private Lernende und Gäste keine reguläre Vergabebefugnis.
 
 Sicherheitsstufe 1: direkte autorisierte Vergabe, z.B. Lernstationsfreischaltung, Gruppenzuordnung, reguläre kurzfristige Vertretung. Stufe 2: ausdrückliche Genehmigung und dokumentierte Begründung, z.B. zusätzliche Bewertungsrechte, dauerhafte Gruppenübernahme, erweiterte personenbezogene Exportrechte. Stufe 3: verbindliches Vier-Augen-Prinzip mit zwei unabhängig autorisierten Personen und Begründung, z.B. Schul-/Systemadministratorrechte, besonders geschützter Ausnahmezugriff, zentrale Vergabebefugnisse. Aktivierung erst nach erforderlichen Genehmigungen; Antragsteller genehmigen eigene Anträge nicht. Eigenständig arbeitende Lehrkräfte können reguläre pädagogische Tätigkeiten ohne zweite Person ausüben; keine Selbstgenehmigung kritischer Rechte. Assistent mit Person, Recht, Geltungsbereich, Sicherheitsstufe, Gültigkeit und Begründung; Übersicht mit aktiven, ausstehenden, abgelaufenen und entzogenen Rechten; Anträge einschließlich abgelehnter/zurückgezogener innerhalb Aufbewahrungsfristen nachvollziehbar. Ablauf automatisch, manueller Entzug sofort durch Autorisierte, Zuständigkeitsänderung löst Prüfung aus, Sicherheitsvorfall unverzügliche Sperrung; rechtmäßig erstellte Eintragungen und historische Bewertungen bleiben erhalten. Laufende Sitzungen berücksichtigen Rechteentzug; getrennte Offlinegeräte benötigen gesonderte Gültigkeits-/Synchronisationsregeln. Vorgeschlagene konfigurierbare Prüfintervalle: Systemadministratoren vierteljährlich, Schuladministratoren halbjährlich, Fachschaftsleitungen und Lehrkräfte/Gruppenzuordnungen zum Schuljahreswechsel, Sonderrechte halbjährlich oder bei Fristablauf, Vertretungen automatisch bei Ende. Initiale Plattformadministration, sichere Wiederherstellung administrativer Zugänge, konkrete Offline-Sicherheitsmechanismen und technische Abnahmekriterien offen. Protokollierungsdetails AK-02-008. Keine technische Arbeits- oder Produktivfreigabe.
+
+## AK-02-008 – Protokollierung und Nachvollziehbarkeit (D-036, fachlich freigegeben)
+- LOG-01: Zweckgebundene und datensparsame Protokollierung
+- LOG-02: Trennung unterschiedlicher Protokollkategorien
+- LOG-03: Protokollierung relevanter Anmeldeereignisse
+- LOG-04: Protokollierung sicherheitsrelevanter Ereignisse
+- LOG-05: Protokollierung von Berechtigungsänderungen
+- LOG-06: Protokollierung von Genehmigungsentscheidungen
+- LOG-07: Protokollierung organisatorischer Änderungen
+- LOG-08: Nachvollziehbarkeit pädagogischer Änderungen
+- LOG-09: Protokollierung besonders schutzbedürftiger Datenzugriffe
+- LOG-10: Protokollierung personenbezogener Datenexporte
+- LOG-11: Protokollierung kontrollierter Ausnahmezugriffe
+- LOG-12: Protokollierung technischer Systemereignisse
+- LOG-13: Einheitlicher Aufbau von Protokolleinträgen
+- LOG-14: Eindeutige Ereignis-IDs
+- LOG-15: Eindeutige Zuordnung zur handelnden Person oder zum System
+- LOG-16: Nachvollziehbare Zeitangaben
+- LOG-17: Rollen- und zuständigkeitsabhängiger Protokollzugriff
+- LOG-18: Schutz vor indirekter Umgehung von Datenschutzbeschränkungen
+- LOG-19: Schutz vor unberechtigten Änderungen und Löschungen
+- LOG-20: Erkennung von Manipulationsversuchen
+- LOG-21: Nachvollziehbare Korrekturen durch ergänzende Einträge
+- LOG-22: Zentrale Protokollübersicht mit Such- und Filterfunktionen
+- LOG-23: Kontrollierter und protokollierter Export von Protokolldaten
+- LOG-24: Kategoriespezifische Aufbewahrungsfristen
+- LOG-25: Automatisierte und kontrollierte Löschung
+- LOG-26: Automatische Sicherheitsbenachrichtigungen
+- LOG-27: Geschützte lokale Protokollierung im Offlinebetrieb
+- LOG-28: Kontrollierte Synchronisation ohne doppelte Ereigniseinträge
+- LOG-29: Verbot zweckfremder Personen- und Verhaltensüberwachung
+- LOG-30: Erkennung und Behandlung von Ausfällen der Protokollierung
+- LOG-31: Transparente Dokumentation der Aufbewahrungsfristen bzw. Kriterien in der Datenschutzerklärung
+- LOG-32: Anpassbarkeit der Aufbewahrungsfristen an veränderte rechtliche Anforderungen
+- LOG-33: Versionierung der Datenschutzerklärung
+- LOG-34: Nachvollziehbarkeit und autorisierte Freigabe von Änderungen der Aufbewahrungsfristen
+
+Ziele: Nachvollziehbarkeit, Revisionsfähigkeit, Informationssicherheit, Datenschutz, Fehleranalyse, Verantwortlichkeit. Sechs logisch getrennte Kategorien: BP Berechtigungen, SP Sicherheit, PP pädagogische Änderungen, DP Datenschutz, AP Administration, TP Technik. Ereignisse: erfolgreiche/fehlgeschlagene Anmeldungen, Kontoerstellung/Sperrung/Löschung, Rollen-/Rechteänderungen, Genehmigung/Ablehnung, Vertretung, Gruppenübergabe, Bewertungs-/Nachteilsausgleichsänderung, Stationsfreischaltung, besonders geschützte Zugriffe, personenbezogene Exporte, Ausnahmezugriffe, Systemeinstellungen, Sicherung/Wiederherstellung, Softwareveröffentlichung. Keine allgemeinen Klick-, Tastatur-, Bildschirm- oder Bewegungsprofile; erforderliche Lernspielresultate getrennt. Keine zweckfremde Mitarbeiter-/Verhaltensüberwachung. Einheitlicher Eintrag: Ereignis-ID, Zeit, handelnde Person/System, aktive Rolle, Organisation, Geltungsbereich, Aktion, Objekt, Betriebsmodus, Ergebnis; ggf. Gültigkeit, Genehmigung, Begründung und erforderliche zulässige Vorher-/Nachher-Zustände. Keine unnötige Duplizierung sensibler Inhalte; keine Klartextpasswörter, Sitzungstoken, geheime Schlüssel oder Zugangscodes.
+
+| Rolle | BP | SP | PP | DP | AP | TP |
+|---|---|---|---|---|---|---|
+| Systemadministrator | S | S | – | E | S | S |
+| Entwickler | – | E | – | – | – | E |
+| Redakteur | – | – | – | – | – | – |
+| Schuladministrator | S | E | – | E | S | E |
+| Fachschaftsleitung | E | – | E | – | E | – |
+| Lehrkraft | S | – | S | E | E | – |
+| Schüler | – | – | – | – | – | – |
+| Privater Lernender | – | – | – | – | – | – |
+| Gast | – | – | – | – | – | – |
+
+S aufgabenbezogen, E gesondert autorisiert, – kein regulärer Zugriff; Zuständigkeit und D-034 gelten, keine indirekte Datenschutzumgehung; eigene Lernhistorie und Betroffenenrechte unberührt. Append-only im gewöhnlichen Betrieb auch für Administratoren, Korrekturen durch ergänzende Einträge, Manipulationserkennung, geschützte Sicherung, Protokollierung kritischer Änderungen an Protokollierung, kontrollierte rechtlich erforderliche Löschung. Audit Viewer mit Suche und Filtern (Zeitraum, Organisation, Rolle, Ereignis-ID, Kategorie, Ergebnis); personenbezogene Exporte gesondert autorisiert und protokolliert. Vorläufige nicht rechtlich geprüfte Richtwerte: technische Fehler 30 Tage, Anmeldung/Sicherheit 90 Tage, Berechtigungen/Administration/Datenschutzzugriffe/Ausnahmezugriffe 12 Monate, pädagogische Historie nach schulrechtlichem Aufbewahrungs-/Löschkonzept. Fristen in AK-16 rechtlich prüfen; tatsächliche Fristen und gültige Datenschutzerklärung müssen übereinstimmen; konfigurierbar, versioniert und Änderungen autorisiert nachvollziehbar. Kontrollierte begründete überprüfbare Löschsperren bei rechtlicher Pflicht oder laufender Sicherheitsuntersuchung. Benachrichtigungen an zuständige Stellen bei wiederholten Anmeldefehlern, auffälligen Zugriffen, Adminrechtevergabe, Ausnahmezugriff, Manipulationsverdacht, Sicherungs-/Protokollierungsfehlern; datensparsam, Schwellen/Eskalation später. Offline/LAN geschützter lokaler Speicher, eindeutige IDs, lokale Ereigniszeit und zentraler Empfang unterscheidbar, optionale autorisierte Synchronisation mit Integritäts-/Dublettenprüfung, Zeitabweichungen, lokale Manipulation und zwischenzeitlicher Rechteentzug berücksichtigen; lokale Installation ohne Sync nachvollziehbar. Pflichtprotokollierte kritische Aktionen dürfen nicht unbemerkt ohne Protokoll stattfinden; Ausfall darf Schutz nicht umgehen. AK-13 pädagogische Historie, AK-15 Offline/Sync, AK-16 rechtliche/technische Schutzmaßnahmen, AK-19 Betrieb/Sicherung, AK-20 Abnahme. Technische Verfahren, Schwellen, rechtliche Fristen und Abnahmekriterien offen. LOG-31–34 konkretisieren Nutzerergänzung zur Datenschutzerklärung; Detailausgestaltung zur Abschlussprüfung vorgelegt. Keine technische Arbeits-/Produktivfreigabe.
+
+### Zukunftsfeature – moderiertes Schülerfeedback (D-036)
+Vom Projektinhaber ausdrücklich zur späteren Umsetzung vorgemerkt: SuS können Feedback abgeben; zuständige Lehrkraft erhält es, prüft es und kann es anschließend zur weiteren Bearbeitung an das ComputerCampus-Team weiterleiten. Keine automatische Weiterleitung. Datenschutzgerechte Prüfung und Entfernung unnötiger personenbezogener Angaben vor Weitergabe als Konzeptleitlinie. Vorläufiger Name ComputerCampus Feedback; mögliche Kategorien Verbesserung, technischer Fehler, Verständlichkeit, fachlicher Fehler, Spielidee, allgemeines Feedback; mögliche Statusrückmeldung und Integration Game/Teacher/Studio sind noch nicht freigegebene Detailvorschläge. Fachliche Detailplanung später insbesondere AK-08/09/20, Zuordnung und Priorität noch offen. Keine technische Arbeitsfreigabe.
