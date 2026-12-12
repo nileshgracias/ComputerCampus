@@ -45,3 +45,17 @@ Detailanforderungen, Akzeptanzkriterien und vollständige Bereichsfreigaben folg
 
 ## Konzeptionelle Leitlinien D-014
 Siehe docs/reviews/WO-001-KIM.md für alle neun Vorschläge einschließlich Vorbehalten. AK-17 versionierte Modulschnittstelle; AK-18 WCAG 2.2 AA als technisches Ziel und Vergleich 3D/2,5D; AK-20 automatisierte Pflichtprüfungen mit Freigabesperre, unabhängige QS und manuelle Abnahme. Detailanforderungen bleiben offen.
+
+## AK-01 – Projektziele und Produktumfang (Teilfreigabe)
+### AK-01-001 – Übergeordnetes Projektziel
+Status: fachlich freigegeben (D-018).
+
+ComputerCampus ist eine modulare, spielbasierte Bildungsplattform zur Vermittlung von Fachwissen und zum digitalen Erwerb von Kompetenzen.
+
+Sie verbindet eine motivierende, virtuelle und interaktive Campus-Spielwelt mit individuellen und handlungsorientierten Lernpfaden, kompetenzorientierten Aufgaben und professionellen pädagogischen Verwaltungswerkzeugen.
+
+Die Plattform ermöglicht sowohl den Einsatz im regulären Schulunterricht als auch das selbstständige Lernen. Sie unterstützt Lehrkräfte bei der Unterrichtsplanung, Differenzierung, Lernstandserhebung und Dokumentation der individuellen Kompetenzentwicklung.
+
+ComputerCampus soll langfristig schulform-, jahrgangsstufen- und bundeslandübergreifend einsetzbar sein.
+
+Weitere Detailanforderungen, Prioritäten und Akzeptanzkriterien offen.
