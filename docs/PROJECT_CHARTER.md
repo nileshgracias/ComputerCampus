@@ -48,3 +48,34 @@ Detailanforderungen und technische Umsetzung bleiben separat zu definieren und f
 Status: fachliche Grundsatzentscheidung freigegeben (D-021).
 
 ComputerCampus wird zunächst für den Informatikunterricht der Jahrgangsstufe 5 in NRW konzipiert und entwickelt. Nach erfolgreicher technischer und pädagogischer Erprobung sowie Abnahme soll die Plattform schrittweise auf weitere Jahrgangsstufen erweitert werden. Architektur, Lernwelten, Kompetenzmodelle und Verwaltungswerkzeuge sollen von Beginn an jahrgangsstufenübergreifend erweiterbar sein. Konkrete Kriterien für den einwandfreien Betrieb sind in AK-20 noch festzulegen; Erweiterungen bedürfen gesonderter Freigabe. Keine Implementierungsfreigabe.
+
+## Grundlegende Qualitätsziele (D-022)
+
+### AK-01-006 – Grundlegende Qualitätsziele
+Status: fachlich freigegeben (D-022).
+
+| Nr. | Qualitätsziel | Beschreibung |
+|---|---|---|
+| QZ-01 | Pädagogischer Mehrwert | Der Lernerfolg steht im Vordergrund. Spielelemente unterstützen den Kompetenzerwerb und sind kein Selbstzweck. |
+| QZ-02 | Curriculare Orientierung | Lernangebote orientieren sich an den jeweiligen Kernlehrplänen und schulinternen Lehrplänen. |
+| QZ-03 | Handlungsorientierung | Kompetenzen werden durch eigenständiges Handeln, Ausprobieren und Problemlösen erworben. |
+| QZ-04 | Individualisierung | Unterschiedliche Lernstände, Lerngeschwindigkeiten, Förderbedarfe und Nachteilsausgleiche werden berücksichtigt. |
+| QZ-05 | Motivation | Die Spielwelt und ihre Belohnungssysteme fördern die Lernbereitschaft und langfristige Motivation. |
+| QZ-06 | Benutzerfreundlichkeit | Alle Benutzeroberflächen sind intuitiv, verständlich und zielgruppengerecht gestaltet. |
+| QZ-07 | Barrierefreiheit | Möglichst alle Lernenden erhalten einen gleichberechtigten Zugang zur Plattform. |
+| QZ-08 | Datenschutz und Informationssicherheit | Personenbezogene Daten werden geschützt und nur im erforderlichen Umfang verarbeitet. |
+| QZ-09 | Zuverlässigkeit | Die Plattform arbeitet stabil. Lernfortschritte und Arbeitsergebnisse werden zuverlässig gespeichert. |
+| QZ-10 | Performance und Kompatibilität | ComputerCampus soll auch auf leistungsschwächeren schulischen Endgeräten zuverlässig nutzbar sein. |
+| QZ-11 | Modularität und Erweiterbarkeit | Neue Lernwelten, Funktionen, Jahrgangsstufen, Unterrichtsfächer und Lehrpläne lassen sich langfristig integrieren. |
+| QZ-12 | Wartbarkeit und Qualitätssicherung | Der Quellcode ist strukturiert, nachvollziehbar, dokumentiert und überprüfbar. Änderungen unterliegen geregelten Prüf- und Freigabeprozessen. |
+
+#### Entwicklungsgrundsätze
+- Pädagogik vor Unterhaltung: Der Lernerfolg hat Vorrang vor reinen Spielelementen.
+- Qualität vor Quantität: Bestehende Lernangebote werden zuverlässig fertiggestellt, bevor weitere hinzukommen.
+- Datenschutz von Anfang an: Datenschutz und Informationssicherheit sind Bestandteil der Architektur und keine nachträgliche Ergänzung.
+- Wiederverwendbarkeit vor Mehrfachentwicklung: Gemeinsame Funktionen und Komponenten werden möglichst zentral entwickelt.
+- Prüfung vor Freigabe: Keine Produktivsetzung ohne die erforderlichen Prüfungen, Abnahmen und Freigaben.
+
+#### Prüf- und Abnahmeprozess
+Qualitätsziel → konkrete Anforderung → messbares Akzeptanzkriterium → technische und pädagogische Prüfung → Abnahme durch Nilesh.
+Konkrete Messwerte und Akzeptanzkriterien werden in den jeweiligen Anforderungsbereichen ausgearbeitet. Ladezeiten und Gerätemindestanforderungen nicht vor der Machbarkeitsstudie pauschal festlegen. Bestehende Entscheidungen, insbesondere D-008, D-014 und D-017, bleiben gültig. Keine Implementierungsfreigabe.
