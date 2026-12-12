@@ -39,3 +39,6 @@ Akzeptanzkriterium (zur späteren Detailprüfung): Testdatenbestände, Fixtures,
 - AK-18: Gerätemindestanforderungen durch Machbarkeitsprototyp ermitteln.
 - AK-19: Lizenzklärung mit Alexander Trapp durch Nilesh; endgültige Lizenzentscheidung offen.
 Detailanforderungen, Akzeptanzkriterien und vollständige Bereichsfreigaben folgen. Keine Implementierungsfreigabe.
+
+## Ergänzung Belohnungssysteme (D-012)
+- AK-07 / AK-09: ComputerCampus stellt zusätzliche optionale Belohnungssysteme bereit, die Lehrkräfte aktivieren können. Lehrkräfte können eigene Belohnungssysteme und aufgabenbezogene Bedingungen einpflegen, auch für reale Belohnungen. Fachliche Grundsatzentscheidung freigegeben; konkrete Systeme, Berechtigungen, Ausgabeverfahren und Akzeptanzkriterien noch abzustimmen. D-008 gilt weiterhin. Keine Implementierungsfreigabe.
