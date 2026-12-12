@@ -23,3 +23,9 @@ Noch keine vollständige Bereichsfreigabe. Bestehende Einzelentscheidungen siehe
 
 ## Freigegebene übergreifende Entwicklungsstrategie
 D-006: Campuswelt zuerst, Referenzgebäude Maus & Tastatur, modularer Baukasten und parallele Gebäudeentwicklung. Backend-Architektur, Datenmodell und Schnittstellen früh berücksichtigen. Detailanforderungen und Akzeptanzkriterien bleiben offen; keine Implementierungsfreigabe.
+
+## AK-16 – Datenschutz und Informationssicherheit (Teilfreigabe)
+### AK-16-001 – Ausschließlich fiktive Testdaten
+Priorität: MUST. Status: fachlich freigegeben (D-008); Umsetzung nicht geprüft.
+Während Entwicklung und Test ausschließlich synthetische bzw. fiktive Testdaten verwenden, insbesondere für Schulen, Klassen, Schüler, Lehrkräfte, Konten, Berechtigungen, Lernstände, Bewertungen, Fördermaßnahmen und Spielstände. Keine Rückschlüsse auf reale Personen ermöglichen. Reale personenbezogene Daten erst nach gesonderter ausdrücklicher Freigabe und vorheriger datenschutzrechtlicher und technischer Prüfung. Keine personenbezogenen Schülerdaten oder Geheimnisse im öffentlichen Repository.
+Akzeptanzkriterium (zur späteren Detailprüfung): Testdatenbestände, Fixtures, Demos und Testberichte enthalten keine realen personenbezogenen Daten. AK-16 insgesamt bleibt offen.
