@@ -1,7 +1,7 @@
 # Projektstatus – 12.12.2026
 
-## Aktueller verbindlicher Stand (D-037)
-Phase M-00: Anforderungsdefinition und Vorbereitung Stabilisierung. AK-01 Gesamtfreigabe D-023; AK-02 alle acht Einzelpunkte und zwölf QS-Korrekturen sowie LOG-31–34 fachlich freigegeben, Gesamtfreigabe noch offen. 1/20 Bereiche abschließend freigegeben; 10 % anteiliger fachlicher Planungsfortschritt. Nächster fachlicher Schritt: erneute Konsistenzprüfung und gesonderte Gesamtfreigabe AK-02, danach AK-03. Zukunftsfeature moderiertes Schülerfeedback D-036 vorgemerkt. WO-002 dokumentarisch abgenommen D-027; WO-003 Nachprüfung gemäß D-031 freigegeben, Abnahme offen; WO-004 nicht arbeitsfreigegeben. Keine zusätzliche technische Arbeits-, Merge- oder Produktivfreigabe. D-008 gilt.
+## Aktueller verbindlicher Stand (D-038)
+Phase M-00: Anforderungsdefinition und Vorbereitung Stabilisierung. AK-01 Gesamtfreigabe D-023; AK-02 alle acht Einzelpunkte und zwölf QS-Korrekturen sowie LOG-31–34 fachlich freigegeben, Gesamtfreigabe D-038 erteilt. 2/20 Bereiche abschließend freigegeben; 10 % anteiliger fachlicher Planungsfortschritt. Nächster fachlicher Schritt: AK-03 – Campus-Spielwelt und Navigation. Zukunftsfeature moderiertes Schülerfeedback D-036 vorgemerkt. WO-002 dokumentarisch abgenommen D-027; WO-003 Nachprüfung gemäß D-031 freigegeben, Abnahme offen; WO-004 nicht arbeitsfreigegeben. Keine zusätzliche technische Arbeits-, Merge- oder Produktivfreigabe. D-008 gilt.
 
 ## Historische Statusmeldungen (nicht als aktueller Stand interpretieren)
 Phase: M-00 / Anforderungsdefinition und Vorbereitung Stabilisierung.
@@ -37,3 +37,6 @@ D-034: AK-02-006 fachlich freigegeben (PRIV-01–25), bei Bedarf erweiterbar. AK
 D-035: AK-02-007 fachlich freigegeben (PERM-01–25). AK-02: 7/8 Planungspunkte = 87,5 %. Nächster Punkt AK-02-008 – Protokollierung und Nachvollziehbarkeit. Keine weitere technische Freigabe.
 
 D-036: AK-02-008 fachlich freigegeben mit Nutzerergänzung Datenschutzerklärung (LOG-01–34, Konkretisierung zur Abschlussprüfung). Alle acht Planungspunkte bearbeitet; AK-02 Gesamtfreigabe nach Abschlussprüfung noch offen. Zukunftsfeature moderiertes Schülerfeedback vorgemerkt. Keine weitere technische Freigabe.
+
+
+D-038 (12.12.2026, Nilesh): Abschließende fachliche Gesamtfreigabe AK-02 einschließlich aller Ergänzungen und QS-Korrekturen (D-037, LOG-31–34). Keine technische Arbeits-, Implementierungs-, Merge- oder Produktivfreigabe. Offene technische und rechtliche Detailprüfungen bleiben bestehen.
