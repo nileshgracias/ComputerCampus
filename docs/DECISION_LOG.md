@@ -37,3 +37,5 @@
 - D-024 (12.12.2026, Nilesh, freigegeben): Neun Benutzerrollen, Produktzuordnung, Mehrfachrollen, Organisationsstruktur und sechs Sicherheitsgrundsätze gemäß AK-02-001 bestätigt. Konkrete Rechte und technische Einführungsreihenfolge offen. Keine Implementierungsfreigabe.
 
 - D-025 (12.12.2026, Nilesh, freigegeben): Hybrides Berechtigungskonzept, zwölf Berechtigungsarten, konzeptionelle Matrix, individuelle Rechte und Schutzbereiche gemäß AK-02-002 bestätigt. Detaillierte Einzelrechte und technische Akzeptanzkriterien offen; keine Implementierungsfreigabe.
+
+- D-026 (12.12.2026, Nilesh, freigegeben): Organisations- und Verwaltungsstruktur AK-02-003 einschließlich ORG-01 bis ORG-14 bestätigt. Klassen und Lerngruppen unabhängig; klassen- und jahrgangsübergreifende Gruppen und mehrere Lehrkräfte je Gruppe vorsehen. Keine Implementierungsfreigabe.
