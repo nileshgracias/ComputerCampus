@@ -19,3 +19,6 @@ AK-02-002 fachliches Berechtigungskonzept freigegeben (D-025); nächster Planung
 AK-02-003 fachlich freigegeben (D-026); nächster Planungspunkt AK-02-004 Benutzer- und Kontenverwaltung. AK-02 insgesamt offen.
 
 D-027 bis D-030: WO-002 dokumentarisch abgenommen, WO-003 Nachprüfung ausstehend; P-CL-010–012 fachlich entschieden. Separater Integrationsbranch vorgesehen, keine neue technische Arbeits-, Merge- oder Produktivfreigabe. AK-02-004 weiterhin nächster fachlicher Planungspunkt.
+
+
+D-031 (12.12.2026, Nilesh, freigegeben): Technische Arbeitsfreigabe für die Nachprüfung und Nachbesserung von WO-003 gemäß vorbereitetem Arbeitsauftrag: doppelte/widersprüchliche Ergebnisse, verbindliche Browsermatrix, weitere Auswertungsprüfungen (fehlende/beschädigte/unvollständige Berichte, ungültige Konfigurationen, nicht registrierte Tests, Pflichtprüfungen, Zusammenführung und Manifestintegrität), Selbsttests, vollständige CI und ergänzter Übergabebericht. Ausschließlich work/wo-003, fiktive Testdaten, keine Anwendungsänderungen, kein WO-004, keine Repository-Einstellungsänderungen, keine Integration, kein Merge und keine Produktivsetzung. Abschließende Abnahme bleibt offen.
