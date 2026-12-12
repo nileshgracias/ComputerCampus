@@ -17,3 +17,5 @@ AK-02-001 fachlich freigegeben (D-024); nächster Planungspunkt AK-02-002 Rollen
 AK-02-002 fachliches Berechtigungskonzept freigegeben (D-025); nächster Planungspunkt AK-02-003 Organisations- und Verwaltungsstruktur. AK-02 insgesamt offen.
 
 AK-02-003 fachlich freigegeben (D-026); nächster Planungspunkt AK-02-004 Benutzer- und Kontenverwaltung. AK-02 insgesamt offen.
+
+D-027 bis D-030: WO-002 dokumentarisch abgenommen, WO-003 Nachprüfung ausstehend; P-CL-010–012 fachlich entschieden. Separater Integrationsbranch vorgesehen, keine neue technische Arbeits-, Merge- oder Produktivfreigabe. AK-02-004 weiterhin nächster fachlicher Planungspunkt.
