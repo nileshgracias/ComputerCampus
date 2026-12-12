@@ -57,3 +57,6 @@ D-031 (12.12.2026, Nilesh, freigegeben): Technische Arbeitsfreigabe für die Nac
 - D-035 (12.12.2026, Nilesh): AK-02-007 fachlich freigegeben einschließlich PERM-01 bis PERM-25, Vergabebefugnissen, drei Sicherheitsstufen, verbindlichem Vier-Augen-Prinzip bei kritischen Rechten, Berechtigungsassistent, Widerruf und konfigurierbaren Rezertifizierungsintervallen gemäß REQUIREMENTS.md. Keine technische Arbeits- oder Produktivfreigabe.
 
 - D-036 (12.12.2026, Nilesh): AK-02-008 fachlich freigegeben (LOG-01–30) mit verbindlicher Ergänzung: Aufbewahrungsfristen in Datenschutzerklärung aufnehmen und an geltendes Recht anpassbar halten (LOG-31–34 als Konkretisierung zur Abschlussprüfung). Zukunftsfeature Schülerfeedback an Lehrkraft, nach deren Prüfung optionale Weiterleitung an Entwicklungsteam vorgemerkt. Keine technische Freigabe; AK-02 Abschlussprüfung und gesonderte Gesamtfreigabe ausstehend.
+
+
+- D-037 (12.12.2026, Nilesh, freigegeben): QS-02-001 bis QS-02-012 gemäß docs/reviews/AK-02-KIM.md sowie LOG-31 bis LOG-34 fachlich freigegeben. Konsolidierung und erneute Konsistenzprüfung beauftragt. AK-02 Gesamtfreigabe gesondert ausstehend. Keine technische Arbeits-, Merge- oder Produktivfreigabe.
