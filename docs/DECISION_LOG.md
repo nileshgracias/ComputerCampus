@@ -66,3 +66,6 @@ D-031 (12.12.2026, Nilesh, freigegeben): Technische Arbeitsfreigabe für die Nac
 
 
 D-039 (12.12.2026, Nilesh): Teilabnahme WO-003 Nachbesserung (Commit 4538503) mit Restpunkten QS-WO003-003–006. Integration gemäß D-030 vorbereiten: feste Manifestreferenz 0d288bf, inhaltliche unabhängige Freigabeprüfung, erweiterte Berichtsvalidierung mit Negativtests, erfolgreiche Browser-Jobs als zusätzliche Gate-Bedingung; D-029 Doppelklick Maus/Touchpad als Pflichtprüfung und konkrete serious/critical Altbefunde als Vergleichsbasis. Branch-Schutz und gepinnte Actions gemäß D-028 gesondert absichern. Keine technische Arbeits-, Merge- oder Produktivfreigabe. Quellcode-/Blobprüfung bestätigt unveränderte acht Anwendungsdateien, sieben Testdateien und Manifest; CI-Zusammenfassung gelesen, Rohberichte und Actions-Protokolle nicht unabhängig verifiziert, keine eigene Testausführung.
+
+
+D-040 (12.12.2026, Nilesh): Technische Arbeitsfreigabe ausschließlich für Integration WO-002/WO-003 gemäß D-039 und WO-003-INTEGRATION.md auf separatem Integrationsbranch. Keine Freigabe WO-004, keine Anwendungsänderung, kein Merge nach main, keine Produktivsetzung, keine Repository-Einstellungsänderung. Übergabe an Kim zur unabhängigen Prüfung.
