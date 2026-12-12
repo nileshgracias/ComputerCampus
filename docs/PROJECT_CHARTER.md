@@ -79,3 +79,6 @@ Status: fachlich freigegeben (D-022).
 #### Prüf- und Abnahmeprozess
 Qualitätsziel → konkrete Anforderung → messbares Akzeptanzkriterium → technische und pädagogische Prüfung → Abnahme durch Nilesh.
 Konkrete Messwerte und Akzeptanzkriterien werden in den jeweiligen Anforderungsbereichen ausgearbeitet. Ladezeiten und Gerätemindestanforderungen nicht vor der Machbarkeitsstudie pauschal festlegen. Bestehende Entscheidungen, insbesondere D-008, D-014 und D-017, bleiben gültig. Keine Implementierungsfreigabe.
+
+## Fachliche Bereichsfreigabe AK-01 (D-023)
+Nilesh hat AK-01 einschließlich aller sechs Planungspunkte abschließend fachlich freigegeben. Keine technische Implementierungsfreigabe oder Produktivfreigabe.
