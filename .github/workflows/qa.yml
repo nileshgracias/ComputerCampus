@@ -1,0 +1,106 @@
+# WO-003 – Automatisierte Qualitätssicherung. Keine Produktivsetzung, keine Schreibrechte.
+name: QA
+
+on:
+  pull_request:
+  push:
+    branches: ['work/**', 'audit/**', 'main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    name: Selbsttest Auswertung
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node qa/tools/selftest-summary.mjs
+
+  browser-tests:
+    name: Tests (${{ matrix.project }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit]
+    defaults:
+      run:
+        working-directory: qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.project }}
+      - name: Playwright (${{ matrix.project }})
+        # Ergebnis wird erst im Job "Gesamtstatus" bewertet; dieser Schritt darf den Lauf nicht abbrechen.
+        continue-on-error: true
+        run: npx playwright test --project=${{ matrix.project }}
+        env:
+          CI: 'true'
+          QA_REPORT_NAME: ${{ matrix.project }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-report-${{ matrix.project }}
+          path: |
+            qa/reports/
+            qa/test-results/
+          retention-days: 14
+
+  summary:
+    name: Gesamtstatus
+    runs-on: ubuntu-24.04
+    needs: [selftest, browser-tests]
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: qa-report-*
+          path: downloaded
+      - name: Berichte zusammenführen und bewerten
+        run: |
+          mkdir -p qa/reports
+          find downloaded -name 'results-*.json' -exec cp {} qa/reports/ \;
+          ls -la qa/reports
+          node qa/tools/qa-summary.mjs qa/reports/results-*.json
+      - name: Selbsttest muss bestanden sein
+        if: needs.selftest.result != 'success'
+        run: |
+          echo "Selbsttest der Auswertung fehlgeschlagen oder nicht ausgeführt"
+          exit 1
+
+  preview-package:
+    name: Vorschau-Paket (Artefakt, keine Veröffentlichung)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Statische Seite ohne Prüfwerkzeuge packen
+        run: |
+          mkdir -p preview
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'qa' --exclude 'preview' ./ preview/site/
+          cat > preview/LIESMICH.txt <<'TXT'
+          Vorschau dieses Standes (nicht veröffentlicht).
+          Starten: im Ordner "site" einen lokalen Webserver ausführen, z. B. "python3 -m http.server 8000",
+          dann http://localhost:8000/ öffnen. Datei:// wird nicht unterstützt (siehe WO-001, Abschnitt 10).
+          TXT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vorschau-${{ github.sha }}
+          path: preview/
+          retention-days: 14

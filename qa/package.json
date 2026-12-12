@@ -1,0 +1,22 @@
+{
+  "name": "computercampus-qa",
+  "private": true,
+  "description": "Automatisierte Qualitätssicherung ComputerCampus (WO-003). Kein Anwendungscode.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "summary": "node tools/qa-summary.mjs reports/results-*.json",
+    "secrets": "cd .. && git ls-files --cached --others --exclude-standard | grep -v package-lock.json | xargs qa/node_modules/.bin/secretlint --secretlintrc qa/.secretlintrc.json",
+    "qa:local": "node tools/run-local.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@secretlint/secretlint-rule-preset-recommend": "9.3.4",
+    "axe-core": "4.14.1",
+    "secretlint": "9.3.4"
+  }
+}
