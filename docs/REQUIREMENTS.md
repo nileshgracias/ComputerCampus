@@ -198,3 +198,39 @@ Klassen und Lerngruppen sind eigenständige Organisationseinheiten. Lerngruppen 
 - D-028 (12.12.2026, Nilesh, freigegeben): P-CL-010 Namensnennung konzeptionell, Umsetzung nach Rückmeldung Alexander Trapp; einheitliche Herkunfts-/Lizenzanzeige langfristig. P-CL-011 standardisierte versionierte Testschnittstelle in AK-17, manipulierende Testfunktionen nicht im Produktivsystem, automatisiert prüfen. P-CL-012 Branch-Schutz, verbindlicher QA-Status, keine direkten Pushes, Actions auf Commit-SHA pinnen, automatische Updatevorschläge ohne automatische Übernahme, Vorschauartefakt behalten, Vorschau-URL später; Branch-Schutz erst nach Integrationsplanung.
 - D-029 (12.12.2026, Nilesh, freigegeben): Direktzugriff auf gesperrte Stationen zuverlässig unterbinden, autorisierte individuelle Freischaltung durch Lehrkraft ermöglichen; nicht nur UI-Sperre. Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße, Mini-Campus automatisiert und manuell prüfen, WCAG 2.2 AA als Ziel mit später konkretisierten Kriterien. Doppelklick nicht als erfolgreicher Einfachklick werten. Tastatur-Challenge-Bestehensregel in AK-06. CI auch bei Änderungen an main, keine automatische Produktivsetzung.
 Zuordnung: AK-06 Klickbewertung/Tastatur-Challenge; AK-09/11 individuelle Freischaltung; AK-14/16 Zugriffsschutz; AK-17 Testschnittstelle; AK-18 Barrierefreiheit; AK-19 Attribution; AK-20 CI und Abnahme. Detailkriterien offen.
+
+## AK-02-004 – Benutzer- und Kontenverwaltung (D-032, fachlich freigegeben)
+- USR-01: Rollenabhängige Kontoerstellung
+- USR-02: Manuelle Erstellung von Schülerkonten
+- USR-03: Excel- und CSV-Import mit Vorschau
+- USR-04: Einladungssystem
+- USR-05: Schülerkonten ohne eigene E-Mail-Adresse
+- USR-06: Erkennung und kontrollierte Behandlung von Doppelkonten
+- USR-07: Trennung von Verwaltungs- und Spielprofil
+- USR-08: Selbstständige Anpassung von Avatar und Pseudonym
+- USR-09: Zielgruppengerechte Anmeldeverfahren
+- USR-10: Zwei-Faktor-Authentifizierung
+- USR-11: Erweiterbarkeit um schulisches Single Sign-on
+- USR-12: Passwort- und Zugangswiederherstellung
+- USR-13: Deaktivierung und Reaktivierung
+- USR-14: Archivierung und datenschutzkonforme Löschung
+- USR-15: Dauerhafte eindeutige Benutzer-ID
+- USR-16: Druckbare persönliche Zugangskarten als PDF
+- USR-17: Gemeinsame Kontenerstellung für mehrere SuS
+- USR-18: Widerruf und Neuerstellung persönlicher Zugangscodes ohne Verlust des Lernfortschritts
+- USR-19: Standard-Anmeldename Vorname.Nachname
+- USR-20: Alternative Anmeldung über Alias nach Erstanmeldung
+- USR-21: Kontrollierte Behandlung identischer Anmeldenamen und Aliase
+- USR-22: Trennung unveränderlicher interner ID von veränderbaren Anmeldenamen
+- USR-23: Verbindliche Aliasvergabe bei Erstanmeldung
+- USR-24: Prüfung auf eigenen Klarnamen und erkennbare Abwandlungen
+- USR-25: Prüfung auf nicht jugendfreie, beleidigende und diskriminierende Bezeichnungen einschließlich erkennbarer Umgehungsversuche
+- USR-26: Automatische zulässige Aliasvorschläge
+- USR-27: Ausschließlich Alias als sichtbarer Benutzername in der Spielwelt
+- USR-28: Verbindlicher pädagogischer Infotext zur Bedeutung eines Alias
+- USR-29: Zentral verwaltbarer mehrsprachiger Wortfilter
+- USR-30: Schulinterne zusätzliche Sperrbegriffe
+- USR-31: Rollenabhängiges Zurücksetzen unangemessener Aliase ohne Fortschrittsverlust
+- USR-32: Aliasprüfung online, offline und im Schulnetzwerk
+
+Konten: Systemadministratoren durch autorisierte Plattformverwaltung; Entwickler/Redakteure per Einladung; Schuladministratoren per Einladung oder verifizierter Schulregistrierung; Fachschaftsleitung durch autorisierte Schulverwaltung; Lehrkräfte per Selbstregistrierung oder Einladung; SuS durch Lehrkraft/Schuladministrator; private Lernende per Selbstregistrierung; Gäste ohne Konto. Import mit Vorschau und Dublettenprüfung, persönliche Einladungscodes. Erwachsene E-Mail/Passwort, SuS Benutzername/Passwort oder persönliche QR-/Zugangscodes, 2FA für administrative und besonders geschützte Konten; Codes widerrufbar und gegebenenfalls zeitlich begrenzt, kein Fremdkontozugriff allein über Gruppencode. Lebenszyklus Erstellung, Aktivierung, Nutzung, Sperrung/Deaktivierung, Reaktivierung, Archivierung und rechtmäßige Löschung. Verwaltungsdaten nur autorisierte Personen, Spielprofil selbst gestaltbar. Klarname als Standard-Anmeldename, Alias alternativ nach Erstanmeldung, Groß-/Kleinschreibung unerheblich, eindeutige Zuordnung. Erstanmeldung mit Passwortwechsel bei vorläufigem Passwort, verbindlicher Alias und Avatar vor Spielzugang. Infotext erklärt Fantasienamen, Schutz persönlicher Daten, keine echten Namen oder persönlichen Informationen, keine Schimpfwörter, respektvolle Auswahl. Filter lokal verfügbar, Deutsch/Englisch mindestens, erkennt offensichtliche Abwandlungen, vulgäre, sexualisierte, diskriminierende und menschenverachtende Inhalte. Systemadministrator verwaltet globalen Filter; Schuladministrator ergänzt schulinterne Sperren; Lehrkraft meldet Begriffe und setzt unangemessene Aliase im Zuständigkeitsbereich zurück; keine Aufhebung globaler Sperren durch Schule. Nach Rücksetzung neuer zulässiger Alias bei nächster Anmeldung. Kontrollierte menschliche Prüfung bei Fehlentscheidungen; Filter garantiert keine Anonymität oder vollständige Erkennung. Verbindliche Prüfung serverseitig bzw. lokaler Schulserver; konkrete Offline-Standalone-Absicherung, Namensräume, Zeichen-/Längengrenzen, Sicherheitsmechanismen, Aufbewahrung und Abnahmekriterien später konkretisieren. Keine technische Arbeits- oder Produktivfreigabe.
