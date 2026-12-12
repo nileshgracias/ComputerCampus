@@ -30,3 +30,21 @@ ComputerCampus konzentriert sich in seiner ersten Entwicklungsphase auf die Verm
 | Private Lernende | Ergänzend | Selbstständiges Lernen |
 
 Benutzerrollen und Zugriffsberechtigungen werden in AK-02 definiert.
+
+## Produktumfang und jahrgangsstufenbezogene Entwicklungsstrategie (D-021)
+
+### AK-01-004 – Produktumfang
+Status: fachlich freigegeben (D-021).
+
+Gemeinsamer modularer Anwendungskern; Game, Teacher und Studio sind Benutzeroberflächen eines gemeinsamen Systems, Local ist eine alternative Betriebsform.
+- ComputerCampus Game: Campus-Spielwelt, Gebäude, Lernräume, Lernstationen, Lernspiele, Aufgaben, Challenges, individuelle Lernpfade, Avatare, Charaktere, Campus-Hund, Belohnungssysteme, persönliche Lernfortschritte und differenzierte Lernangebote.
+- ComputerCampus Teacher: Klassen und Lerngruppen, Unterrichtsplanung, Freischaltungen, Lernstandserhebung, historische Kompetenzdokumentation, individuelle Förderung, Nachteilsausgleich, eigene Belohnungssysteme, analoge Arbeitsblätter, Tests und Klassenarbeiten, schulinterne Lehrpläne, Auswertungen und Exporte.
+- ComputerCampus Studio: Lernwelten, Gebäude und Räume, Charaktere und Dialoge, Aufgaben, Kernlehrpläne und Kompetenzmodelle, Funktionserweiterungen, Versionsverwaltung, Vorschau/Test und Verwaltung von Softwarefreigaben.
+- ComputerCampus Local: lokaler Schulserver, Schulnetzwerkbetrieb, lokale Spielstände, Datensicherung/Wiederherstellung, Import/Export, optionale Synchronisierung, Installations- und Bedienungsassistent.
+
+Detailanforderungen und technische Umsetzung bleiben separat zu definieren und freizugeben.
+
+### AK-01-005 – Jahrgangsstufenbezogene Entwicklungsstrategie
+Status: fachliche Grundsatzentscheidung freigegeben (D-021).
+
+ComputerCampus wird zunächst für den Informatikunterricht der Jahrgangsstufe 5 in NRW konzipiert und entwickelt. Nach erfolgreicher technischer und pädagogischer Erprobung sowie Abnahme soll die Plattform schrittweise auf weitere Jahrgangsstufen erweitert werden. Architektur, Lernwelten, Kompetenzmodelle und Verwaltungswerkzeuge sollen von Beginn an jahrgangsstufenübergreifend erweiterbar sein. Konkrete Kriterien für den einwandfreien Betrieb sind in AK-20 noch festzulegen; Erweiterungen bedürfen gesonderter Freigabe. Keine Implementierungsfreigabe.
