@@ -27,3 +27,5 @@
 - D-019 (12.12.2026, Nilesh, freigegeben): AK-01 Variante B – Informatik zuerst, fachübergreifend erweiterbar. Weitere Unterrichtsfächer zunächst außerhalb des Entwicklungsumfangs; spätere Erweiterung architektonisch vorsehen. Keine Implementierungsfreigabe.
 
 - D-020 (12.12.2026, Nilesh, freigegeben): Zielgruppen und Einteilung gemäß AK-01-003 bestätigt. Rollen und Berechtigungen bleiben AK-02 vorbehalten.
+
+- D-021 (12.12.2026, Nilesh, freigegeben): Produktumfang Game, Teacher, Studio und Local gemäß AK-01-004 einschließlich gemeinsamem Anwendungskern bestätigt. Zunächst Jahrgangsstufe 5 (Informatik, NRW); nach einwandfreiem Betrieb Erweiterung auf weitere Jahrgangsstufen ermöglichen (AK-01-005). Konkrete Abnahmekriterien und Erweiterungsfreigaben bleiben offen. Keine Implementierungsfreigabe.
