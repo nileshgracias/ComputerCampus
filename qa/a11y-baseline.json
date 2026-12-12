@@ -1,0 +1,202 @@
+{
+ "schema": "cc.a11y-baseline/1",
+ "description": "Dokumentierter Altbestand konkreter axe-Befunde (serious/critical) des unveränderten Anwendungsstands (Anwendungsdateien identisch mit main a230e79 und dec3fba). Keine Aussage über WCAG-Konformität.",
+ "source": {
+  "commit": "2895359cdf9c92265484322c925f23cf23063cc4",
+  "ciRun": "48933683990",
+  "stabilityCheckRun": "48932879857 (chromium/firefox identisch)",
+  "axeCore": "4.14.1",
+  "playwright": "1.63.0",
+  "tags": [
+   "wcag2a",
+   "wcag2aa",
+   "wcag21a",
+   "wcag21aa",
+   "wcag22aa"
+  ],
+  "impacts": [
+   "serious",
+   "critical"
+  ],
+  "method": "qa/tests/07-a11y-regression.spec.mjs, Erfassung über a11y-capture-Annotationen, Übernahme aus den CI-Protokollen (tools/print-a11y-captures.mjs)"
+ },
+ "entries": {
+  "chromium": {
+   "start:/": [
+    "color-contrast|serious|.locked:nth-child(2) > .number",
+    "color-contrast|serious|.locked:nth-child(2) > .status",
+    "color-contrast|serious|.locked:nth-child(2) > p",
+    "color-contrast|serious|.locked:nth-child(3) > .number",
+    "color-contrast|serious|.locked:nth-child(3) > .status",
+    "color-contrast|serious|.locked:nth-child(3) > p",
+    "color-contrast|serious|.locked:nth-child(4) > .number",
+    "color-contrast|serious|.locked:nth-child(4) > .status",
+    "color-contrast|serious|.locked:nth-child(4) > p",
+    "color-contrast|serious|.locked:nth-child(5) > .number",
+    "color-contrast|serious|.locked:nth-child(5) > .status",
+    "color-contrast|serious|.locked:nth-child(5) > p",
+    "color-contrast|serious|.locked:nth-child(6) > .number",
+    "color-contrast|serious|.locked:nth-child(6) > .status",
+    "color-contrast|serious|.locked:nth-child(6) > p"
+   ],
+   "start:/games/": [
+    "color-contrast|serious|#keyboard-card > p:nth-child(3)",
+    "color-contrast|serious|#keyboard-link",
+    "color-contrast|serious|#keyboard-status",
+    "color-contrast|serious|#race-card > .status",
+    "color-contrast|serious|#race-card > p:nth-child(3)"
+   ],
+   "start:/games/maus/": [
+    "color-contrast|serious|.b-blue",
+    "color-contrast|serious|.b-green"
+   ],
+   "start:/games/touchpad/": [
+    "color-contrast|serious|.b-blue",
+    "color-contrast|serious|.b-green"
+   ],
+   "start:/games/tastatur/": [],
+   "start:/games/tipp-rennen/": [
+    "color-contrast|serious|.b-v",
+    "color-contrast|serious|.b-y"
+   ],
+   "challenge:maus:single": [],
+   "challenge:maus:double": [],
+   "challenge:maus:right": [],
+   "challenge:maus:close": [
+    "color-contrast|serious|.win-body"
+   ],
+   "challenge:maus:drag": [
+    "color-contrast|serious|.win-body",
+    "color-contrast|serious|.win-titlebar > span:nth-child(2)"
+   ],
+   "challenge:touchpad:single": [],
+   "challenge:touchpad:double": [],
+   "challenge:touchpad:right": [],
+   "challenge:touchpad:close": [
+    "color-contrast|serious|.win-body"
+   ],
+   "challenge:touchpad:drag": [
+    "color-contrast|serious|.win-body",
+    "color-contrast|serious|.win-titlebar > span:nth-child(2)"
+   ]
+  },
+  "firefox": {
+   "start:/": [
+    "color-contrast|serious|.locked:nth-child(2) > .number",
+    "color-contrast|serious|.locked:nth-child(2) > .status",
+    "color-contrast|serious|.locked:nth-child(2) > p",
+    "color-contrast|serious|.locked:nth-child(3) > .number",
+    "color-contrast|serious|.locked:nth-child(3) > .status",
+    "color-contrast|serious|.locked:nth-child(3) > p",
+    "color-contrast|serious|.locked:nth-child(4) > .number",
+    "color-contrast|serious|.locked:nth-child(4) > .status",
+    "color-contrast|serious|.locked:nth-child(4) > p",
+    "color-contrast|serious|.locked:nth-child(5) > .number",
+    "color-contrast|serious|.locked:nth-child(5) > .status",
+    "color-contrast|serious|.locked:nth-child(5) > p",
+    "color-contrast|serious|.locked:nth-child(6) > .number",
+    "color-contrast|serious|.locked:nth-child(6) > .status",
+    "color-contrast|serious|.locked:nth-child(6) > p"
+   ],
+   "start:/games/": [
+    "color-contrast|serious|#keyboard-card > p:nth-child(3)",
+    "color-contrast|serious|#keyboard-link",
+    "color-contrast|serious|#keyboard-status",
+    "color-contrast|serious|#race-card > .status",
+    "color-contrast|serious|#race-card > p:nth-child(3)"
+   ],
+   "start:/games/maus/": [
+    "color-contrast|serious|.b-blue",
+    "color-contrast|serious|.b-green"
+   ],
+   "start:/games/touchpad/": [
+    "color-contrast|serious|.b-blue",
+    "color-contrast|serious|.b-green"
+   ],
+   "start:/games/tastatur/": [],
+   "start:/games/tipp-rennen/": [
+    "color-contrast|serious|.b-v",
+    "color-contrast|serious|.b-y"
+   ],
+   "challenge:maus:single": [],
+   "challenge:maus:double": [],
+   "challenge:maus:right": [],
+   "challenge:maus:close": [
+    "color-contrast|serious|.win-body"
+   ],
+   "challenge:maus:drag": [
+    "color-contrast|serious|.win-body",
+    "color-contrast|serious|.win-titlebar > span:nth-child(2)"
+   ],
+   "challenge:touchpad:single": [],
+   "challenge:touchpad:double": [],
+   "challenge:touchpad:right": [],
+   "challenge:touchpad:close": [
+    "color-contrast|serious|.win-body"
+   ],
+   "challenge:touchpad:drag": [
+    "color-contrast|serious|.win-body",
+    "color-contrast|serious|.win-titlebar > span:nth-child(2)"
+   ]
+  },
+  "webkit": {
+   "start:/": [
+    "color-contrast|serious|.locked:nth-child(2) > .number",
+    "color-contrast|serious|.locked:nth-child(2) > .status",
+    "color-contrast|serious|.locked:nth-child(2) > p",
+    "color-contrast|serious|.locked:nth-child(3) > .number",
+    "color-contrast|serious|.locked:nth-child(3) > .status",
+    "color-contrast|serious|.locked:nth-child(3) > p",
+    "color-contrast|serious|.locked:nth-child(4) > .number",
+    "color-contrast|serious|.locked:nth-child(4) > .status",
+    "color-contrast|serious|.locked:nth-child(4) > p",
+    "color-contrast|serious|.locked:nth-child(5) > .number",
+    "color-contrast|serious|.locked:nth-child(5) > .status",
+    "color-contrast|serious|.locked:nth-child(5) > p",
+    "color-contrast|serious|.locked:nth-child(6) > .number",
+    "color-contrast|serious|.locked:nth-child(6) > .status",
+    "color-contrast|serious|.locked:nth-child(6) > p"
+   ],
+   "start:/games/": [
+    "color-contrast|serious|#keyboard-card > p:nth-child(3)",
+    "color-contrast|serious|#keyboard-link",
+    "color-contrast|serious|#keyboard-status",
+    "color-contrast|serious|#race-card > .status",
+    "color-contrast|serious|#race-card > p:nth-child(3)"
+   ],
+   "start:/games/maus/": [
+    "color-contrast|serious|.b-blue",
+    "color-contrast|serious|.b-green"
+   ],
+   "start:/games/touchpad/": [
+    "color-contrast|serious|.b-blue",
+    "color-contrast|serious|.b-green"
+   ],
+   "start:/games/tastatur/": [],
+   "start:/games/tipp-rennen/": [
+    "color-contrast|serious|.b-v",
+    "color-contrast|serious|.b-y"
+   ],
+   "challenge:maus:single": [],
+   "challenge:maus:double": [],
+   "challenge:maus:right": [],
+   "challenge:maus:close": [
+    "color-contrast|serious|.win-body"
+   ],
+   "challenge:maus:drag": [
+    "color-contrast|serious|.win-body",
+    "color-contrast|serious|.win-titlebar > span:nth-child(2)"
+   ],
+   "challenge:touchpad:single": [],
+   "challenge:touchpad:double": [],
+   "challenge:touchpad:right": [],
+   "challenge:touchpad:close": [
+    "color-contrast|serious|.win-body"
+   ],
+   "challenge:touchpad:drag": [
+    "color-contrast|serious|.win-body",
+    "color-contrast|serious|.win-titlebar > span:nth-child(2)"
+   ]
+  }
+ }
+}

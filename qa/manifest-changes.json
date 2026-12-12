@@ -314,5 +314,20 @@
    }
   }
  ],
- "a11yBaseline": []
+ "a11yBaseline": [
+  {
+   "id": "AB-001",
+   "type": "created",
+   "sha256": "cef461e351d590c0603efecd49e68848bdee7df7b4718a631d47d36c0b4419f5",
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Erstmalige Dokumentation des Altbestands: 32 konkrete serious-Befunde (color-contrast) je Browser in 16 Seiten/Zuständen, ermittelt in CI-Lauf 48933683990 auf unverändertem Anwendungsstand; chromium/firefox identisch zu Lauf 48932879857. Keine critical-Befunde.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  }
+ ]
 }

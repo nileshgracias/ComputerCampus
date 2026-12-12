@@ -6,7 +6,7 @@ export const BINDING_PROJECTS = Object.freeze(['chromium', 'firefox', 'webkit'])
 /** Verbindliche Manifestreferenz (QS-WO003-003, D-039): ursprünglich abgenommene Testabdeckung. */
 export const BINDING_MANIFEST_REF = '0d288bf13346e39e41b8c8e2efce62c54100c4ed';
 /** SHA-256 der Barrierefreiheits-Altbestandsreferenz qa/a11y-baseline.json (D-029/D-039). Änderung nur mit Registereintrag. */
-export const A11Y_BASELINE_SHA256 = 'PLATZHALTER-WIRD-NACH-CI-ERMITTLUNG-GESETZT';
+export const A11Y_BASELINE_SHA256 = 'cef461e351d590c0603efecd49e68848bdee7df7b4718a631d47d36c0b4419f5';
 export const MANDATORY = new Set(['F', 'B', 'R', 'L']);
 export const CATEGORIES = { F: 'Funktionsprüfung', B: 'Bekannter Anwendungsfehler', R: 'Nicht erfüllte Anforderung', L: 'Repository-Prüfung', I: 'Informativ' };
 export const TITLE_RE = /^([FBRLI])-\d+[a-z]? \S/;
