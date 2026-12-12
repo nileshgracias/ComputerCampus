@@ -1,0 +1,42 @@
+[PASS] maustraining_ikg: Commit 32c3b5716390e5f5d1812690b83a8b70ef65f19f vorhanden
+[PASS] maustraining_ikg: Lizenz-Commit 040954e39091f850364905a1fea0d655d32ef5ff vorhanden
+[PASS] maustraining_ikg: index.html seit 32c3b5716390e5f5d1812690b83a8b70ef65f19f unverändert bis HEAD 040954e
+[PASS] maustraining_ikg: LICENSE ist CC BY-SA 4.0
+[PASS] maustraining_ikg: LICENSE-Prüfsumme wie dokumentiert
+[PASS] games/maus/LICENSE identisch mit Original-LICENSE
+[PASS] games/maus/index.html weicht vom Original ab (bearbeitet korrekt)
+[PASS] ATTRIBUTION.md nennt Commit 32c3b5716390e5f5d1812690b83a8b70ef65f19f
+[PASS] ATTRIBUTION.md nennt Prüfsumme des Originals
+[PASS] maustraining_ikg: Commit 32c3b5716390e5f5d1812690b83a8b70ef65f19f vorhanden
+[PASS] maustraining_ikg: Lizenz-Commit 040954e39091f850364905a1fea0d655d32ef5ff vorhanden
+[PASS] maustraining_ikg: index.html seit 32c3b5716390e5f5d1812690b83a8b70ef65f19f unverändert bis HEAD 040954e
+[PASS] maustraining_ikg: LICENSE ist CC BY-SA 4.0
+[PASS] maustraining_ikg: LICENSE-Prüfsumme wie dokumentiert
+[PASS] games/touchpad/LICENSE identisch mit Original-LICENSE
+[PASS] games/touchpad/index.html weicht vom Original ab (bearbeitet korrekt)
+[PASS] ATTRIBUTION.md nennt Commit 32c3b5716390e5f5d1812690b83a8b70ef65f19f
+[PASS] ATTRIBUTION.md nennt Prüfsumme des Originals
+[PASS] tastatur_training: Commit 7607ac5e72d15ce27899de8c72f6b895fd321062 vorhanden
+[PASS] tastatur_training: Lizenz-Commit 4ded8c7229f574a32103a89cb7a5d1cabde28653 vorhanden
+[PASS] tastatur_training: index.html seit 7607ac5e72d15ce27899de8c72f6b895fd321062 unverändert bis HEAD 4ded8c7
+[PASS] tastatur_training: LICENSE ist CC BY-SA 4.0
+[PASS] tastatur_training: LICENSE-Prüfsumme wie dokumentiert
+[PASS] games/tastatur/LICENSE identisch mit Original-LICENSE
+[PASS] games/tastatur/index.html byte-identisch mit Original (unverändert korrekt)
+[PASS] ATTRIBUTION.md nennt Commit 7607ac5e72d15ce27899de8c72f6b895fd321062
+[PASS] ATTRIBUTION.md nennt Prüfsumme des Originals
+[PASS] tipp-rennen-sonderzeichen: Commit 1d0dd942378852b017bdb18eef03df8e9861295c vorhanden
+[PASS] tipp-rennen-sonderzeichen: Lizenz-Commit cf2f2e0e2ff3923dbb7f681156a1a39c9a7e2d9d vorhanden
+[PASS] tipp-rennen-sonderzeichen: index.html seit 1d0dd942378852b017bdb18eef03df8e9861295c unverändert bis HEAD 1d0dd94
+[PASS] tipp-rennen-sonderzeichen: LICENSE ist CC BY-SA 4.0
+[PASS] tipp-rennen-sonderzeichen: LICENSE-Prüfsumme wie dokumentiert
+[PASS] games/tipp-rennen/LICENSE identisch mit Original-LICENSE
+[PASS] games/tipp-rennen/index.html byte-identisch mit Original (unverändert korrekt)
+[PASS] ATTRIBUTION.md nennt Commit 1d0dd942378852b017bdb18eef03df8e9861295c
+[PASS] ATTRIBUTION.md nennt Prüfsumme des Originals
+[PASS] Import a703d60 (games/maus) byte-identisch mit Original 32c3b5716390e5f5d1812690b83a8b70ef65f19f
+[PASS] Import 60ee61e (games/tastatur) byte-identisch mit Original 7607ac5e72d15ce27899de8c72f6b895fd321062
+[PASS] Import 6813e43 (games/tipp-rennen) byte-identisch mit Original 1d0dd942378852b017bdb18eef03df8e9861295c
+[PASS] Touchpad entstanden in 08d321c
+[PASS] Keine HTML/JS/CSS-Datei gegenüber c1a65c2 verändert
+GESAMT: BESTANDEN
