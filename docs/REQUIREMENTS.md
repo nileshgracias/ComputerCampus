@@ -1,5 +1,5 @@
 # Anforderungskatalog – Entwurf 0.1
-Noch keine vollständige Bereichsfreigabe. Bestehende Einzelentscheidungen siehe DECISION_LOG; GitHub-Issues #1–7 als weitere Konzeptquellen. Akzeptanzkriterien und Prioritäten folgen.
+AK-01 abschließend fachlich freigegeben (D-023); 1/20 Bereiche. Bestehende Einzelentscheidungen siehe DECISION_LOG; GitHub-Issues #1–7 als weitere Konzeptquellen. Akzeptanzkriterien und Prioritäten folgen.
 - AK-01: Projektziele und Produktumfang
 - AK-02: Benutzerrollen und Berechtigungen
 - AK-03: Campus-Spielwelt und Navigation
@@ -46,7 +46,7 @@ Detailanforderungen, Akzeptanzkriterien und vollständige Bereichsfreigaben folg
 ## Konzeptionelle Leitlinien D-014
 Siehe docs/reviews/WO-001-KIM.md für alle neun Vorschläge einschließlich Vorbehalten. AK-17 versionierte Modulschnittstelle; AK-18 WCAG 2.2 AA als technisches Ziel und Vergleich 3D/2,5D; AK-20 automatisierte Pflichtprüfungen mit Freigabesperre, unabhängige QS und manuelle Abnahme. Detailanforderungen bleiben offen.
 
-## AK-01 – Projektziele und Produktumfang (Teilfreigabe)
+## AK-01 – Projektziele und Produktumfang (fachlich freigegeben, D-023)
 ### AK-01-001 – Übergeordnetes Projektziel
 Status: fachlich freigegeben (D-018).
 
@@ -125,4 +125,4 @@ Status: fachlich freigegeben (D-022).
 Qualitätsziel → konkrete Anforderung → messbares Akzeptanzkriterium → technische und pädagogische Prüfung → Abnahme durch Nilesh.
 Konkrete Messwerte und Akzeptanzkriterien werden in den jeweiligen Anforderungsbereichen ausgearbeitet. Ladezeiten und Gerätemindestanforderungen nicht vor der Machbarkeitsstudie pauschal festlegen. Bestehende Entscheidungen, insbesondere D-008, D-014 und D-017, bleiben gültig. Keine Implementierungsfreigabe.
 
-AK-01: Alle sechs Planungspunkte einzeln freigegeben (D-018 bis D-022); abschließende Bereichsfreigabe ausstehend.
+AK-01: Alle sechs Planungspunkte einzeln freigegeben (D-018 bis D-022); abschließende fachliche Bereichsfreigabe D-023. Keine Implementierungs- oder Produktivfreigabe.
