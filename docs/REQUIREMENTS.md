@@ -29,3 +29,13 @@ D-006: Campuswelt zuerst, Referenzgebäude Maus & Tastatur, modularer Baukasten 
 Priorität: MUST. Status: fachlich freigegeben (D-008); Umsetzung nicht geprüft.
 Während Entwicklung und Test ausschließlich synthetische bzw. fiktive Testdaten verwenden, insbesondere für Schulen, Klassen, Schüler, Lehrkräfte, Konten, Berechtigungen, Lernstände, Bewertungen, Fördermaßnahmen und Spielstände. Keine Rückschlüsse auf reale Personen ermöglichen. Reale personenbezogene Daten erst nach gesonderter ausdrücklicher Freigabe und vorheriger datenschutzrechtlicher und technischer Prüfung. Keine personenbezogenen Schülerdaten oder Geheimnisse im öffentlichen Repository.
 Akzeptanzkriterium (zur späteren Detailprüfung): Testdatenbestände, Fixtures, Demos und Testberichte enthalten keine realen personenbezogenen Daten. AK-16 insgesamt bleibt offen.
+
+## Weitere fachlich freigegebene Einzelentscheidungen (D-009 bis D-011)
+- AK-06: 8 Minuten Gesamtlimit für Maus-/Touchpad-Challenge; Tipp-Rennen nach bestandener Tastatur-Challenge; eigene Touch-Lernstation.
+- AK-09 / AK-06: Lehrkraft konfiguriert pro Lerngruppe Maus, Touchpad und/oder Touchscreen; Touchpad-Nutzung auf Vertrauensbasis bis zuverlässige Erkennung möglich ist.
+- AK-09 / AK-14 / AK-16: Klarnamen in berechtigter Lehrkräfteverwaltung; Lernende wählen Pseudonyme und Avatare. Optionale Bestenlisten nur mit Pseudonymen oder Avataren. D-008 bleibt verbindlich; keine realen personenbezogenen Testdaten.
+- AK-07: Vorgegebene Startavatare und weitere erspielbare Avatare; Anzahl und Freischaltbedingungen offen.
+- AK-01 / AK-10: zunächst NRW, später weitere Bundesländer.
+- AK-18: Gerätemindestanforderungen durch Machbarkeitsprototyp ermitteln.
+- AK-19: Lizenzklärung mit Alexander Trapp durch Nilesh; endgültige Lizenzentscheidung offen.
+Detailanforderungen, Akzeptanzkriterien und vollständige Bereichsfreigaben folgen. Keine Implementierungsfreigabe.
