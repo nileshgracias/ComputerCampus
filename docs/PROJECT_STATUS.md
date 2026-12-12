@@ -1,7 +1,7 @@
 # Projektstatus – 12.12.2026
 Phase: M-00 / Anforderungsdefinition und Vorbereitung Stabilisierung.
 Ausgangscommit: dec3fbaf211bc92749d2b4ad0c30edc3346861af. Vier Lernspiele; Maus und Touchpad angepasst, Tastatur und Tipp-Rennen nicht vollständig integriert. Kein Backend im Ausgangsstand.
-Anforderungskatalog Entwurf 0.1: 1/20 Bereiche vollständig freigegeben. Einzelentscheidungen D-008 bis D-023 beachten.
+Anforderungskatalog Entwurf 0.1: 1/20 Bereiche vollständig freigegeben. Einzelentscheidungen D-008 bis D-025 beachten.
 WO-001 fachlich abgenommen (D-013), audit/wo-001 @ f7b98ce; unabhängige Dokumenten-/Codeprüfung siehe docs/reviews/WO-001-KIM.md. Keine unabhängige Browserwiederholung oder technische Anwendungsabnahme. Auditbranch nicht gemergt.
 P-CL-001 bis P-CL-009 konzeptionell mit Vorbehalten übernommen (D-014). D-015 ersetzt Reihenfolge von D-006.
 WO-002 und WO-003 arbeitsfreigegeben (D-017), Bearbeitung durch Claude laut Nilesh gestartet. WO-004 vorbereitet, nicht arbeitsfreigegeben. Nächste Schritte: Bearbeitung WO-002/003 und AK-02. Keine Anwendungsquellcodeänderungen, kein Merge, keine Produktivsetzung freigegeben.
@@ -13,3 +13,5 @@ AK-01: Produktumfang und jahrgangsstufenbezogene Entwicklungsstrategie freigegeb
 AK-01 abschließend fachlich freigegeben (D-023). Nächster Anforderungsbereich: AK-02 Benutzerrollen und Berechtigungen. Keine zusätzliche technische Arbeits- oder Produktivfreigabe.
 
 AK-02-001 fachlich freigegeben (D-024); nächster Planungspunkt AK-02-002 Rollen- und Berechtigungsmatrix. AK-02 insgesamt offen.
+
+AK-02-002 fachliches Berechtigungskonzept freigegeben (D-025); nächster Planungspunkt AK-02-003 Organisations- und Verwaltungsstruktur. AK-02 insgesamt offen.
