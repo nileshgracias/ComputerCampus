@@ -9,3 +9,6 @@ Verbindliche Testdatenregel (D-008 / AK-16-001): Alle Projektbeteiligten und Age
 
 
 D-031 (12.12.2026, Nilesh, freigegeben): Technische Arbeitsfreigabe für die Nachprüfung und Nachbesserung von WO-003 gemäß vorbereitetem Arbeitsauftrag: doppelte/widersprüchliche Ergebnisse, verbindliche Browsermatrix, weitere Auswertungsprüfungen (fehlende/beschädigte/unvollständige Berichte, ungültige Konfigurationen, nicht registrierte Tests, Pflichtprüfungen, Zusammenführung und Manifestintegrität), Selbsttests, vollständige CI und ergänzter Übergabebericht. Ausschließlich work/wo-003, fiktive Testdaten, keine Anwendungsänderungen, kein WO-004, keine Repository-Einstellungsänderungen, keine Integration, kein Merge und keine Produktivsetzung. Abschließende Abnahme bleibt offen.
+
+
+D-040 (12.12.2026, Nilesh): Technische Arbeitsfreigabe ausschließlich für Integration WO-002/WO-003 gemäß D-039 und WO-003-INTEGRATION.md auf separatem Integrationsbranch. Keine Freigabe WO-004, keine Anwendungsänderung, kein Merge nach main, keine Produktivsetzung, keine Repository-Einstellungsänderung. Übergabe an Kim zur unabhängigen Prüfung.
