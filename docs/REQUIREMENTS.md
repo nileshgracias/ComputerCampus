@@ -126,3 +126,25 @@ Qualitätsziel → konkrete Anforderung → messbares Akzeptanzkriterium → tec
 Konkrete Messwerte und Akzeptanzkriterien werden in den jeweiligen Anforderungsbereichen ausgearbeitet. Ladezeiten und Gerätemindestanforderungen nicht vor der Machbarkeitsstudie pauschal festlegen. Bestehende Entscheidungen, insbesondere D-008, D-014 und D-017, bleiben gültig. Keine Implementierungsfreigabe.
 
 AK-01: Alle sechs Planungspunkte einzeln freigegeben (D-018 bis D-022); abschließende fachliche Bereichsfreigabe D-023. Keine Implementierungs- oder Produktivfreigabe.
+
+## AK-02 – Benutzerrollen und Berechtigungen (Teilfreigabe)
+### AK-02-001 – Definition der Benutzerrollen
+Status: fachlich freigegeben (D-024).
+
+| Rolle | Aufgaben | Game | Teacher | Studio | Local-Verwaltung |
+|---|---|---|---|---|---|
+| Systemadministrator | Gesamtplattform, Systemeinstellungen, Berechtigungen, Sicherungen und Betrieb | Ja | Ja | Ja | Ja |
+| Entwickler | Funktionen, Lernwelten, Gebäude, Spiele und Systemkomponenten entwickeln | Ja | Nein | Ja | Nein |
+| Redakteur | Lerninhalte, Aufgaben, Dialoge, Lehrpläne und Kompetenzmodelle ohne Programmierung bearbeiten | Ja | Nein | Ja | Nein |
+| Schuladministrator | Eigene Schule, Lehrkräfte, Klassen, Schuljahre und Einstellungen verwalten | Ja | Ja | Nein | Ja |
+| Fachschaftsleitung | Schulinterne Lehrpläne, fachbezogene Angebote und Materialien koordinieren | Ja | Ja | Nein | Nein |
+| Lehrkraft | Eigene Lerngruppen, Lernpfade, Aufgaben, Lernfortschritte, Förderung und Bewertungen verwalten | Ja | Ja | Nein | Ja |
+| Schülerin / Schüler | Fachwissen und Kompetenzen erwerben, Aufgaben und Challenges bearbeiten, eigenen Fortschritt entwickeln | Ja | Nein | Nein | Nein |
+| Privater Lernender | Selbstständig ohne schulische Organisation lernen | Ja | Nein | Nein | Nein |
+| Gast | Ausgewählte Lernangebote ohne Konto ausprobieren | Ja | Nein | Nein | Nein |
+
+Die Produktzuordnung ist keine konkrete Datenzugriffsberechtigung. Local bezeichnet hier die Betriebsverwaltung; Lernangebote im lokalen Netz bleiben für Lernende nutzbar. Mehrere Schulen mit getrennten Datenbeständen, schulbezogenen Fachschaften, Lehrkräften und Lerngruppen vorsehen; private Lernende und Gäste unabhängig davon. Organisatorische Zuordnung begründet keine automatische Rechtehierarchie. Mehrere Rollen je Konto und organisationsbezogene Rollen ermöglichen.
+
+Sicherheitsgrundsätze: minimale Berechtigungen; Datentrennung zwischen Schulen; Entwickler und Redakteure ohne automatischen Zugriff auf personenbezogene Schülerdaten; organisationsbezogene Rollen auch bei Tätigkeit an mehreren Schulen; Nutzung durch einzelne Lehrkräfte ohne Schuladministrator oder Fachschaftsleitung ermöglichen; keine eigenmächtige administrative Rechtevergabe.
+
+Alle neun Rollen konzeptionell berücksichtigen; technische Einführungsreihenfolge und konkrete Rechte, Akzeptanzkriterien sowie Implementierungsfreigabe bleiben offen. D-008 gilt weiterhin.
