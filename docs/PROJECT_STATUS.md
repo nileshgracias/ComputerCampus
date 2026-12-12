@@ -1,7 +1,7 @@
 # Projektstatus – 12.12.2026
 
-## Aktueller verbindlicher Stand (D-038)
-Phase M-00: Anforderungsdefinition und Vorbereitung Stabilisierung. AK-01 Gesamtfreigabe D-023; AK-02 alle acht Einzelpunkte und zwölf QS-Korrekturen sowie LOG-31–34 fachlich freigegeben, Gesamtfreigabe D-038 erteilt. 2/20 Bereiche abschließend freigegeben; 10 % anteiliger fachlicher Planungsfortschritt. Nächster fachlicher Schritt: AK-03 – Campus-Spielwelt und Navigation. Zukunftsfeature moderiertes Schülerfeedback D-036 vorgemerkt. WO-002 dokumentarisch abgenommen D-027; WO-003 Nachprüfung gemäß D-031 freigegeben, Abnahme offen; WO-004 nicht arbeitsfreigegeben. Keine zusätzliche technische Arbeits-, Merge- oder Produktivfreigabe. D-008 gilt.
+## Aktueller verbindlicher Stand (D-046)
+Phase M-00. AK-01 und AK-02 abschließend fachlich freigegeben (D-023/D-038), 2/20 = 10 %; nächster fachlicher Bereich AK-03. Zukunftsfeature Schülerfeedback D-036 vorgemerkt. WO-002 dokumentarisch abgenommen D-027; Integration WO-002/003 teilweise abgenommen D-046, Nachbesserung vorbereitet, technische Arbeitsfreigabe ausstehend. WO-004, R-01, R-02, CI-Härtung und Prozessschutz fachlich geplant, nicht technisch arbeitsfreigegeben. Kein Merge, keine Produktivsetzung. D-008 gilt.
 
 ## Historische Statusmeldungen (nicht als aktueller Stand interpretieren)
 Phase: M-00 / Anforderungsdefinition und Vorbereitung Stabilisierung.
@@ -101,3 +101,6 @@ Nilesh erteilt die fachliche Freigabe PS-01 bis PS-15:
 - PS-15: Lokale Schutzmechanismen durch serverseitige GitHub-Schutzmaßnahmen ergänzen.
 Grundregeln: (1) Bei versehentlichem Branchwechsel Änderungen zunächst sichern und bewerten, kein eigenmächtiges Löschen. (2) Sauberer Arbeitsbaum grundsätzlich vor Arbeitsbeginn; reguläre ungesicherte Änderungen während der Implementierung dürfen einen zulässigen Commit nicht verhindern. (3) Lokale Schutzskripte sind keine alleinige Sicherheitsgrenze; serverseitige Absicherung gemäß D-042 ergänzen.
 Fachliche Richtlinien verbindlich; technische Umsetzung und konkrete Schutzmechanismen nicht arbeitsfreigegeben. Keine technische Arbeits-, Merge- oder Produktivfreigabe. Alle fünf konzeptionellen Themen D-041 bis D-045 abgestimmt; unabhängige Integrationsprüfung weiterhin ausstehend.
+
+
+D-046 (12.12.2026, Nilesh): Fachliche Freigabe QS-INT-001–006 und Teilabnahme Integration WO-002/003 @ 76575b0. MC-001–018 inhaltlich bestätigt; AB-001 abschließende Herkunftsprüfung und Absicherung offen. QS-Bericht docs/reviews/WO-003-INTEGRATION-KIM.md; Nachbesserungsauftrag docs/work-orders/WO-003-INTEGRATION-QS.md vorbereitet, nicht arbeitsfreigegeben. QS-INT-001–004 im Nachbesserungsauftrag, 005 bei R-02 D-041, 006 bei CI-Härtung D-042/D-045. Keine technische Arbeits-, Merge- oder Produktivfreigabe. WO-004 weiterhin nicht arbeitsfreigegeben.
