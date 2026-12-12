@@ -21,3 +21,5 @@
 - D-016 (12.12.2026, Nilesh, freigegeben): WO-002 Lizenzkorrektur, WO-003 automatisierte QS, WO-004 Tastatur-Freischaltfehler vorbereiten. Nur Auftragsvorbereitung freigegeben; Arbeitsbeginn, Merge und Produktivsetzung jeweils separat freigeben.
 
 - D-017 (12.12.2026, Nilesh, freigegeben): Arbeitsfreigabe für WO-002 und WO-003 gemäß jeweiligem Auftrag; parallele Bearbeitung in getrennten Arbeitsbranches zulässig. Kein Merge und keine Produktivsetzung freigegeben. WO-004 bleibt ohne Arbeitsfreigabe.
+
+- D-018 (12.12.2026, Nilesh, freigegeben): Übergeordnetes Projektziel gemäß wortgetreuer Formulierung in PROJECT_CHARTER.md und REQUIREMENTS.md bestätigt. AK-01 nur teilfreigegeben; Zielgruppen, Produktumfang und konkrete fachliche Ausbaustrategie offen.
