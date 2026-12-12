@@ -31,3 +31,5 @@
 - D-021 (12.12.2026, Nilesh, freigegeben): Produktumfang Game, Teacher, Studio und Local gemäß AK-01-004 einschließlich gemeinsamem Anwendungskern bestätigt. Zunächst Jahrgangsstufe 5 (Informatik, NRW); nach einwandfreiem Betrieb Erweiterung auf weitere Jahrgangsstufen ermöglichen (AK-01-005). Konkrete Abnahmekriterien und Erweiterungsfreigaben bleiben offen. Keine Implementierungsfreigabe.
 
 - D-022 (12.12.2026, Nilesh, freigegeben): Zwölf Qualitätsziele QZ-01 bis QZ-12, fünf Entwicklungsgrundsätze und Prüf-/Abnahmeprozess gemäß AK-01-006 bestätigt. Alle sechs Planungspunkte AK-01 einzeln freigegeben; abschließende Bereichsfreigabe steht aus. Keine Implementierungsfreigabe.
+
+- D-023 (12.12.2026, Nilesh, freigegeben): Abschließende fachliche Freigabe des gesamten Anforderungsbereichs AK-01 einschließlich AK-01-001 bis AK-01-006 gemäß D-018 bis D-022. Keine technische Implementierungsfreigabe oder Produktivfreigabe. Technische Detailanforderungen und Akzeptanzkriterien in nachfolgenden Bereichen bleiben offen.
