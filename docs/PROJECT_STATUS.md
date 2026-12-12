@@ -11,3 +11,5 @@ AK-01: Übergeordnetes Projektziel (D-018) und fachliche Ausrichtung (D-019) fre
 AK-01: Produktumfang und jahrgangsstufenbezogene Entwicklungsstrategie freigegeben (D-021). Zunächst Informatik Jahrgangsstufe 5 NRW; Erweiterung nach erfolgreicher Abnahme. Grundlegende Qualitätsziele freigegeben (D-022). Alle sechs Planungspunkte einzeln freigegeben; abschließende fachliche Bereichsfreigabe AK-01 erteilt (D-023).
 
 AK-01 abschließend fachlich freigegeben (D-023). Nächster Anforderungsbereich: AK-02 Benutzerrollen und Berechtigungen. Keine zusätzliche technische Arbeits- oder Produktivfreigabe.
+
+AK-02-001 fachlich freigegeben (D-024); nächster Planungspunkt AK-02-002 Rollen- und Berechtigungsmatrix. AK-02 insgesamt offen.
