@@ -60,3 +60,6 @@ D-031 (12.12.2026, Nilesh, freigegeben): Technische Arbeitsfreigabe für die Nac
 
 
 - D-037 (12.12.2026, Nilesh, freigegeben): QS-02-001 bis QS-02-012 gemäß docs/reviews/AK-02-KIM.md sowie LOG-31 bis LOG-34 fachlich freigegeben. Konsolidierung und erneute Konsistenzprüfung beauftragt. AK-02 Gesamtfreigabe gesondert ausstehend. Keine technische Arbeits-, Merge- oder Produktivfreigabe.
+
+
+- D-038 (12.12.2026, Nilesh): Abschließende fachliche Gesamtfreigabe AK-02 einschließlich aller Ergänzungen und QS-Korrekturen (D-037, LOG-31–34). Keine technische Arbeits-, Implementierungs-, Merge- oder Produktivfreigabe. Offene technische und rechtliche Detailprüfungen bleiben bestehen.
