@@ -21,3 +21,17 @@ AK-08 Fehlerberichte; AK-09 Assistenten/Feedback; AK-11 Förderrechte; AK-13 His
 Moderiertes Schülerfeedback gemäß D-036 vorhanden: Schüler -> Lehrkraft -> Prüfung -> optionale Weiterleitung, keine automatische Weitergabe; Freitexte, Anhänge, Fristen, Identität später prüfen. Keine Implementierungsfreigabe.
 ## Empfehlung
 Vor abschließender fachlicher Gesamtfreigabe die zwölf Vorschläge durch Nilesh entscheiden und dokumentieren; danach Konsistenz nachprüfen. Keine Änderung freigegebener Anforderungen durch diesen Bericht. Keine technische Arbeits-, Merge- oder Produktivfreigabe.
+
+## Nachprüfung nach D-037 (12.12.2026)
+Nilesh hat alle zwölf QS-Vorschläge und LOG-31–34 freigegeben. Geprüfte konsolidierte Blobs: docs/REQUIREMENTS.md 8d9008687c9d0a4a443b0fc0f4021f81f8c66bb8; docs/DECISION_LOG.md 296c0ec681d36da49e4319a4bbd568f7c467f6f7; docs/PROJECT_STATUS.md eca3046d2788af1de1b317358824fc06ad9035de.
+Automatisierte Dokumentenprüfungen:
+- ids: PASS
+- qs: PASS
+- headings: PASS
+- strict: PASS
+- log: PASS
+- feedback: PASS
+- status: PASS
+- decision: PASS
+Fachliche Nachprüfung: strengere Ausnahmezugriffsregel ausdrücklich im Ursprungstext verankert; alle zwölf QS-Regeln wortgleich übernommen und als vorrangige Konkretisierungen gekennzeichnet; Matrixlegenden erläutert, eigenständige Lehrkraft-/Privatbereiche eingeschlossen; alte Statusmeldungen ausdrücklich historisch, acht Unterüberschriften vereinheitlicht. Keine technische Prüfung der Durchsetzung. Offene Detailentscheidungen insbesondere Grundrolle Unterstützung, Initialisierung/Wiederherstellung, Offline, Rechtsgrundlagen/Fristen, Priorisierung und Abnahmekriterien bleiben bestehen. Die QS-Regeln sind fachlich dokumentiert, nicht implementiert. Empfehlung: fachliche Gesamtfreigabe AK-02 auf Konzeptebene möglich, gesonderte Entscheidung Nilesh erforderlich.
+Keine technische Arbeits-, Merge- oder Produktivfreigabe.
