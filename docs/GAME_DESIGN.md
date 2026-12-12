@@ -1,5 +1,5 @@
 # Spielgestaltung – Konzeptentwurf
 Isometrische Campus-Außenwelt mit zehn Gebäuden; dreidimensionale Innenräume mit Lernstationen, Wissenschaftler- und IT-Figuren. Labrador Campus begleitet Lernende, erklärt Aufgaben und gibt Tipps. Bestehende Lernspiele sollen integrierbar bleiben. Konkrete Technik und Designkriterien offen; ursprüngliche Konzeptbilder noch nicht hinterlegt.
 
-## Freigegebene Entwicklungsstrategie (D-006)
-Campus-Außenwelt zuerst, anschließend Maus & Tastatur als vollständiges Referenzgebäude. Daraus wiederverwendbare Komponenten für Gebäude, Räume, Charaktere, Dialoge, Aufgaben, Challenges, Fortschritt, Differenzierung, Lehrpläne, Speicherung und Berechtigungen ableiten. Weitere Gebäude parallel anhand gemeinsamer Schnittstellen und Akzeptanzkriterien entwickeln. Konkrete Komponentenarchitektur bleibt Gegenstand der Planung.
+## Freigegebene Entwicklungsstrategie (D-015, ersetzt Reihenfolge D-006)
+Nach Machbarkeitsprototyp Mini-Campus mit Maus & Tastatur als vollständigem Referenzgebäude, dann zweites Referenzgebäude, Baukasten und vollständige Außenwelt. 3D/2,5D im Prototyp vergleichen; keine Technologieentscheidung. Daraus wiederverwendbare Komponenten für Gebäude, Räume, Charaktere, Dialoge, Aufgaben, Challenges, Fortschritt, Differenzierung, Lehrpläne, Speicherung und Berechtigungen ableiten. Weitere Gebäude parallel anhand gemeinsamer Schnittstellen und Akzeptanzkriterien entwickeln. Konkrete Komponentenarchitektur bleibt Gegenstand der Planung.
