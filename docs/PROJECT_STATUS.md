@@ -28,3 +28,5 @@ D-032: AK-02-004 fachlich freigegeben (USR-01–32). AK-02: 4/8 Planungspunkte =
 D-033: AK-02-005 fachlich freigegeben (COL-01–20). AK-02: 5/8 Planungspunkte = 62,5 %. Nächster Punkt AK-02-006 – Datenschutzbezogene Zugriffsbeschränkungen. WO-003 Nachprüfung separat freigegeben; keine weitere technische Freigabe.
 
 D-034: AK-02-006 fachlich freigegeben (PRIV-01–25), bei Bedarf erweiterbar. AK-02: 6/8 Planungspunkte = 75 %. Nächster Punkt AK-02-007 – Berechtigungsvergabe, Änderungen und Entzug. Keine weitere technische Freigabe.
+
+D-035: AK-02-007 fachlich freigegeben (PERM-01–25). AK-02: 7/8 Planungspunkte = 87,5 %. Nächster Punkt AK-02-008 – Protokollierung und Nachvollziehbarkeit. Keine weitere technische Freigabe.
