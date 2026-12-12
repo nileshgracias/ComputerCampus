@@ -22,6 +22,17 @@ import { fileURLToPath } from 'node:url';
 import { BINDING_PROJECTS, MANDATORY, CATEGORIES as CAT, catOf, validateManifest } from './manifest-lib.mjs';
 import { validateReport } from './report-lib.mjs';
 
+// Kontrollierte Fehlerbehandlung (QS-INT-003): Jeder unerwartete Fehler endet mit Meldung und Exit 2, nie mit Exit 0
+// und nie mit einem unkommentierten Stacktrace.
+const controlledAbort = (e) => {
+  const msg = `# QA-Gesamtstatus: ⛔ INTERNER FEHLER DER AUSWERTUNG (nicht bestanden)\n\n- Kontrolliert abgebrochen: ${String(e?.message ?? e).split('\n')[0]}`;
+  try { console.log(msg); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, msg + '\n'); } catch { /* Ausgabe nicht möglich */ }
+  process.exit(2);
+};
+process.on('uncaughtException', controlledAbort);
+process.on('unhandledRejection', controlledAbort);
+const txt = (v) => (typeof v === 'string' ? v : v === undefined || v === null ? '' : String(v));
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MANIFEST_PATH = path.join(HERE, '..', 'qa-manifest.json'); // fest, nicht per Umgebung änderbar
 const OUT_DIR = path.join(path.dirname(MANIFEST_PATH), 'reports');
@@ -102,14 +113,14 @@ for (const f of files) {
   }
   if (!filesPerProject.has(fileProject)) filesPerProject.set(fileProject, []);
   filesPerProject.get(fileProject).push(label);
-  for (const e of j.errors || []) problems.push(`Globaler Fehler im Bericht ${label}: ${(e.message || '').replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0]}`);
+  for (const e of j.errors || []) problems.push(`Globaler Fehler im Bericht ${label}: ${txt(e?.message || e?.stack).replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0]}`);
   for (const { project, title, test: t } of v.tests) {
     if (project !== fileProject) problems.push(`Zusammenführungsfehler: ${label} enthält Ergebnis für Projekt "${project}" ("${title}")`);
     if (!BINDING_PROJECTS.includes(project)) unknownProjects.add(project);
     const { status, last } = statusOf(t);
     const key = `${project}\u241f${title}`;
     const entry = { project, title, status, file: label,
-      error: (last?.error?.message || last?.errors?.[0]?.message || '').replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0],
+      error: txt(last?.error?.message || last?.errors?.[0]?.message).replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0],
       info: [...new Set((t.annotations || []).concat(last?.annotations || []).filter((a) => a.type === 'info').map((a) => a.description))] };
     if (!results.has(key)) results.set(key, []);
     results.get(key).push(entry);

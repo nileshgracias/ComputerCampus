@@ -1,158 +1,217 @@
 #!/usr/bin/env node
-// WO-003 – Integrität des verbindlichen Prüfmanifests (Nachprüfung D-031, Integration D-039/D-040: QS-WO003-003/004).
-// Aufruf: node tools/check-manifest.mjs [--base=<git-ref> …] [--no-list]
+// WO-003 – Integrität des verbindlichen Prüfmanifests und des Barrierefreiheits-Altbestands
+// (Nachprüfung D-031, Integration D-039/D-040, Nachbesserung QS-INT-001/-002 gemäß D-047).
+// Aufruf: node tools/check-manifest.mjs [--base=<git-ref> …] [--no-list] [--main-ref=<ref>]
 //  1. Schema (manifest-lib.mjs).
 //  2. Exakter Abgleich mit `playwright test --list` in allen drei Projekten (außer --no-list, nur Selbsttests).
-//  3. IMMER: Vergleich mit der verbindlichen Referenz BINDING_MANIFEST_REF (0d288bf). Nicht verfügbar/lesbar → Exit 2.
-//     Jede Abweichung muss im Änderungsregister qa/manifest-changes.json exakt (vorher/nachher) dokumentiert sein.
-//     Abschwächungen von Pflichtprüfungen erfordern eine bestätigte inhaltliche Prüfung (Kim/Nilesh) mit Prüfdatei.
-//     Die bloße Nennung einer vorhandenen Entscheidungs-ID reicht nicht: verlangt werden ein wörtlicher Auszug
-//     aus genau dieser Entscheidung, eine Begründung und ein Prüfstatus. Ob die Entscheidung die Änderung inhaltlich
-//     trägt, kann kein Skript feststellen – das Protokoll wird dafür Kim vorgelegt.
-//  4. Zusätzliche Referenzen (--base, z. B. vorheriger Push, PR-Basis): Entfernung/Einschränkung einer dort
-//     vorhandenen Pflichtprüfung muss im Register dokumentiert sein.
-//  5. Barrierefreiheits-Altbestand qa/a11y-baseline.json: SHA-256 muss A11Y_BASELINE_SHA256 entsprechen; Erstellung
-//     und Erweiterungen sind im Register (a11yBaseline) zu dokumentieren, Erweiterungen nur mit bestätigter Prüfung.
-// Exit: 0 gültig · 1 Verstoß · 2 Referenz/Umgebung nicht verfügbar
+//  3. Feste Anker (unabhängig von Push-Folgen):
+//     a) BINDING_MANIFEST_REF 0d288bf – ursprüngliche 80 Pflichtprüfungen; jede Abweichung muss im Register exakt
+//        dokumentiert sein; Entfernung/Ersetzung/Einschränkung einer Pflichtprüfung nur mit belegter Bestätigung.
+//     b) BINDING_INTEGRATION_REF 76575b0 – bei der Integration bestätigte 98 Pflichtprüfungen; Wegfall/Einschränkung nur
+//        mit belegter Bestätigung.
+//     Fehlende oder unlesbare Anker → Exit 2 (kein Freigabelauf).
+//  4. Belege für Bestätigungen werden nur aus Commits akzeptiert, die zu main gehören (--main-ref, Standard origin/main).
+//     Ist main nicht verfügbar, gelten Bestätigungen als nicht belegbar.
+//  5. Weitere Referenzen (--base): Wegfall/Einschränkung dort vorhandener Pflichtprüfungen nur mit belegter Bestätigung.
+//  6. Barrierefreiheits-Altbestand: aktuelle Datei gegen die feste Referenzdatei an A11Y_BASELINE_REF (AB-001) –
+//     zusätzliche oder umgeordnete Befundkennungen (Browser, Zustand, Regel, Schweregrad, Selektor) nur mit belegter
+//     Bestätigung (Register a11yBaseline, type "extended"); Wegfall (behoben) zulässig. Fester Anker, daher auch bei
+//     gleichzeitiger Änderung von Datei und Prüfsumme und über mehrere Pushes wirksam.
+//  7. Anker-Konstanten: Weichen sie von den Werten auf main ab (sobald main die Prüfwerkzeuge enthält), ist das nur mit
+//     belegter Bestätigung (Register anchorChanges) zulässig.
+// Was kein Skript prüfen kann: ob eine bestätigte Ersetzung inhaltlich gleichwertig ist und ob die zitierte Entscheidung
+// die Änderung trägt. Das bleibt der unabhängigen Prüfung durch Kim bzw. der Abnahme durch Nilesh vorbehalten.
+// Exit: 0 formal gültig · 1 Verstoß · 2 Referenz/Umgebung/Eingabe nicht verfügbar oder interner Fehler
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { BINDING_PROJECTS, BINDING_MANIFEST_REF, A11Y_BASELINE_SHA256, MANDATORY, catOf, sha256, validateManifest, checkChangeRegistry, decisionText } from './manifest-lib.mjs';
+import { BINDING_PROJECTS, BINDING_MANIFEST_REF, BINDING_INTEGRATION_REF, A11Y_BASELINE_REF, A11Y_BASELINE_REF_SHA256, A11Y_BASELINE_SHA256,
+  MANDATORY, catOf, sha256, validateManifest, checkChangeRegistry, checkMandatoryKept, decisionText, verifyConfirmation, norm } from './manifest-lib.mjs';
 import { validateBaseline, fingerprintsOf } from './a11y-lib.mjs';
 
 const QA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); // fest, nicht per Umgebung änderbar
 const ROOT = path.resolve(QA, '..');
-const args = process.argv.slice(2);
-const bases = args.filter((a) => a.startsWith('--base=')).map((a) => a.slice(7)).filter(Boolean);
-const noList = args.includes('--no-list');
-for (const a of args) if (!a.startsWith('--base=') && a !== '--no-list') { console.log(`⛔ Unbekannte Option ${a}`); process.exit(2); }
-const violations = [];
-const notes = [];
-const fatal = (msg) => { console.log(`# Manifestprüfung: ⛔ ${msg}`); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Manifestprüfung: ⛔ ${msg}\n`); process.exit(2); };
-const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64e6 });
-const gitShow = (ref, file) => { try { git('cat-file', '-e', `${ref}^{commit}`); } catch { return { missingRef: true }; }
-  try { return { text: git('show', `${ref}:${file}`) }; } catch { return { missingFile: true }; } };
+const ANCHOR_NAMES = ['BINDING_MANIFEST_REF', 'BINDING_INTEGRATION_REF', 'A11Y_BASELINE_REF', 'A11Y_BASELINE_REF_SHA256'];
 
-// 1) Aktuelles Manifest
-let manifest;
-try { manifest = JSON.parse(fs.readFileSync(path.join(QA, 'qa-manifest.json'), 'utf8')); } catch (e) { fatal(`Manifest nicht lesbar: ${e.message}`); }
-for (const e of validateManifest(manifest)) violations.push(`Schema: ${e}`);
-if (violations.length) manifest = { requiredProjects: BINDING_PROJECTS, tests: Array.isArray(manifest?.tests) ? manifest.tests.filter((t) => t && typeof t.title === 'string') : [] };
+function fatal(msg) {
+  const out = `# Manifestprüfung: ⛔ ${msg}`;
+  console.log(out);
+  try { if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out + '\n'); } catch { /* optional */ }
+  process.exit(2);
+}
 
-// Register und Entscheidungen
-let registry = { changes: [], a11yBaseline: [] };
-const regPath = path.join(QA, 'manifest-changes.json');
-if (fs.existsSync(regPath)) { try { registry = JSON.parse(fs.readFileSync(regPath, 'utf8')); } catch (e) { violations.push(`manifest-changes.json beschädigt: ${e.message}`); } }
-const decisionLog = fs.existsSync(path.join(ROOT, 'docs', 'DECISION_LOG.md')) ? fs.readFileSync(path.join(ROOT, 'docs', 'DECISION_LOG.md'), 'utf8') : '';
-if (!decisionLog) violations.push('docs/DECISION_LOG.md fehlt');
-const reviewFileExists = (ref, id) => { if (!/^docs\/reviews\/[\w.-]+\.md$/.test(ref)) return false; const p = path.join(ROOT, ref); return fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes(id); };
-
-// 2) Abgleich mit Testliste
-if (!noList) {
-  let listed;
-  try { listed = JSON.parse(execFileSync('npx', ['playwright', 'test', '--list', '--reporter=json'], { cwd: QA, encoding: 'utf8', maxBuffer: 64e6, env: { ...process.env, QA_REPORT_NAME: 'list' } })); }
-  catch (e) { fatal(`Testliste nicht ermittelbar: ${e.message.split('\n')[0]}`); }
-  const perProject = new Map(BINDING_PROJECTS.map((p) => [p, []]));
-  const walk = (s) => { (s.suites || []).forEach(walk); for (const sp of s.specs || []) for (const t of sp.tests || []) {
-    if (!perProject.has(t.projectName)) violations.push(`Unzulässiges Browserprojekt in der Testkonfiguration: ${t.projectName}`); else perProject.get(t.projectName).push(sp.title); } };
-  (listed.suites || []).forEach(walk);
-  const mTitles = new Set(manifest.tests.map((t) => t.title));
-  for (const [p, titles] of perProject) {
-    if (!titles.length) violations.push(`Browserprojekt ${p} enthält keine Tests`);
-    for (const d of new Set(titles.filter((t, i) => titles.indexOf(t) !== i))) violations.push(`Doppelter Testtitel in ${p}: "${d}"`);
-    for (const t of new Set(titles)) if (!mTitles.has(t)) violations.push(`Test ohne Manifesteintrag (${p}): "${t}"`);
-    for (const t of mTitles) if (!titles.includes(t)) violations.push(`Manifesteintrag ohne Test (${p}): "${t}"`);
+function main() {
+  const args = process.argv.slice(2);
+  const bases = []; let noList = false; let mainRef = 'refs/remotes/origin/main';
+  for (const a of args) {
+    if (a.startsWith('--base=') && a.length > 7) bases.push(a.slice(7));
+    else if (a === '--no-list') noList = true;
+    else if (a.startsWith('--main-ref=') && a.length > 11) mainRef = a.slice(11);
+    else fatal(`Unbekannte oder unvollständige Option ${a}`);
   }
-}
+  const violations = []; const notes = [];
+  const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64e6 });
+  const hasCommit = (ref) => { try { git('cat-file', '-e', `${ref}^{commit}`); return true; } catch { return false; } };
+  const gitShow = (ref, file) => { if (!hasCommit(ref)) return { missingRef: true }; try { return { text: git('show', `${ref}:${file}`) }; } catch { return { missingFile: true }; } };
+  const mainAvailable = hasCommit(mainRef);
+  if (!mainAvailable) notes.push(`main-Referenz ${mainRef} nicht verfügbar – Bestätigungen gelten als nicht belegbar.`);
+  // Belege: nur aus Commits, die zu main gehören
+  const evidenceReader = ({ commit, path: file }) => {
+    if (!mainAvailable) return { ok: false, reason: `main-Referenz ${mainRef} nicht verfügbar` };
+    if (!hasCommit(commit)) return { ok: false, reason: `Commit ${commit} nicht vorhanden` };
+    try { git('merge-base', '--is-ancestor', commit, mainRef); } catch { return { ok: false, reason: `Commit ${commit.slice(0, 7)} gehört nicht zu main` }; }
+    const r = gitShow(commit, file);
+    return r.text !== undefined ? { ok: true, text: r.text } : { ok: false, reason: `${file} an ${commit.slice(0, 7)} nicht vorhanden` };
+  };
 
-// 3) Verbindliche Referenz
-const bind = gitShow(BINDING_MANIFEST_REF, 'qa/qa-manifest.json');
-if (bind.missingRef) fatal(`Verbindliche Manifestreferenz ${BINDING_MANIFEST_REF} nicht verfügbar (flacher Klon? fetch-depth: 0 erforderlich). Kein Freigabelauf möglich.`);
-if (bind.missingFile) fatal(`Verbindliche Manifestreferenz ${BINDING_MANIFEST_REF} enthält kein qa/qa-manifest.json.`);
-let bindManifest;
-try { bindManifest = JSON.parse(bind.text); } catch (e) { fatal(`Verbindliche Manifestreferenz nicht lesbar: ${e.message}`); }
-const bindErrs = validateManifest(bindManifest);
-if (bindErrs.length) fatal(`Verbindliche Manifestreferenz ungültig: ${bindErrs[0]}`);
-const reg = checkChangeRegistry({ base: bindManifest, cur: manifest, registry, decisionLog, reviewFileExists, refLabel: `Referenz ${BINDING_MANIFEST_REF.slice(0, 7)}` });
-violations.push(...reg.violations);
-const bindMandatory = bindManifest.tests.filter((t) => MANDATORY.has(catOf(t.title))).length;
-const curMandatory = manifest.tests.filter((t) => MANDATORY.has(catOf(t.title))).length;
-notes.push(`Verbindliche Referenz ${BINDING_MANIFEST_REF.slice(0, 7)}: ${bindManifest.tests.length} Einträge (${bindMandatory} Pflicht) → aktuell ${manifest.tests.length} (${curMandatory} Pflicht); entfernt ${reg.diff.removed.length}, ergänzt ${reg.diff.added.length}, Geltungsbereich geändert ${reg.diff.scope.length}.`);
-const stillPresent = bindManifest.tests.filter((t) => MANDATORY.has(catOf(t.title)) && manifest.tests.some((c) => c.title === t.title && (c.projects || '') === (t.projects || ''))).length;
-notes.push(`Pflichtprüfungen der Referenz unverändert vorhanden: ${stillPresent} von ${bindMandatory}.`);
+  // 1) Aktuelles Manifest
+  let manifest;
+  try { manifest = JSON.parse(fs.readFileSync(path.join(QA, 'qa-manifest.json'), 'utf8')); } catch (e) { fatal(`Manifest nicht lesbar: ${e.message}`); }
+  for (const e of validateManifest(manifest)) violations.push(`Schema: ${e}`);
+  if (violations.length) manifest = { requiredProjects: BINDING_PROJECTS, tests: Array.isArray(manifest?.tests) ? manifest.tests.filter((t) => t && typeof t.title === 'string') : [] };
 
-// 4) Weitere Referenzen
-for (const b of bases) {
-  const r = gitShow(b, 'qa/qa-manifest.json');
-  if (r.missingRef) fatal(`Referenz ${b} nicht verfügbar`);
-  if (r.missingFile) { notes.push(`Referenz ${b.slice(0, 12)} enthält kein Manifest.`); continue; }
-  let bm; try { bm = JSON.parse(r.text); } catch (e) { violations.push(`Manifest der Referenz ${b} nicht lesbar: ${e.message}`); continue; }
-  const documented = new Set((registry.changes || []).filter((c) => c?.before?.title).map((c) => c.before.title));
-  let lost = 0;
-  for (const t of bm.tests || []) {
-    if (!MANDATORY.has(catOf(t.title))) continue;
-    const now = manifest.tests.find((c) => c.title === t.title);
-    if ((!now || (now.projects === 'chromium-only' && t.projects !== 'chromium-only')) && !documented.has(t.title)) { lost++; violations.push(`Pflichtprüfung gegenüber ${b.slice(0, 12)} entfernt/eingeschränkt ohne Registereintrag: "${t.title}"`); }
-  }
-  notes.push(`Referenz ${b.slice(0, 12)}: ${lost} undokumentierte Abschwächungen.`);
-}
+  let registry = { changes: [], a11yBaseline: [], anchorChanges: [] };
+  const regPath = path.join(QA, 'manifest-changes.json');
+  if (fs.existsSync(regPath)) { try { registry = JSON.parse(fs.readFileSync(regPath, 'utf8')); } catch (e) { violations.push(`manifest-changes.json beschädigt: ${e.message}`); } }
+  if (!registry || typeof registry !== 'object') { violations.push('manifest-changes.json ist kein Objekt'); registry = { changes: [] }; }
+  const decisionLog = fs.existsSync(path.join(ROOT, 'docs', 'DECISION_LOG.md')) ? fs.readFileSync(path.join(ROOT, 'docs', 'DECISION_LOG.md'), 'utf8') : '';
+  if (!decisionLog) violations.push('docs/DECISION_LOG.md fehlt');
 
-// 5) Barrierefreiheits-Altbestand
-const blPath = path.join(QA, 'a11y-baseline.json');
-let baseline = null;
-if (!fs.existsSync(blPath)) violations.push('qa/a11y-baseline.json fehlt');
-else {
-  const raw = fs.readFileSync(blPath);
-  const h = sha256(raw);
-  if (h !== A11Y_BASELINE_SHA256) violations.push(`qa/a11y-baseline.json: SHA-256 ${h} entspricht nicht der verbindlichen Prüfsumme ${A11Y_BASELINE_SHA256} (manifest-lib.mjs)`);
-  try { baseline = JSON.parse(raw); for (const e of validateBaseline(baseline)) violations.push(`a11y-baseline.json: ${e}`); } catch (e) { violations.push(`a11y-baseline.json beschädigt: ${e.message}`); }
-}
-const abEntries = Array.isArray(registry.a11yBaseline) ? registry.a11yBaseline : [];
-const abCheck = (e) => { const errs = [];
-  if (!/^AB-\d{3}$/.test(e?.id || '')) errs.push('ID im Format AB-001 erforderlich');
-  if (!['created', 'extended', 'reduced'].includes(e?.type)) errs.push('type muss created|extended|reduced sein');
-  const dt = e?.decision ? decisionText(decisionLog, e.decision) : '';
-  if (!dt) errs.push('Entscheidung fehlt oder nicht im DECISION_LOG');
-  else if (!e.decisionExcerpt || !dt.replace(/\s+/g, ' ').includes(String(e.decisionExcerpt).replace(/\s+/g, ' ').trim()) || String(e.decisionExcerpt).trim().length < 15) errs.push('decisionExcerpt nicht wörtlich in der Entscheidung');
-  if (!e?.rationale || e.rationale.length < 20) errs.push('rationale fehlt');
-  if (!['offen', 'bestätigt', 'abgelehnt'].includes(e?.review?.status)) errs.push('review.status fehlt');
-  if (e?.review?.status === 'abgelehnt') errs.push('abgelehnt');
-  if (e?.type === 'extended' && !(e.review?.status === 'bestätigt' && ['Kim', 'Nilesh'].includes(e.review.by) && reviewFileExists(e.review.reference || '', e.id))) errs.push('Erweiterung des Altbestands (Hinnahme neuer Verstöße) erfordert bestätigte inhaltliche Prüfung');
-  return errs; };
-for (const e of abEntries) for (const er of abCheck(e)) violations.push(`${e?.id || 'AB-?'}: ${er}`);
-if (baseline) {
-  const bindBl = gitShow(BINDING_MANIFEST_REF, 'qa/a11y-baseline.json');
-  if (bindBl.missingFile && !abEntries.some((e) => e.type === 'created' && e.sha256 === A11Y_BASELINE_SHA256)) violations.push('Erstellung der Barrierefreiheits-Referenz nicht im Register dokumentiert (a11yBaseline, type "created", sha256)');
-  for (const b of bases) {
-    const r = gitShow(b, 'qa/a11y-baseline.json');
-    if (r.missingRef || r.missingFile) continue;
-    let old; try { old = JSON.parse(r.text); } catch { violations.push(`a11y-baseline.json der Referenz ${b} nicht lesbar`); continue; }
-    const before = fingerprintsOf(old); const now = fingerprintsOf(baseline);
-    const addedFp = [...now].filter((f) => !before.has(f));
-    if (addedFp.length) {
-      const ok = abEntries.some((e) => e.type === 'extended' && Array.isArray(e.fingerprints) && addedFp.every((f) => e.fingerprints.includes(f)) && !abCheck(e).length);
-      if (!ok) violations.push(`Altbestand gegenüber ${b.slice(0, 12)} um ${addedFp.length} Befund(e) erweitert ohne bestätigten Registereintrag: ${addedFp.slice(0, 3).join(' ; ')}`);
+  // 2) Testliste
+  if (!noList) {
+    let listed;
+    try { listed = JSON.parse(execFileSync('npx', ['playwright', 'test', '--list', '--reporter=json'], { cwd: QA, encoding: 'utf8', maxBuffer: 64e6, env: { ...process.env, QA_REPORT_NAME: 'list' } })); }
+    catch (e) { fatal(`Testliste nicht ermittelbar: ${String(e.message).split('\n')[0]}`); }
+    const perProject = new Map(BINDING_PROJECTS.map((p) => [p, []]));
+    const walk = (s) => { (s.suites || []).forEach(walk); for (const sp of s.specs || []) for (const t of sp.tests || []) {
+      if (!perProject.has(t.projectName)) violations.push(`Unzulässiges Browserprojekt in der Testkonfiguration: ${t.projectName}`); else perProject.get(t.projectName).push(sp.title); } };
+    (listed.suites || []).forEach(walk);
+    const mTitles = new Set(manifest.tests.map((t) => t.title));
+    for (const [p, titles] of perProject) {
+      if (!titles.length) violations.push(`Browserprojekt ${p} enthält keine Tests`);
+      for (const d of new Set(titles.filter((t, i) => titles.indexOf(t) !== i))) violations.push(`Doppelter Testtitel in ${p}: "${d}"`);
+      for (const t of new Set(titles)) if (!mTitles.has(t)) violations.push(`Test ohne Manifesteintrag (${p}): "${t}"`);
+      for (const t of mTitles) if (!titles.includes(t)) violations.push(`Manifesteintrag ohne Test (${p}): "${t}"`);
     }
   }
+
+  // 3a) Ursprüngliche Referenz
+  const loadAnchor = (ref, label) => {
+    const r = gitShow(ref, 'qa/qa-manifest.json');
+    if (r.missingRef) fatal(`${label} ${ref} nicht verfügbar (flacher Klon? fetch-depth: 0 erforderlich). Kein Freigabelauf möglich.`);
+    if (r.missingFile) fatal(`${label} ${ref} enthält kein qa/qa-manifest.json.`);
+    let m; try { m = JSON.parse(r.text); } catch (e) { fatal(`${label} nicht lesbar: ${e.message}`); }
+    const errs = validateManifest(m); if (errs.length) fatal(`${label} ungültig: ${errs[0]}`);
+    return m;
+  };
+  const bindManifest = loadAnchor(BINDING_MANIFEST_REF, 'Verbindliche Manifestreferenz');
+  const reg = checkChangeRegistry({ base: bindManifest, cur: manifest, registry, decisionLog, evidenceReader, refLabel: `Referenz ${BINDING_MANIFEST_REF.slice(0, 7)}` });
+  violations.push(...reg.violations);
+  const isMand = (t) => MANDATORY.has(catOf(t.title));
+  const bindMandatory = bindManifest.tests.filter(isMand).length;
+  const curMandatory = manifest.tests.filter(isMand).length;
+  const unchangedOrig = bindManifest.tests.filter((t) => isMand(t) && manifest.tests.some((c) => c.title === t.title && (c.projects || '') === (t.projects || ''))).length;
+  notes.push(`Verbindliche Referenz ${BINDING_MANIFEST_REF.slice(0, 7)}: ${bindManifest.tests.length} Einträge (${bindMandatory} Pflicht) → aktuell ${manifest.tests.length} (${curMandatory} Pflicht); entfernt ${reg.diff.removed.length}, ergänzt ${reg.diff.added.length}, Geltungsbereich geändert ${reg.diff.scope.length}.`);
+  notes.push(`Pflichtprüfungen der Referenz ${BINDING_MANIFEST_REF.slice(0, 7)} unverändert vorhanden: ${unchangedOrig} von ${bindMandatory}.`);
+  // 3b) Integrationsreferenz
+  const intManifest = loadAnchor(BINDING_INTEGRATION_REF, 'Verbindliche Integrationsreferenz');
+  const intChk = checkMandatoryKept({ ref: intManifest, refLabel: `Integrationsreferenz ${BINDING_INTEGRATION_REF.slice(0, 7)}`, cur: manifest, registry, evidenceReader });
+  violations.push(...intChk.violations);
+  notes.push(`Pflichtprüfungen der Integrationsreferenz ${BINDING_INTEGRATION_REF.slice(0, 7)} unverändert vorhanden: ${intChk.kept} von ${intChk.total}.`);
+
+  // 5) Weitere Referenzen
+  for (const b of bases) {
+    const r = gitShow(b, 'qa/qa-manifest.json');
+    if (r.missingRef) fatal(`Referenz ${b} nicht verfügbar`);
+    if (r.missingFile) { notes.push(`Referenz ${b.slice(0, 12)} enthält kein Manifest.`); continue; }
+    let bm; try { bm = JSON.parse(r.text); } catch (e) { violations.push(`Manifest der Referenz ${b} nicht lesbar: ${e.message}`); continue; }
+    const k = checkMandatoryKept({ ref: bm, refLabel: b.slice(0, 12), cur: manifest, registry, evidenceReader });
+    violations.push(...k.violations);
+    notes.push(`Referenz ${b.slice(0, 12)}: ${k.total - k.kept} entfallene/eingeschränkte Pflichtprüfungen, davon unbelegt ${k.violations.length}.`);
+  }
+
+  // 6) Barrierefreiheits-Altbestand gegen feste Referenzdatei
+  const refBl = gitShow(A11Y_BASELINE_REF, 'qa/a11y-baseline.json');
+  if (refBl.missingRef) fatal(`Referenzcommit des Barrierefreiheits-Altbestands ${A11Y_BASELINE_REF} nicht verfügbar. Kein Freigabelauf möglich.`);
+  if (refBl.missingFile) fatal(`Referenzcommit ${A11Y_BASELINE_REF.slice(0, 7)} enthält kein qa/a11y-baseline.json.`);
+  if (sha256(refBl.text) !== A11Y_BASELINE_REF_SHA256) fatal(`Referenzdatei des Altbestands an ${A11Y_BASELINE_REF.slice(0, 7)} hat nicht die verbindliche Prüfsumme ${A11Y_BASELINE_REF_SHA256}.`);
+  let refBaseline; try { refBaseline = JSON.parse(refBl.text); } catch (e) { fatal(`Referenzdatei des Altbestands nicht lesbar: ${e.message}`); }
+  const refErrs = validateBaseline(refBaseline); if (refErrs.length) fatal(`Referenzdatei des Altbestands ungültig: ${refErrs[0]}`);
+  const refFp = fingerprintsOf(refBaseline);
+  notes.push(`Altbestand AB-001: Referenz ${A11Y_BASELINE_REF.slice(0, 7)}:qa/a11y-baseline.json, SHA-256 ${A11Y_BASELINE_REF_SHA256.slice(0, 12)}…, ${refFp.size} Befundkennungen.`);
+  const blPath = path.join(QA, 'a11y-baseline.json');
+  const abEntries = Array.isArray(registry.a11yBaseline) ? registry.a11yBaseline : [];
+  const abFormal = (e) => { const errs = [];
+    if (!/^AB-\d{3}$/.test(e?.id || '')) errs.push('ID im Format AB-001 erforderlich');
+    if (!['created', 'extended', 'reduced'].includes(e?.type)) errs.push('type muss created|extended|reduced sein');
+    const dt = e?.decision ? decisionText(decisionLog, e.decision) : '';
+    if (!dt) errs.push('Entscheidung fehlt oder nicht im DECISION_LOG');
+    else if (norm(e.decisionExcerpt).length < 15 || !norm(dt).includes(norm(e.decisionExcerpt))) errs.push('decisionExcerpt nicht wörtlich in der Entscheidung');
+    if (norm(e?.rationale).length < 20) errs.push('rationale fehlt');
+    if (!['offen', 'bestätigt', 'abgelehnt'].includes(e?.review?.status)) errs.push('review.status fehlt');
+    if (e?.review?.status === 'abgelehnt') errs.push('abgelehnt');
+    if (e?.review?.status === 'bestätigt') { const c = verifyConfirmation(e.id, e.review, evidenceReader); if (c.length) errs.push(`behauptete Bestätigung nicht belegt: ${c.join('; ')}`); }
+    return errs; };
+  for (const e of abEntries) for (const er of abFormal(e)) violations.push(`${e?.id || 'AB-?'}: ${er}`);
+  const created = abEntries.find((e) => e?.type === 'created');
+  if (!created) violations.push('AB-001 (type "created") fehlt im Register');
+  else if (created.sha256 !== A11Y_BASELINE_REF_SHA256 || created.referenceCommit !== A11Y_BASELINE_REF) violations.push(`AB-001 muss auf die feste Referenz verweisen (referenceCommit ${A11Y_BASELINE_REF}, sha256 ${A11Y_BASELINE_REF_SHA256})`);
+  if (!fs.existsSync(blPath)) violations.push('qa/a11y-baseline.json fehlt');
+  else {
+    const raw = fs.readFileSync(blPath);
+    const h = sha256(raw);
+    if (h !== A11Y_BASELINE_SHA256) violations.push(`qa/a11y-baseline.json: SHA-256 ${h} entspricht nicht A11Y_BASELINE_SHA256 ${A11Y_BASELINE_SHA256}`);
+    let cur = null;
+    try { cur = JSON.parse(raw); for (const e of validateBaseline(cur)) violations.push(`a11y-baseline.json: ${e}`); } catch (e) { violations.push(`a11y-baseline.json beschädigt: ${e.message}`); }
+    if (cur) {
+      const now = fingerprintsOf(cur);
+      const added = [...now].filter((f) => !refFp.has(f));
+      const removed = [...refFp].filter((f) => !now.has(f));
+      if (added.length) {
+        const approved = new Set(abEntries.filter((e) => e?.type === 'extended' && Array.isArray(e.fingerprints) && !abFormal(e).length && e.review?.status === 'bestätigt').flatMap((e) => e.fingerprints));
+        const unapproved = added.filter((f) => !approved.has(f));
+        if (unapproved.length) violations.push(`Altbestand gegenüber fester Referenz ${A11Y_BASELINE_REF.slice(0, 7)} um ${unapproved.length} Befundkennung(en) erweitert bzw. umgeordnet ohne belegte Bestätigung: ${unapproved.slice(0, 3).join(' ; ')}${unapproved.length > 3 ? ' …' : ''}`);
+      }
+      notes.push(`Aktueller Altbestand gegenüber Referenz: ${now.size} Kennungen, ${added.length} zusätzlich, ${removed.length} entfallen (behoben/entfernt).`);
+    }
+  }
+
+  // 7) Anker-Konstanten gegenüber main
+  const mainLib = mainAvailable ? gitShow(mainRef, 'qa/tools/manifest-lib.mjs') : { missingFile: true };
+  if (mainLib.text) {
+    const val = (src, n) => (src.match(new RegExp(`export const ${n} = (?:'([0-9a-f]+)'|BINDING_INTEGRATION_REF)`)) || [])[1] || (src.includes(`export const ${n} = BINDING_INTEGRATION_REF`) ? 'BINDING_INTEGRATION_REF' : null);
+    const curLib = fs.readFileSync(path.join(QA, 'tools', 'manifest-lib.mjs'), 'utf8');
+    for (const n of ANCHOR_NAMES) {
+      const a = val(mainLib.text, n); const b = val(curLib, n);
+      if (a && a !== b) {
+        const e = (registry.anchorChanges || []).find((x) => x?.constant === n && x?.before === a && x?.after === b);
+        const c = e ? verifyConfirmation(e.id, e.review, evidenceReader) : ['kein Registereintrag (anchorChanges)'];
+        if (c.length) violations.push(`Anker ${n} weicht von main ab (${a} → ${b}) ohne belegte Bestätigung: ${c[0]}`);
+      }
+    }
+    notes.push('Anker-Konstanten mit main verglichen.');
+  } else notes.push('Anker-Konstanten: main enthält noch keine Prüfwerkzeuge – Vergleich erst nach Integration möglich (Grenze, siehe QS-INT-006).');
+
+  // Ausgabe
+  const lines = [violations.length ? '# Manifestprüfung: ❌ VERSTOSS' : '# Manifestprüfung: ✅ formal gültig', ''];
+  lines.push(...notes.map((n) => `- ${n}`), '');
+  if (violations.length) lines.push('## Verstöße', ...violations.map((v) => `- ${v}`), '');
+  lines.push('## Änderungsprotokoll gegenüber der verbindlichen Referenz (zur inhaltlichen Prüfung durch Kim)', '',
+    '> Automatisch geprüft: exakte Vorher-Nachher-Zuordnung zu den tatsächlichen Unterschieden, wörtliche Entscheidungsauszüge, Begründung, Prüfstatus und – bei behaupteter Bestätigung – Beleg in einem Prüfbericht auf main, der die Änderungs-ID nennt. Nicht automatisch prüfbar: inhaltliche Gleichwertigkeit einer Ersetzung und ob die Entscheidung die Änderung trägt.', '');
+  if (reg.table.length) {
+    lines.push('| ID | Art | vorher | nachher | Entscheidung | Freigabe | betrifft Pflichtprüfung | Prüfstatus | formal |', '|---|---|---|---|---|---|---|---|---|');
+    for (const r of reg.table) lines.push(`| ${r.id} | ${r.type} | ${r.before} | ${r.after} | ${r.decision} | ${r.authorization} | ${r.mandatory} | ${r.review} | ${r.formal} |`);
+  } else lines.push('Keine Änderungen gegenüber der Referenz.');
+  if (abEntries.length) {
+    lines.push('', '| ID | Barrierefreiheits-Altbestand | Referenz | Entscheidung | Prüfstatus |', '|---|---|---|---|---|');
+    for (const e of abEntries) lines.push(`| ${e.id} | ${e.type} | ${e.referenceCommit ? `${String(e.referenceCommit).slice(0, 7)}, sha256 ${String(e.sha256).slice(0, 12)}…` : '–'} | ${e.decision} | ${e.review?.status || '–'}${e.review?.by ? ` (${e.review.by})` : ''} |`);
+  }
+  const out = lines.join('\n');
+  console.log(out);
+  try { fs.mkdirSync(path.join(QA, 'reports'), { recursive: true }); fs.writeFileSync(path.join(QA, 'reports', 'manifest-check.md'), out); } catch { /* optional */ }
+  try { if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out + '\n'); } catch { /* optional */ }
+  process.exit(violations.length ? 1 : 0);
 }
 
-// Ausgabe inkl. Änderungsprotokoll für die inhaltliche Prüfung
-const lines = [violations.length ? '# Manifestprüfung: ❌ VERSTOSS' : '# Manifestprüfung: ✅ formal gültig', ''];
-lines.push(...notes.map((n) => `- ${n}`), '');
-if (violations.length) lines.push('## Verstöße', ...violations.map((v) => `- ${v}`), '');
-lines.push('## Änderungsprotokoll gegenüber der verbindlichen Referenz (zur inhaltlichen Prüfung durch Kim)', '',
-  '> Automatisch geprüft ist nur die formale Vollständigkeit (Abgleich mit den tatsächlichen Unterschieden, wörtlicher Entscheidungsauszug, Begründung, Prüfstatus). Ob die genannte Entscheidung die Änderung inhaltlich erlaubt, muss Kim bzw. die Projektleitung bestätigen.', '');
-if (reg.table.length) {
-  lines.push('| ID | Art | vorher | nachher | Entscheidung | Arbeitsfreigabe | Abschwächung | Prüfstatus | formal |', '|---|---|---|---|---|---|---|---|---|');
-  for (const r of reg.table) lines.push(`| ${r.id} | ${r.type} | ${r.before} | ${r.after} | ${r.decision} | ${r.authorization} | ${r.weakening} | ${r.review} | ${r.formal} |`);
-} else lines.push('Keine Änderungen gegenüber der Referenz.');
-if (abEntries.length) {
-  lines.push('', '| ID | Barrierefreiheits-Altbestand | Entscheidung | Prüfstatus |', '|---|---|---|---|');
-  for (const e of abEntries) lines.push(`| ${e.id} | ${e.type}${e.sha256 ? ` (sha256 ${String(e.sha256).slice(0, 12)}…)` : ''} | ${e.decision} | ${e.review?.status || '–'}${e.review?.by ? ` (${e.review.by})` : ''} |`);
-}
-const out = lines.join('\n');
-console.log(out);
-try { fs.mkdirSync(path.join(QA, 'reports'), { recursive: true }); fs.writeFileSync(path.join(QA, 'reports', 'manifest-check.md'), out); } catch { /* optional */ }
-if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out + '\n');
-process.exit(violations.length ? 1 : 0);
+try { main(); } catch (e) { fatal(`Interner Fehler der Manifestprüfung (kontrolliert abgebrochen): ${e?.message || e}`); }

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { sha256, BINDING_PROJECTS } from './manifest-lib.mjs';
-import { STATES, SCHEMA, compareFindings, validateBaseline, loadBaselineChecked } from './a11y-lib.mjs';
+import { STATES, SCHEMA, compareFindings, validateBaseline, loadBaselineChecked, fingerprintsOf } from './a11y-lib.mjs';
 
 const res = []; let n = 0;
 const check = (name, ok, detail = '') => { res.push(ok); console.log(`[${ok ? 'PASS' : 'FAIL'}] ${String(++n).padStart(2)} ${name}${detail ? ` – ${detail}` : ''}`); };
@@ -22,6 +22,18 @@ r = compareFindings(base, [A, B, C, D]);
 check('3 Zusätzlicher schwerwiegender Verstoß → rot', r.added.length === 1 && r.added[0] === D, `neu: ${r.added.join(' ; ')}`);
 r = compareFindings(base, [A, B, D]);
 check('4 Neuer Verstoß bei unveränderter Gesamtanzahl (anderer behoben) → rot', base.length === 3 && r.added.length === 1 && r.added[0] === D && r.fixed[0] === C, `Anzahl ${base.length}→3, neu ${r.added}, behoben ${r.fixed}`);
+// 6 (QS-INT-002) Veränderte Zuordnung bei gleicher Anzahl: Schweregrad, Regel, Browser/Zustand
+const Aimp = A.replace('|serious|', '|critical|');
+r = compareFindings(base, [Aimp, B, C]);
+check('6a Veränderter Schweregrad bei gleicher Anzahl → neuer Befund (rot)', r.added.length === 1 && r.added[0] === Aimp, `neu: ${r.added}`);
+const Arule = A.replace(/^[^|]+/, 'link-in-text-block');
+r = compareFindings(base, [Arule, B, C]);
+check('6b Veränderte Regel bei gleicher Anzahl → neuer Befund (rot)', r.added.length === 1 && r.added[0] === Arule, `neu: ${r.added}`);
+{ const g2 = JSON.parse(JSON.stringify({ entries: { chromium: { 'start:/': [A] }, firefox: { 'start:/': [] , 'start:/games/': [] } } }));
+  const moved = JSON.parse(JSON.stringify(g2)); moved.entries.chromium['start:/'] = []; moved.entries.firefox['start:/games/'] = [A];
+  const before = fingerprintsOf(g2); const after = fingerprintsOf(moved);
+  const added = [...after].filter((f) => !before.has(f));
+  check('6c Verschobene Zuordnung (Browser/Zustand) bei gleicher Anzahl → neue Kennung erkannt', before.size === after.size && added.length === 1 && added[0] === `firefox|start:/games/|${A}`, `neu: ${added}`); }
 // 5 Fehlende oder beschädigte Referenz
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-a11y-selftest-'));
 const good = { schema: SCHEMA, entries: Object.fromEntries(BINDING_PROJECTS.map((p) => [p, Object.fromEntries(STATES.map((s) => [s.id, s.id === 'start:/' ? [A] : []]))])) };

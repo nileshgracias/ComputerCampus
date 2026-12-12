@@ -1,7 +1,7 @@
 {
  "schema": "cc.manifest-changes/1",
  "bindingReference": "0d288bf13346e39e41b8c8e2efce62c54100c4ed",
- "hinweis": "Jede Abweichung des Manifests von der verbindlichen Referenz ist hier mit vorher/nachher, fachlicher Entscheidung (wörtlicher Auszug), Arbeitsfreigabe, Begründung und Prüfstatus dokumentiert. Die automatische Prüfung bestätigt nur formale Vollständigkeit; die inhaltliche Freigabe erfolgt durch Kim bzw. die Projektleitung.",
+ "hinweis": "Jede Abweichung des Manifests von der verbindlichen Referenz ist mit vorher/nachher, fachlicher Entscheidung (wörtlicher Auszug), Arbeitsfreigabe, Begründung und Prüfstatus dokumentiert. Bestätigungen gelten nur mit Beleg (Prüfbericht und bestätigende Entscheidung auf main, ausdrückliche Nennung der Änderungs-ID). Die automatische Prüfung bestätigt nur formale Vollständigkeit; die inhaltliche Freigabe erfolgt durch Kim bzw. die Projektleitung.",
  "changes": [
   {
    "id": "MC-001",
@@ -17,9 +17,16 @@
    "authorization": "D-040",
    "rationale": "Informative Prüfung I-01 (maus) wird gemäß D-029 und Integrationsauftrag (D-039/D-040) zur Pflichtprüfung R-02 hochgestuft. Gleiche Bedienhandlung wie bisher, jetzt mit verbindlicher Erwartung \"nicht gezählt\". Verschärfung, keine Abschwächung; im aktuellen Anwendungsstand erwartungsgemäß rot.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -36,9 +43,16 @@
    "authorization": "D-040",
    "rationale": "Informative Prüfung I-01 (touchpad) wird gemäß D-029 und Integrationsauftrag (D-039/D-040) zur Pflichtprüfung R-02 hochgestuft. Gleiche Bedienhandlung wie bisher, jetzt mit verbindlicher Erwartung \"nicht gezählt\". Verschärfung, keine Abschwächung; im aktuellen Anwendungsstand erwartungsgemäß rot.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -53,9 +67,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -70,9 +91,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -87,9 +115,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -104,9 +139,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -121,9 +163,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -138,9 +187,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -155,9 +211,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -172,9 +235,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -189,9 +259,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -206,9 +283,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -223,9 +307,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -240,9 +331,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -257,9 +355,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -274,9 +379,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -291,9 +403,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   },
   {
@@ -308,9 +427,16 @@
    "authorization": "D-040",
    "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
    "review": {
-    "status": "offen",
+    "status": "bestätigt",
     "by": "Kim",
-    "reference": null
+    "reference": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+    "evidence": {
+     "commit": "d5062817480c4ffa94b25e251f9f18e27d00b3c2",
+     "path": "docs/reviews/WO-003-INTEGRATION-KIM.md",
+     "excerpt": "Alle 18 Einträge einzeln gegen Manifest und D-029/039/040 geprüft und inhaltlich bestätigt.",
+     "decision": "D-046",
+     "decisionExcerpt": "MC-001–018 inhaltlich bestätigt"
+    }
    }
   }
  ],
@@ -326,8 +452,11 @@
    "review": {
     "status": "offen",
     "by": "Kim",
-    "reference": null
-   }
+    "reference": null,
+    "hinweis": "Abschließende Herkunftsprüfung und Bestätigung durch Kim ausstehend (D-046)."
+   },
+   "referenceCommit": "76575b053cf01b6e53b2c2ff84a6ddc779d09823"
   }
- ]
+ ],
+ "anchorChanges": []
 }

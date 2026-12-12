@@ -5,8 +5,19 @@ import crypto from 'node:crypto';
 export const BINDING_PROJECTS = Object.freeze(['chromium', 'firefox', 'webkit']);
 /** Verbindliche Manifestreferenz (QS-WO003-003, D-039): ursprünglich abgenommene Testabdeckung. */
 export const BINDING_MANIFEST_REF = '0d288bf13346e39e41b8c8e2efce62c54100c4ed';
-/** SHA-256 der Barrierefreiheits-Altbestandsreferenz qa/a11y-baseline.json (D-029/D-039). Änderung nur mit Registereintrag. */
+/**
+ * Verbindliche Referenz der bei der Integration bestätigten Testabdeckung (98 Pflichtprüfungen, MC-001–018 durch Kim
+ * bestätigt, D-046) und des Barrierefreiheits-Altbestands AB-001 (QS-INT-001/-002, D-047): Integrationsstand 76575b0.
+ */
+export const BINDING_INTEGRATION_REF = '76575b053cf01b6e53b2c2ff84a6ddc779d09823';
+/** AB-001: qa/a11y-baseline.json am festen Referenzcommit; SHA-256 dieser Referenzdatei (aus CI-Lauf 48933683990 erfasst). */
+export const A11Y_BASELINE_REF = BINDING_INTEGRATION_REF;
+export const A11Y_BASELINE_REF_SHA256 = 'cef461e351d590c0603efecd49e68848bdee7df7b4718a631d47d36c0b4419f5';
+/** SHA-256 der aktuell verwendeten Datei qa/a11y-baseline.json (darf von der Referenz nur durch Entfernen behobener Befunde
+ *  oder eine bestätigte Erweiterung abweichen; geprüft durch check-manifest.mjs gegen A11Y_BASELINE_REF). */
 export const A11Y_BASELINE_SHA256 = 'cef461e351d590c0603efecd49e68848bdee7df7b4718a631d47d36c0b4419f5';
+/** Personen, deren dokumentierte Bestätigung eine Abschwächung tragen kann (AK-01: Abnahme Nilesh; QS Kim). */
+export const APPROVERS = Object.freeze(['Kim', 'Nilesh']);
 export const MANDATORY = new Set(['F', 'B', 'R', 'L']);
 export const CATEGORIES = { F: 'Funktionsprüfung', B: 'Bekannter Anwendungsfehler', R: 'Nicht erfüllte Anforderung', L: 'Repository-Prüfung', I: 'Informativ' };
 export const TITLE_RE = /^([FBRLI])-\d+[a-z]? \S/;
@@ -53,22 +64,74 @@ export function diffManifests(base, cur) {
 
 /** Extrahiert den Text einer Entscheidung (D-xxx) aus dem DECISION_LOG (bis zur nächsten Entscheidung). */
 export function decisionText(log, id) {
-  const re = new RegExp(`(?:^|\\n)[-\\s]*${id}\\b([\\s\\S]*?)(?=\\n[-\\s]*D-\\d{3}\\b|$)`, 'g');
+  const re = new RegExp(`(?:^|\\n)[-#\\s]*${id}\\b([\\s\\S]*?)(?=\\n[-#\\s]*D-\\d{3}\\b|$)`, 'g');
   const parts = [];
   let m;
-  while ((m = re.exec(log))) parts.push(m[0]);
+  while ((m = re.exec(String(log || '')))) parts.push(m[0]);
   return parts.join('\n');
 }
 
-const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+export const norm = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
 /**
- * Prüft das Änderungsregister (qa/manifest-changes.json) gegen die tatsächlichen Unterschiede zur Referenz.
- * Automatisch prüfbar ist nur die formale Vollständigkeit und Konsistenz. Die inhaltliche Freigabe
- * (deckt die zitierte Entscheidung die Änderung wirklich?) muss Kim bzw. die Projektleitung bestätigen.
- * Rückgabe: { violations[], table[] }
+ * Liest ausdrücklich genannte Änderungs-IDs aus einem Text: "MC-007", "MC-001/002", "MC-003–008", "MC-001 bis MC-018".
+ * Ein Text "deckt" eine ID nur, wenn sie darin einzeln, als Liste oder als Bereich genannt ist.
  */
-export function checkChangeRegistry({ base, cur, registry, decisionLog, reviewFileExists, refLabel }) {
+export function coveredIds(text, prefix = 'MC') {
+  const out = new Set();
+  const t = String(text || '');
+  const re = new RegExp(`${prefix}-(\\d{3})((?:\\s*/\\s*(?:${prefix}-)?\\d{3})*)(?:\\s*(?:–|-|bis)\\s*(?:${prefix}-)?(\\d{3}))?`, 'g');
+  let m;
+  while ((m = re.exec(t))) {
+    const a = Number(m[1]);
+    out.add(a);
+    for (const x of (m[2] || '').match(/\d{3}/g) || []) out.add(Number(x));
+    if (m[3]) { const b = Number(m[3]); if (b >= a && b - a <= 500) for (let i = a; i <= b; i++) out.add(i); }
+  }
+  return new Set([...out].map((n) => `${prefix}-${String(n).padStart(3, '0')}`));
+}
+
+/**
+ * Prüft eine behauptete Bestätigung (review) eines Registereintrags.
+ * evidenceReader({commit, path}) → { ok, text?, reason? } liest eine Datei an einem Commit, der zu main gehören muss.
+ * Verlangt: status "bestätigt", by ∈ APPROVERS, Beleg (Commit/Datei/wörtlicher Auszug) und bestätigende Entscheidung
+ * (Entscheidung/wörtlicher Auszug im DECISION_LOG desselben Commits), die die Änderungs-ID ausdrücklich nennt.
+ * Rückgabe: Liste von Mängeln (leer = formal belegt). Ob die Bestätigung inhaltlich zutrifft, prüft kein Skript.
+ */
+export function verifyConfirmation(id, rv, evidenceReader) {
+  const errs = [];
+  if (!rv || rv.status !== 'bestätigt') return ['keine bestätigte Prüfung (review.status ≠ "bestätigt")'];
+  if (!APPROVERS.includes(rv.by)) errs.push(`Bestätigung durch nicht freigabeberechtigte Person (${JSON.stringify(rv.by)})`);
+  const ev = rv.evidence;
+  if (!ev || typeof ev !== 'object') return [...errs, 'Beleg (review.evidence) fehlt'];
+  if (!/^[0-9a-f]{40}$/.test(ev.commit || '')) errs.push('Beleg: vollständige Commit-SHA (40 Zeichen) erforderlich');
+  if (!/^docs\/reviews\/[\w.-]+\.md$/.test(ev.path || '')) errs.push('Beleg: Prüfbericht unter docs/reviews/*.md erforderlich');
+  if (norm(ev.excerpt).length < 20) errs.push('Beleg: wörtlicher Auszug aus dem Prüfbericht (mind. 20 Zeichen) erforderlich');
+  if (!/^D-\d{3}$/.test(ev.decision || '')) errs.push('Beleg: bestätigende Entscheidung (D-xxx) erforderlich');
+  if (norm(ev.decisionExcerpt).length < 10) errs.push('Beleg: wörtlicher Auszug der bestätigenden Entscheidung erforderlich');
+  if (errs.length) return errs;
+  const rep = evidenceReader({ commit: ev.commit, path: ev.path });
+  if (!rep.ok) errs.push(`Beleg nicht prüfbar: ${rep.reason}`);
+  else if (!norm(rep.text).includes(norm(ev.excerpt))) errs.push(`Auszug steht nicht wörtlich in ${ev.path}@${ev.commit.slice(0, 7)}`);
+  const log = evidenceReader({ commit: ev.commit, path: 'docs/DECISION_LOG.md' });
+  if (!log.ok) errs.push(`DECISION_LOG am Beleg-Commit nicht prüfbar: ${log.reason}`);
+  else {
+    const dt = decisionText(log.text, ev.decision);
+    if (!dt) errs.push(`Entscheidung ${ev.decision} nicht im DECISION_LOG@${ev.commit.slice(0, 7)}`);
+    else if (!norm(dt).includes(norm(ev.decisionExcerpt))) errs.push(`Auszug steht nicht wörtlich in ${ev.decision}`);
+    else if (!coveredIds(ev.decisionExcerpt, id.slice(0, 2)).has(id) && !coveredIds(ev.excerpt, id.slice(0, 2)).has(id)) errs.push(`weder Entscheidungs- noch Prüfberichtsauszug nennt ${id} ausdrücklich`);
+  }
+  return errs;
+}
+
+/**
+ * Prüft das Änderungsregister gegen die tatsächlichen Unterschiede zu einer Referenz.
+ * QS-INT-001: Jede Änderung, die eine Pflichtprüfung der Referenz entfernt, ersetzt (auch durch eine andere Pflichtprüfung),
+ * umbenennt oder im Geltungsbereich einschränkt, gilt als potenzielle Abschwächung und erfordert eine belegte Bestätigung.
+ * Eine weiterhin bestehende Pflichtklassifizierung des Nachfolgers gilt nicht als Nachweis gleichwertiger Abdeckung.
+ * Jede behauptete Bestätigung (auch bei Verschärfungen) muss belegbar sein.
+ */
+export function checkChangeRegistry({ base, cur, registry, decisionLog, evidenceReader, refLabel }) {
   const violations = [];
   const table = [];
   const d = diffManifests(base, cur);
@@ -86,45 +149,64 @@ export function checkChangeRegistry({ base, cur, registry, decisionLog, reviewFi
     for (const [k, v] of [['before', before], ['after', after]]) if (v !== null && (typeof v !== 'object' || typeof v.title !== 'string')) errs.push(`${k} ungültig`);
     if (ch?.type === 'removed' && (!before || after)) errs.push('removed erfordert before und kein after');
     if (ch?.type === 'added' && (before || !after)) errs.push('added erfordert after und kein before');
-    if (['reclassified', 'scope'].includes(ch?.type) && (!before || !after)) errs.push(`${ch.type} erfordert before und after`);
+    if (['reclassified', 'scope'].includes(ch?.type) && (!before || !after)) errs.push(`${ch.type} erfordert before und after (eindeutige Vorher-Nachher-Zuordnung)`);
     if (!/^D-\d{3}$/.test(ch?.decision || '')) errs.push('fachliche Entscheidung (decision) fehlt');
     const dText = ch?.decision ? decisionText(decisionLog, ch.decision) : '';
     if (ch?.decision && !dText) errs.push(`Entscheidung ${ch.decision} nicht im DECISION_LOG`);
-    if (!norm(ch?.decisionExcerpt) || norm(ch.decisionExcerpt).length < 15) errs.push('decisionExcerpt (wörtlicher Auszug, mind. 15 Zeichen) fehlt');
+    if (norm(ch?.decisionExcerpt).length < 15) errs.push('decisionExcerpt (wörtlicher Auszug, mind. 15 Zeichen) fehlt');
     else if (dText && !norm(dText).includes(norm(ch.decisionExcerpt))) errs.push(`decisionExcerpt steht nicht wörtlich in ${ch.decision}`);
     if (ch?.authorization && !decisionText(decisionLog, ch.authorization)) errs.push(`Arbeitsfreigabe ${ch.authorization} nicht im DECISION_LOG`);
-    if (!norm(ch?.rationale) || norm(ch.rationale).length < 20) errs.push('rationale (Begründung) fehlt');
+    if (norm(ch?.rationale).length < 20) errs.push('rationale (konkrete fachliche Begründung) fehlt');
     const rv = ch?.review || {};
     if (!['offen', 'bestätigt', 'abgelehnt'].includes(rv.status)) errs.push('review.status muss offen|bestätigt|abgelehnt sein');
+    if (rv.status === 'abgelehnt') errs.push('Änderung wurde in der Prüfung abgelehnt');
     // Abgleich mit tatsächlichen Unterschieden
     const bCat = before ? catOf(before.title) : null; const aCat = after ? catOf(after.title) : null;
     if (before) {
       const inRemoved = d.removed.find((t) => t.title === before.title);
       const inScope = d.scope.find((s) => s.before.title === before.title);
-      if (inRemoved) { if (scopeOf(inRemoved) !== scopeOf(before)) errs.push(`before.projects stimmt nicht mit Referenz überein`); coveredRemoved.set(before.title, (coveredRemoved.get(before.title) || 0) + 1); }
+      if (inRemoved && ch.type !== 'scope') { if (scopeOf(inRemoved) !== scopeOf(before)) errs.push('before.projects stimmt nicht mit Referenz überein'); coveredRemoved.set(before.title, (coveredRemoved.get(before.title) || 0) + 1); }
       else if (inScope && ch.type === 'scope') coveredScope.set(before.title, (coveredScope.get(before.title) || 0) + 1);
       else errs.push(`before "${before.title}" entspricht keiner tatsächlichen Entfernung/Änderung gegenüber ${refLabel}`);
     }
     if (after && ch.type !== 'scope') {
       const inAdded = d.added.find((t) => t.title === after.title);
-      if (inAdded) { if (scopeOf(inAdded) !== scopeOf(after)) errs.push(`after.projects stimmt nicht mit aktuellem Manifest überein`); coveredAdded.set(after.title, (coveredAdded.get(after.title) || 0) + 1); }
+      if (inAdded) { if (scopeOf(inAdded) !== scopeOf(after)) errs.push('after.projects stimmt nicht mit aktuellem Manifest überein'); coveredAdded.set(after.title, (coveredAdded.get(after.title) || 0) + 1); }
       else errs.push(`after "${after.title}" entspricht keiner tatsächlichen Ergänzung gegenüber ${refLabel}`);
     }
     if (ch?.type === 'scope' && after && before && after.title !== before.title) errs.push('scope: Titel muss gleich bleiben');
-    // Abschwächung?
-    const weakening = (before && MANDATORY.has(bCat) && (!after || !MANDATORY.has(aCat)))
-      || (ch?.type === 'scope' && scopeOf(before) === 'alle Browser' && scopeOf(after) === 'chromium-only' && MANDATORY.has(bCat));
-    if (rv.status === 'abgelehnt') errs.push('Änderung wurde in der Prüfung abgelehnt');
-    if (weakening) {
-      const ok = rv.status === 'bestätigt' && ['Kim', 'Nilesh'].includes(rv.by) && typeof rv.reference === 'string' && reviewFileExists(rv.reference, id);
-      if (!ok) errs.push('Abschwächung einer Pflichtprüfung: erfordert bestätigte inhaltliche Prüfung (review.status "bestätigt", by Kim/Nilesh, reference auf vorhandene Prüfdatei, die die Änderungs-ID nennt)');
-    }
+    // QS-INT-001: betrifft eine Pflichtprüfung der Referenz → belegte Bestätigung erforderlich
+    const affectsMandatory = !!(before && MANDATORY.has(bCat) && (ch?.type !== 'scope' || (scopeOf(before) === 'alle Browser' && scopeOf(after) === 'chromium-only')));
+    const confErrs = rv.status === 'bestätigt' ? verifyConfirmation(id, rv, evidenceReader) : [];
+    if (rv.status === 'bestätigt' && confErrs.length) errs.push(`behauptete Bestätigung nicht belegt: ${confErrs.join('; ')}`);
+    if (affectsMandatory && rv.status !== 'bestätigt') errs.push(`Entfernung/Ersetzung/Einschränkung der Pflichtprüfung "${before.title}" erfordert eine belegte bestätigte inhaltliche Prüfung (auch wenn der Nachfolger ${aCat ? `Kategorie ${aCat} hat` : 'fehlt'})`);
     for (const e of errs) violations.push(`${id}: ${e}`);
-    table.push({ id, type: ch?.type, before: before ? `${before.title} [${catOf(before.title)}, ${scopeOf(before)}]` : '–', after: after ? `${after.title} [${catOf(after.title)}, ${scopeOf(after)}]` : '–',
-      decision: ch?.decision || '–', authorization: ch?.authorization || '–', weakening: weakening ? 'ja' : 'nein', review: `${rv.status || '–'}${rv.by ? ` (${rv.by})` : ''}`, formal: errs.length ? 'Verstoß' : 'vollständig' });
+    table.push({ id, type: ch?.type, before: before ? `${before.title} [${bCat}, ${scopeOf(before)}]` : '–', after: after ? `${after.title} [${aCat}, ${scopeOf(after)}]` : '–',
+      decision: ch?.decision || '–', authorization: ch?.authorization || '–', mandatory: affectsMandatory ? 'ja' : 'nein',
+      review: `${rv.status || '–'}${rv.by ? ` (${rv.by})` : ''}${rv.status === 'bestätigt' && !confErrs.length ? ` · Beleg ${rv.evidence.path}@${rv.evidence.commit.slice(0, 7)}, ${rv.evidence.decision}` : ''}`,
+      formal: errs.length ? 'Verstoß' : 'vollständig' });
   }
   for (const t of d.removed) { const n = coveredRemoved.get(t.title) || 0; if (n !== 1) violations.push(`Entfernung gegenüber ${refLabel} ${n ? 'mehrfach' : 'nicht'} im Änderungsregister dokumentiert: "${t.title}" [${catOf(t.title)}]`); }
   for (const t of d.added) { const n = coveredAdded.get(t.title) || 0; if (n !== 1) violations.push(`Ergänzung gegenüber ${refLabel} ${n ? 'mehrfach' : 'nicht'} im Änderungsregister dokumentiert: "${t.title}" [${catOf(t.title)}]`); }
   for (const s of d.scope) { const n = coveredScope.get(s.before.title) || 0; if (n !== 1) violations.push(`Geltungsbereichsänderung gegenüber ${refLabel} nicht dokumentiert: "${s.before.title}"`); }
   return { violations, table, diff: d };
+}
+
+/**
+ * Pflichtprüfungen einer weiteren Referenz (z. B. Integrationsstand 76575b0, vorheriger Push, PR-Basis) dürfen nur entfallen
+ * oder eingeschränkt werden, wenn ein Registereintrag mit diesem before-Titel eine belegte Bestätigung hat.
+ */
+export function checkMandatoryKept({ ref, refLabel, cur, registry, evidenceReader }) {
+  const violations = []; let kept = 0; let total = 0;
+  for (const t of ref.tests || []) {
+    if (!MANDATORY.has(catOf(t.title))) continue;
+    total++;
+    const now = (cur.tests || []).find((c) => c.title === t.title);
+    const reduced = !now || (now.projects === 'chromium-only' && t.projects !== 'chromium-only');
+    if (!reduced) { kept++; continue; }
+    const entry = (registry?.changes || []).find((c) => c?.before?.title === t.title);
+    const conf = entry ? verifyConfirmation(entry.id, entry.review, evidenceReader) : ['kein Registereintrag'];
+    if (conf.length) violations.push(`Pflichtprüfung gegenüber ${refLabel} entfernt/eingeschränkt ohne belegte Bestätigung: "${t.title}" (${conf[0]})`);
+  }
+  return { violations, kept, total };
 }

@@ -19,16 +19,20 @@ const GOOD_MANIFEST = { requiredProjects: PROJECTS, tests: TESTS.map((t) => (t.s
 // Bericht wie Playwright 1.63: suites/specs/tests mit status, expectedStatus, results[].retry, spec.ok,
 // stats je Kategorie und config.projects[].retries – alles passend berechnet (gezielt überschreibbar).
 const derive = (exp, rs) => (!rs.length || rs.every((r) => r.status === 'skipped')) ? 'skipped' : (rs[rs.length - 1].status === exp ? (rs.length > 1 ? 'flaky' : 'expected') : 'unexpected');
+// Ergebnis im vollständigen Playwright-1.63-Format (wie gültige Originalberichte); fehlgeschlagene Ergebnisse mit Fehlerobjekt.
+const mkResult = (status, i = 0) => ({ workerIndex: status === 'skipped' ? -1 : 0, parallelIndex: 0, status, duration: 5, errors: ['failed', 'timedOut'].includes(status) ? [{ message: 'Fiktiver Fehler' }] : [],
+  stdout: [], stderr: [], retry: i, startTime: '2026-12-12T10:00:01.000Z', annotations: [], attachments: [], ...(['failed', 'timedOut'].includes(status) ? { error: { message: 'Fiktiver Fehler', stack: 'Fiktiver Fehler' } } : {}) });
 function report(project, entries, { stats, errors = [], omit = [], retries = 0, mutate } = {}) {
   const specs = entries.map(([title, status, opts = {}]) => {
     const expectedStatus = opts.expected || (status === 'skipped' ? 'skipped' : 'passed');
-    const results = (opts.results ? opts.results : status === 'nicht ausgeführt' ? [] : [status]).map((s, i) => ({ status: s, retry: i, annotations: [] }));
-    const t = { projectName: opts.project || project, projectId: opts.project || project, expectedStatus, annotations: [], results, status: opts.testStatus || derive(expectedStatus, results) };
-    return { title, ok: t.status !== 'unexpected', tests: [t] };
+    const results = (opts.results ? opts.results : status === 'nicht ausgeführt' ? [] : [status]).map((s, i) => mkResult(s, i));
+    const t = { projectName: opts.project || project, projectId: opts.project || project, expectedStatus, timeout: 1000,
+      annotations: expectedStatus === 'skipped' ? [{ type: 'skip', description: 'Fiktiv übersprungen' }] : [], results, status: opts.testStatus || derive(expectedStatus, results) };
+    return { title, ok: t.status !== 'unexpected', tags: [], tests: [t] };
   });
   const st = { expected: 0, unexpected: 0, flaky: 0, skipped: 0 };
   for (const sp of specs) st[sp.tests[0].status]++;
-  const rep = { config: { version: '1.63.0', projects: [{ name: project, retries }] }, suites: [{ title: 'x.spec.mjs', specs }], stats: stats || { ...st, duration: 1, startTime: 'x' }, errors };
+  const rep = { config: { version: '1.63.0', projects: [{ name: project, retries }] }, suites: [{ title: 'x.spec.mjs', file: 'x.spec.mjs', specs }], stats: stats || { startTime: '2026-12-12T10:00:00.000Z', duration: 1, ...st }, errors };
   for (const k of omit) delete rep[k];
   if (mutate) mutate(rep);
   return rep;
@@ -80,7 +84,7 @@ t('Abgebrochen (interrupted)', 1, { reports: all({ 'F-01 Funktion|chromium': ['F
 t('Erst im Wiederholungsversuch bestanden (flaky)', 1, { reports: all({ 'F-01 Funktion|chromium': ['F-01 Funktion', 'passed', { results: ['failed', 'passed'] }] }) });
 t('test.fail()-Markierung', 1, { reports: all({ 'B-01 Bekannter Fehler|chromium': ['B-01 Bekannter Fehler', 'passed', { expected: 'failed' }] }) });
 // --- Doppelte und widersprüchliche Ergebnisse (Befund Kim)
-const extraSpec = (title, project, status) => ({ title: 'y.spec.mjs', specs: [{ title, ok: status === 'passed', tests: [{ projectName: project, expectedStatus: 'passed', annotations: [], status: status === 'passed' ? 'expected' : 'unexpected', results: [{ status, retry: 0 }] }] }] });
+const extraSpec = (title, project, status) => ({ title: 'y.spec.mjs', specs: [{ title, ok: status === 'passed', tests: [{ projectName: project, expectedStatus: 'passed', annotations: [], status: status === 'passed' ? 'expected' : 'unexpected', results: [mkResult(status)] }] }] });
 { const r = all(); r['results-chromium.json'].suites.push(extraSpec('B-01 Bekannter Fehler', 'chromium', 'passed')); r['results-chromium.json'].stats.expected++;
   t('Doppeltes Ergebnis (gleicher Status) im selben Bericht', 1, { reports: r, msg: 'Doppeltes Ergebnis für "B-01' }); }
 { const r = all({ 'B-01 Bekannter Fehler|chromium': ['B-01 Bekannter Fehler', 'failed'] }); r['results-chromium.json'].suites.push(extraSpec('B-01 Bekannter Fehler', 'chromium', 'passed')); r['results-chromium.json'].stats.expected++;
@@ -92,7 +96,7 @@ t('Doppeltes Info-Ergebnis', 1, { msg: 'Doppeltes Ergebnis für "I-01', reports:
 t('Bericht für webkit fehlt', 1, { msg: 'Kein Bericht für gefordertes Browserprojekt "webkit"', reports: (() => { const r = all(); delete r['results-webkit.json']; return r; })() });
 t('Übergebene Berichtsdatei existiert nicht', 1, { msg: 'Berichtsdatei fehlt', reports: all(), extraFiles: [path.join(tmp, 'gibt-es-nicht', 'results-webkit.json')] });
 t('Berichtsdatei beschädigt (kein JSON)', 1, { msg: 'beschädigt', reports: { ...all(), 'results-webkit.json': '{"suites": [' } });
-t('Bericht unvollständig: Statistik passt nicht zur Anzahl der Ergebnisse', 1, { msg: 'stats.expected=9, enthalten sind', reports: all({}, { firefox: { stats: { expected: 9, unexpected: 0, flaky: 0, skipped: 1 } } }) });
+t('Bericht unvollständig: Statistik passt nicht zur Anzahl der Ergebnisse', 1, { msg: 'stats.expected=9, enthalten sind', reports: all({}, { firefox: { stats: { startTime: '2026-12-12T10:00:00.000Z', duration: 1, expected: 9, unexpected: 0, flaky: 0, skipped: 1 } } }) });
 t('Bericht unvollständig: stats fehlt', 1, { msg: 'stats fehlt', reports: all({}, { firefox: { omit: ['stats'] } }) });
 t('Bericht unvollständig: suites fehlt', 1, { msg: 'suites fehlt', reports: all({}, { firefox: { omit: ['suites'] } }) });
 t('Bericht ohne Testergebnisse', 1, { msg: 'keine Testergebnisse', reports: { ...all(), 'results-webkit.json': report('webkit', []) } });
@@ -114,8 +118,8 @@ t('Verschachtelt: Ergebnis ist kein Objekt', 1, { msg: 'kein Objekt', reports: m
 t('Pflichtfeld fehlt: config', 1, { msg: 'config fehlt', reports: all({}, { firefox: { omit: ['config'] } }) });
 t('Pflichtfeld fehlt: stats.unexpected', 1, { msg: 'stats.unexpected fehlt', reports: mut('firefox', (r) => { delete r.stats.unexpected; }) });
 t('Ungültiger Datentyp: stats.expected als Text', 1, { msg: 'stats.expected fehlt oder ist keine nichtnegative Ganzzahl', reports: mut('firefox', (r) => { r.stats.expected = String(r.stats.expected); }) });
-t('Ungültiger Datentyp: spec.ok als Text', 1, { msg: 'ok ist kein Boolean', reports: mut('firefox', (r) => { r.suites[0].specs[0].ok = 'ja'; }) });
-t('Ungültiger Datentyp: errors ist kein Array', 1, { msg: 'errors ist kein Array', reports: mut('firefox', (r) => { r.errors = 'keine'; }) });
+t('Ungültiger Datentyp: spec.ok als Text', 1, { msg: 'ok fehlt oder ist kein Boolean', reports: mut('firefox', (r) => { r.suites[0].specs[0].ok = 'ja'; }) });
+t('Ungültiger Datentyp: errors ist kein Array', 1, { msg: 'errors fehlt oder ist kein Array', reports: mut('firefox', (r) => { r.errors = 'keine'; }) });
 t('Unbekannter Ergebniszustand', 1, { msg: 'unbekannter Ergebniszustand "bestanden"', reports: mut('firefox', (r) => { firstTest(r).results[0].status = 'bestanden'; }) });
 t('Unbekannter Teststatus', 1, { msg: 'ungültiger Teststatus "ok"', reports: mut('firefox', (r) => { firstTest(r).status = 'ok'; }) });
 t('Ungültiger expectedStatus', 1, { msg: 'ungültiger expectedStatus', reports: mut('firefox', (r) => { firstTest(r).expectedStatus = 'grün'; }) });
@@ -125,8 +129,39 @@ t('spec.ok widerspricht Teststatus', 1, { msg: 'spec.ok=false widerspricht', rep
 t('retry-Index passt nicht zur Reihenfolge', 1, { msg: 'passt nicht zur Reihenfolge', reports: mut('firefox', (r) => { firstTest(r).results[0].retry = 3; }) });
 t('Wiederholungsversuche in der Konfiguration (retries=2)', 1, { msg: 'retries=2 (erwartet 0)', reports: all({}, { webkit: { retries: 2 } }) });
 t('Mehrere Ergebnisse trotz retries=0 (flaky, strukturell gültig)', 1, { msg: 'Ergebnisse trotz retries=0', reports: all({ 'F-01 Funktion|webkit': ['F-01 Funktion', 'passed', { results: ['failed', 'passed'] }] }) });
-t('errors-Eintrag ohne message', 1, { msg: 'errors[0] ohne message', reports: all({}, { chromium: { errors: [{ text: 'x' }] } }) });
+t('errors-Eintrag ohne message', 1, { msg: 'errors[0]: Fehlerobjekt ohne message/stack/value', reports: all({}, { chromium: { errors: [{ text: 'x' }] } }) });
 t('Abgelehnter Bericht liefert keine Ergebnisse (Pflichtprüfungen fehlen)', 1, { msg: 'Bericht abgelehnt', reports: mut('webkit', (r) => { r.stats.flaky = -1; }) });
+// --- QS-INT-003: vollständige Berichtsvalidierung (Annotationen, Fehlerobjekte, Statuskombinationen, Pflichtfelder/Typen)
+const ft = (rep) => rep.suites[0].specs[0].tests[0];
+const fr = (rep) => ft(rep).results[0];
+const failFirst = (rep) => { const t = ft(rep); t.results[0] = mkResult('failed'); t.status = 'unexpected'; rep.suites[0].specs[0].ok = false; rep.stats.expected -= 1; rep.stats.unexpected += 1; };
+t('INT-003 Positiv: info- und a11y-capture-Annotationen gültig', 0, { reports: mut('firefox', (r) => { fr(r).annotations.push({ type: 'info', description: 'Hinweis' }, { type: 'a11y-capture', description: JSON.stringify({ browser: 'firefox', state: 'start:/', findings: [] }) }); }) });
+t('INT-003 Annotation ist eine Zahl', 1, { msg: 'Annotation ist kein Objekt', reports: mut('firefox', (r) => { fr(r).annotations = [5]; }) });
+t('INT-003 Bericht mit einem ungültigen Test fließt nicht teilweise ein', 1, { msg: 'Kein Bericht für gefordertes Browserprojekt "firefox"', reports: mut('firefox', (r) => { fr(r).annotations = [5]; }) });
+t('INT-003 Annotation ohne type', 1, { msg: 'Annotation ohne type', reports: mut('firefox', (r) => { ft(r).annotations = [{ description: 'x' }]; }) });
+t('INT-003 Annotation-description als Zahl', 1, { msg: 'Annotation-description ist kein Text', reports: mut('firefox', (r) => { fr(r).annotations = [{ type: 'issue', description: 7 }]; }) });
+t('INT-003 info-Annotation ohne Text', 1, { msg: 'info-Annotation ohne Text', reports: mut('firefox', (r) => { fr(r).annotations = [{ type: 'info' }]; }) });
+t('INT-003 a11y-capture kein JSON', 1, { msg: 'a11y-capture ist kein gültiges JSON', reports: mut('firefox', (r) => { fr(r).annotations = [{ type: 'a11y-capture', description: '{kaputt' }]; }) });
+t('INT-003 a11y-capture anderem Projekt zugeordnet', 1, { msg: 'anderem Projekt zugeordnet', reports: mut('firefox', (r) => { fr(r).annotations = [{ type: 'a11y-capture', description: JSON.stringify({ browser: 'webkit', state: 's', findings: [] }) }]; }) });
+t('INT-003 Fehlermeldung als Zahl (früher Absturz)', 1, { msg: 'message ist kein Text', reports: mut('firefox', (r) => { failFirst(r); fr(r).error = { message: 5 }; fr(r).errors = [{ message: 5 }]; }) });
+t('INT-003 Fehlerobjekt ist ein Text', 1, { msg: 'Fehlerobjekt ist kein Objekt', reports: mut('firefox', (r) => { failFirst(r); fr(r).error = 'kaputt'; }) });
+t('INT-003 Ergebnis passed mit Fehlerliste', 1, { msg: 'Ergebnis "passed" enthält Fehlerangaben', reports: mut('firefox', (r) => { fr(r).errors = [{ message: 'x' }]; }) });
+t('INT-003 Ergebnis failed ohne Fehlerangabe', 1, { msg: 'Ergebnis "failed" ohne Fehlerangabe', reports: mut('firefox', (r) => { failFirst(r); delete fr(r).error; fr(r).errors = []; }) });
+t('INT-003 Übersprungenes Ergebnis bei expectedStatus passed', 1, { msg: 'übersprungenes Ergebnis bei expectedStatus "passed"', reports: mut('firefox', (r) => { const t0 = ft(r); t0.results = [mkResult('skipped')]; t0.status = 'skipped'; r.stats.expected -= 1; r.stats.skipped += 1; }) });
+t('INT-003 expectedStatus skipped ohne skip-Annotation', 1, { msg: 'ohne skip/fixme-Annotation', reports: mut('webkit', (r) => { const sp = r.suites[0].specs.find((x) => x.title.startsWith('L-')); sp.tests[0].annotations = []; }) });
+t('INT-003 expectedStatus skipped, aber Ergebnis passed', 1, { msg: 'nicht übersprungene Ergebnisse', reports: mut('webkit', (r) => { const sp = r.suites[0].specs.find((x) => x.title.startsWith('L-')); sp.tests[0].results = [mkResult('passed')]; }) });
+t('INT-003 duration als Text', 1, { msg: 'duration fehlt oder ist keine nichtnegative Zahl', reports: mut('firefox', (r) => { fr(r).duration = 'fünf'; }) });
+t('INT-003 Ergebnis ohne startTime', 1, { msg: 'startTime fehlt oder ist kein Zeitstempel', reports: mut('firefox', (r) => { delete fr(r).startTime; }) });
+t('INT-003 Ergebnis ohne workerIndex', 1, { msg: 'workerIndex ungültig', reports: mut('firefox', (r) => { delete fr(r).workerIndex; }) });
+t('INT-003 Ergebnis ohne stdout', 1, { msg: 'stdout fehlt oder ist kein Array', reports: mut('firefox', (r) => { delete fr(r).stdout; }) });
+t('INT-003 config.version fehlt', 1, { msg: 'config.version fehlt', reports: mut('firefox', (r) => { delete r.config.version; }) });
+t('INT-003 stats.startTime kein Zeitstempel', 1, { msg: 'stats.startTime fehlt oder ist kein Zeitstempel', reports: mut('firefox', (r) => { r.stats.startTime = 'gestern'; }) });
+t('INT-003 stats.duration negativ', 1, { msg: 'stats.duration fehlt oder ist keine nichtnegative Zahl', reports: mut('firefox', (r) => { r.stats.duration = -1; }) });
+t('INT-003 projectId ≠ projectName', 1, { msg: 'projectId "webkit" ≠ projectName firefox', reports: mut('firefox', (r) => { ft(r).projectId = 'webkit'; }) });
+t('INT-003 test.annotations fehlt', 1, { msg: 'annotations fehlt oder ist kein Array', reports: mut('firefox', (r) => { delete ft(r).annotations; }) });
+t('INT-003 spec.ok fehlt', 1, { msg: 'ok fehlt oder ist kein Boolean', reports: mut('firefox', (r) => { delete r.suites[0].specs[0].ok; }) });
+t('INT-003 spec.tags keine Texte', 1, { msg: 'tags ungültig', reports: mut('firefox', (r) => { r.suites[0].specs[0].tags = [1]; }) });
+t('INT-003 Berichtsdatei ist ein Verzeichnis (kontrolliert, kein Absturz)', 1, { msg: 'beschädigt', reports: (() => { const r = all(); delete r['results-webkit.json']; return r; })(), extraFiles: [(() => { const d = path.join(tmp, 'verz', 'results-webkit.json'); fs.mkdirSync(d, { recursive: true }); return d; })()] });
 // --- Verbindliche Browsermatrix (Befund Kim)
 t('QA_REQUIRED_PROJECTS=chromium wird abgelehnt (früher falsch-grün)', 2, { msg: 'QA_REQUIRED_PROJECTS wird nicht mehr unterstützt', reports: { 'results-chromium.json': report('chromium', fullEntries('chromium')) }, env: { QA_REQUIRED_PROJECTS: 'chromium' } });
 t('QA_REQUIRED_PROJECTS="," wird abgelehnt (früher grün trotz Fehler)', 2, { reports: all({ 'F-01 Funktion|chromium': ['F-01 Funktion', 'failed'] }), env: { QA_REQUIRED_PROJECTS: ',' } });
