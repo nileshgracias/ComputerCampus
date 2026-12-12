@@ -234,3 +234,44 @@ Zuordnung: AK-06 Klickbewertung/Tastatur-Challenge; AK-09/11 individuelle Freisc
 - USR-32: Aliasprüfung online, offline und im Schulnetzwerk
 
 Konten: Systemadministratoren durch autorisierte Plattformverwaltung; Entwickler/Redakteure per Einladung; Schuladministratoren per Einladung oder verifizierter Schulregistrierung; Fachschaftsleitung durch autorisierte Schulverwaltung; Lehrkräfte per Selbstregistrierung oder Einladung; SuS durch Lehrkraft/Schuladministrator; private Lernende per Selbstregistrierung; Gäste ohne Konto. Import mit Vorschau und Dublettenprüfung, persönliche Einladungscodes. Erwachsene E-Mail/Passwort, SuS Benutzername/Passwort oder persönliche QR-/Zugangscodes, 2FA für administrative und besonders geschützte Konten; Codes widerrufbar und gegebenenfalls zeitlich begrenzt, kein Fremdkontozugriff allein über Gruppencode. Lebenszyklus Erstellung, Aktivierung, Nutzung, Sperrung/Deaktivierung, Reaktivierung, Archivierung und rechtmäßige Löschung. Verwaltungsdaten nur autorisierte Personen, Spielprofil selbst gestaltbar. Klarname als Standard-Anmeldename, Alias alternativ nach Erstanmeldung, Groß-/Kleinschreibung unerheblich, eindeutige Zuordnung. Erstanmeldung mit Passwortwechsel bei vorläufigem Passwort, verbindlicher Alias und Avatar vor Spielzugang. Infotext erklärt Fantasienamen, Schutz persönlicher Daten, keine echten Namen oder persönlichen Informationen, keine Schimpfwörter, respektvolle Auswahl. Filter lokal verfügbar, Deutsch/Englisch mindestens, erkennt offensichtliche Abwandlungen, vulgäre, sexualisierte, diskriminierende und menschenverachtende Inhalte. Systemadministrator verwaltet globalen Filter; Schuladministrator ergänzt schulinterne Sperren; Lehrkraft meldet Begriffe und setzt unangemessene Aliase im Zuständigkeitsbereich zurück; keine Aufhebung globaler Sperren durch Schule. Nach Rücksetzung neuer zulässiger Alias bei nächster Anmeldung. Kontrollierte menschliche Prüfung bei Fehlentscheidungen; Filter garantiert keine Anonymität oder vollständige Erkennung. Verbindliche Prüfung serverseitig bzw. lokaler Schulserver; konkrete Offline-Standalone-Absicherung, Namensräume, Zeichen-/Längengrenzen, Sicherheitsmechanismen, Aufbewahrung und Abnahmekriterien später konkretisieren. Keine technische Arbeits- oder Produktivfreigabe.
+
+## AK-02-005 – Rollenübergreifende Zusammenarbeit und Vertretungsregelungen (D-033, fachlich freigegeben)
+- COL-01: Gemeinsame Betreuung einer Lerngruppe durch mehrere Lehrkräfte
+- COL-02: Zuordnung einer verantwortlichen Lehrkraft
+- COL-03: Zuordnung mitbetreuender Lehrkräfte
+- COL-04: Einbindung pädagogischer Unterstützungskräfte
+- COL-05: Individuelle gruppenbezogene Berechtigungen
+- COL-06: Digitaler Vertretungsassistent
+- COL-07: Kurzfristige Vertretungsregelungen
+- COL-08: Langfristige Vertretungsregelungen
+- COL-09: Zeitlich begrenzte Berechtigungen
+- COL-10: Automatischer Entzug abgelaufener Vertretungsberechtigungen
+- COL-11: Vorzeitige Beendigung und Verlängerung einer Vertretung
+- COL-12: Vertretungseinrichtung durch autorisierte Dritte
+- COL-13: Benachrichtigung über neue oder geänderte Zuständigkeiten
+- COL-14: Übergabe von Unterrichtshinweisen und Materialien
+- COL-15: Fortführung gültiger Differenzierungsmaßnahmen und Nachteilsausgleiche
+- COL-16: Dauerhafte Übergabe einer Lerngruppe
+- COL-17: Erhalt sämtlicher rechtmäßig gespeicherter Lern- und Verlaufsdaten
+- COL-18: Eindeutige Zuordnung von Eintragungen zur handelnden Person
+- COL-19: Erkennung und kontrollierte Auflösung von Bearbeitungskonflikten
+- COL-20: Vermeidung unberechtigter Weitergabe von Zugriffsrechten
+
+Fünf Formen: gemeinsame Betreuung, kurzfristige und langfristige Vertretung, dauerhafte Übergabe, pädagogische Zusammenarbeit. Eine verantwortliche Lehrkraft und mehrere mitbetreuende Lehrkräfte; gruppenbezogene Funktionen statt neuer systemweiter Rollen. Mitbetreuende können bei entsprechender Berechtigung gleichberechtigt unterrichten, freischalten und bewerten. Standardmatrix (S = Standardberechtigung, E = gesonderte Berechtigung, – = kein Standardzugriff; alle Rechte an autorisierte organisatorische und pädagogische Zuständigkeit gebunden):
+
+| Berechtigung | VL | ML | KV | LV | PU |
+|---|---|---|---|---|---|
+| Lerngruppe einsehen | S | S | S | S | E |
+| Unterrichtsmaterial einsehen | S | S | S | S | E |
+| Aufgaben freischalten | S | S | S | S | E |
+| Lernfortschritte einsehen | S | S | E | S | E |
+| Leistungen bewerten | S | S | – | E | E |
+| Nachteilsausgleich anwenden | S | S | S | S | E |
+| Nachteilsausgleich ändern | S | E | – | E | E |
+| Schülerkonten verwalten | S | E | – | E | – |
+| Historische Bewertungen einsehen | S | S | – | E | E |
+| Lerngruppe exportieren | S | E | – | E | – |
+| Weitere Lehrkräfte zuordnen | S | – | – | – | – |
+| Lerngruppe archivieren | S | – | – | – | – |
+
+VL verantwortliche Lehrkraft, ML mitbetreuende Lehrkraft, KV kurzfristige Vertretung, LV langfristige Vertretung, PU pädagogische Unterstützung. Keine Vergabe von Rechten ohne eigene ausdrückliche Vergabebefugnis. Vertretungsassistent mit Lerngruppe, Lehrkraft, Art, Gültigkeitszeitraum, zulässigen Berechtigungen und Unterrichtshinweisen; kurzfristige Vertretung standardmäßig ohne individuelle Fortschrittseinsicht und ohne Leistungsbewertung; bestehende Nachteilsausgleiche weiter anwenden. Automatischer Entzug nur zusätzlicher Vertretungsrechte bei Ablauf, vorzeitige Beendigung und autorisierte Verlängerung möglich. Schuladministrator oder ausdrücklich berechtigte Vertretungsorganisation kann bei Abwesenheit einrichten; kein Abwesenheitsgrund erforderlich. Dauerhafte Übergabe sofort oder terminiert, Übersicht prüfen und autorisieren; Konten, Profile, Lernfortschritte, Kompetenzen, Leistungen, historische Bewertungen, Freischaltungen, Lernpfade, gültige Differenzierung/Nachteilsausgleiche und Materialien erhalten. Alte gruppenbezogene Rechte entziehen, soweit keine weitere autorisierte Zuständigkeit besteht. Eintragungen bleiben tatsächlicher handelnder Person zugeordnet; keine stillschweigende Überschreibung konkurrierender Änderungen, Konflikte kontrolliert klären. Historische Detailregeln in AK-13; Datenschutzgrenzen insbesondere für pädagogische Unterstützung in AK-02-006/AK-16 konkretisieren. Keine technische Arbeits- oder Produktivfreigabe.
