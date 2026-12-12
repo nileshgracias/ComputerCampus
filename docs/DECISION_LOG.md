@@ -25,3 +25,5 @@
 - D-018 (12.12.2026, Nilesh, freigegeben): Übergeordnetes Projektziel gemäß wortgetreuer Formulierung in PROJECT_CHARTER.md und REQUIREMENTS.md bestätigt. AK-01 nur teilfreigegeben; Zielgruppen, Produktumfang und konkrete fachliche Ausbaustrategie offen.
 
 - D-019 (12.12.2026, Nilesh, freigegeben): AK-01 Variante B – Informatik zuerst, fachübergreifend erweiterbar. Weitere Unterrichtsfächer zunächst außerhalb des Entwicklungsumfangs; spätere Erweiterung architektonisch vorsehen. Keine Implementierungsfreigabe.
+
+- D-020 (12.12.2026, Nilesh, freigegeben): Zielgruppen und Einteilung gemäß AK-01-003 bestätigt. Rollen und Berechtigungen bleiben AK-02 vorbehalten.
