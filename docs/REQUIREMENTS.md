@@ -59,3 +59,8 @@ Die Plattform ermöglicht sowohl den Einsatz im regulären Schulunterricht als a
 ComputerCampus soll langfristig schulform-, jahrgangsstufen- und bundeslandübergreifend einsetzbar sein.
 
 Weitere Detailanforderungen, Prioritäten und Akzeptanzkriterien offen.
+
+### AK-01-002 – Fachliche Ausrichtung
+Status: fachlich freigegeben (D-019); technische Akzeptanzkriterien noch auszuarbeiten.
+
+ComputerCampus konzentriert sich in seiner ersten Entwicklungsphase auf die Vermittlung von Fachwissen und den digitalen Kompetenzerwerb im Unterrichtsfach Informatik. Die Plattform wird so konzipiert, dass sie langfristig auch um Lerninhalte, Lernwelten, Aufgaben und Kompetenzmodelle weiterer Unterrichtsfächer erweitert werden kann, ohne die grundlegende Systemarchitektur neu entwickeln zu müssen. Die Entwicklung weiterer Unterrichtsfächer ist zunächst nicht Bestandteil des Projektumfangs und bedarf einer gesonderten Freigabe.
