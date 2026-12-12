@@ -23,3 +23,5 @@
 - D-017 (12.12.2026, Nilesh, freigegeben): Arbeitsfreigabe für WO-002 und WO-003 gemäß jeweiligem Auftrag; parallele Bearbeitung in getrennten Arbeitsbranches zulässig. Kein Merge und keine Produktivsetzung freigegeben. WO-004 bleibt ohne Arbeitsfreigabe.
 
 - D-018 (12.12.2026, Nilesh, freigegeben): Übergeordnetes Projektziel gemäß wortgetreuer Formulierung in PROJECT_CHARTER.md und REQUIREMENTS.md bestätigt. AK-01 nur teilfreigegeben; Zielgruppen, Produktumfang und konkrete fachliche Ausbaustrategie offen.
+
+- D-019 (12.12.2026, Nilesh, freigegeben): AK-01 Variante B – Informatik zuerst, fachübergreifend erweiterbar. Weitere Unterrichtsfächer zunächst außerhalb des Entwicklungsumfangs; spätere Erweiterung architektonisch vorsehen. Keine Implementierungsfreigabe.
