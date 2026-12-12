@@ -64,3 +64,18 @@ Weitere Detailanforderungen, Prioritäten und Akzeptanzkriterien offen.
 Status: fachlich freigegeben (D-019); technische Akzeptanzkriterien noch auszuarbeiten.
 
 ComputerCampus konzentriert sich in seiner ersten Entwicklungsphase auf die Vermittlung von Fachwissen und den digitalen Kompetenzerwerb im Unterrichtsfach Informatik. Die Plattform wird so konzipiert, dass sie langfristig auch um Lerninhalte, Lernwelten, Aufgaben und Kompetenzmodelle weiterer Unterrichtsfächer erweitert werden kann, ohne die grundlegende Systemarchitektur neu entwickeln zu müssen. Die Entwicklung weiterer Unterrichtsfächer ist zunächst nicht Bestandteil des Projektumfangs und bedarf einer gesonderten Freigabe.
+
+### AK-01-003 – Zielgruppen
+Status: fachlich freigegeben (D-020).
+
+| Zielgruppe | Einordnung | Nutzen |
+|---|---|---|
+| Schülerinnen und Schüler | Primär | Fachwissen und Kompetenzerwerb |
+| Lehrkräfte | Primär | Unterricht und individuelle Förderung |
+| Entwickler | Primär | Weiterentwicklung und Inhaltsverwaltung |
+| Fachschaften | Sekundär | Schulinterne Lehrpläne und Lernangebote |
+| Schulleitungen | Sekundär | Schulweite Organisation |
+| Schulträger | Sekundär | Technische Bereitstellung |
+| Private Lernende | Ergänzend | Selbstständiges Lernen |
+
+Benutzerrollen und Zugriffsberechtigungen werden in AK-02 definiert.
