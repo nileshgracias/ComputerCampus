@@ -275,3 +275,46 @@ Fünf Formen: gemeinsame Betreuung, kurzfristige und langfristige Vertretung, da
 | Lerngruppe archivieren | S | – | – | – | – |
 
 VL verantwortliche Lehrkraft, ML mitbetreuende Lehrkraft, KV kurzfristige Vertretung, LV langfristige Vertretung, PU pädagogische Unterstützung. Keine Vergabe von Rechten ohne eigene ausdrückliche Vergabebefugnis. Vertretungsassistent mit Lerngruppe, Lehrkraft, Art, Gültigkeitszeitraum, zulässigen Berechtigungen und Unterrichtshinweisen; kurzfristige Vertretung standardmäßig ohne individuelle Fortschrittseinsicht und ohne Leistungsbewertung; bestehende Nachteilsausgleiche weiter anwenden. Automatischer Entzug nur zusätzlicher Vertretungsrechte bei Ablauf, vorzeitige Beendigung und autorisierte Verlängerung möglich. Schuladministrator oder ausdrücklich berechtigte Vertretungsorganisation kann bei Abwesenheit einrichten; kein Abwesenheitsgrund erforderlich. Dauerhafte Übergabe sofort oder terminiert, Übersicht prüfen und autorisieren; Konten, Profile, Lernfortschritte, Kompetenzen, Leistungen, historische Bewertungen, Freischaltungen, Lernpfade, gültige Differenzierung/Nachteilsausgleiche und Materialien erhalten. Alte gruppenbezogene Rechte entziehen, soweit keine weitere autorisierte Zuständigkeit besteht. Eintragungen bleiben tatsächlicher handelnder Person zugeordnet; keine stillschweigende Überschreibung konkurrierender Änderungen, Konflikte kontrolliert klären. Historische Detailregeln in AK-13; Datenschutzgrenzen insbesondere für pädagogische Unterstützung in AK-02-006/AK-16 konkretisieren. Keine technische Arbeits- oder Produktivfreigabe.
+
+## AK-02-006 – Datenschutzbezogene Zugriffsbeschränkungen (D-034, fachlich freigegeben)
+- PRIV-01: Privacy by Design
+- PRIV-02: Privacy by Default
+- PRIV-03: Aufgabenbezogene Zugriffsbeschränkung nach Need-to-know und Least Privilege
+- PRIV-04: Zweckgebundene und datensparsame Datenverarbeitung
+- PRIV-05: Interne Klassifizierung nach Schutzbedarf
+- PRIV-06: Logische Trennung unterschiedlicher personenbezogener Datenbereiche
+- PRIV-07: Rollenabhängige Sichtbarkeit personenbezogener Daten
+- PRIV-08: Zuständigkeitsbezogene Zugriffsbeschränkung
+- PRIV-09: Strikte Datentrennung zwischen Schulen
+- PRIV-10: Trennung schulischer und privater Nutzungsbereiche
+- PRIV-11: Geschützte Zuordnung von Klarname und Alias
+- PRIV-12: Gesonderter Schutz von Leistungs- und Kompetenzdaten
+- PRIV-13: Gesonderter Schutz historischer Bewertungen
+- PRIV-14: Gesonderter Schutz individueller Fördermaßnahmen
+- PRIV-15: Verzicht auf die Erhebung medizinischer Diagnosen und Begründungen
+- PRIV-16: Anwendung von Nachteilsausgleichen ohne unnötige Offenlegung geschützter Daten
+- PRIV-17: Kein regulärer Zugriff von Entwicklern und Redakteuren auf reale Schülerdaten
+- PRIV-18: Beschränkung administrativer Zugriffe auf erforderliche Daten
+- PRIV-19: Kontrolliertes Ausnahmezugriffsverfahren
+- PRIV-20: Zeitliche und inhaltliche Begrenzung von Ausnahmezugriffen
+- PRIV-21: Nachvollziehbare Dokumentation datenschutzrelevanter Zugriffe
+- PRIV-22: Anonymisierte Auswertungen einschließlich Schutz vor Reidentifikation
+- PRIV-23: Berechtigungsabhängige und datensparsame Exporte
+- PRIV-24: Verbindliche Zugriffskontrolle auf Server- und Datenbankebene
+- PRIV-25: Gleichwertige Datenschutzanforderungen im Online-, Offline- und Schulnetzwerkbetrieb
+
+Sieben Grundprinzipien: Privacy by Design, Privacy by Default, Need-to-know, Least Privilege, Zweckbindung, Datensparsamkeit, Nachvollziehbarkeit. Interne Schutzklassen: 1 öffentlich, 2 intern, 3 personenbezogen, 4 besonders schutzbedürftige pädagogische Daten, 5 höchster Schutzbedarf (Zugangsdaten, Sicherheitsinformationen, ggf. gesundheitsbezogene Angaben). Keine gesetzlichen Kategorien; Art. 9 DSGVO gesondert prüfen. Logische Trennung Spielprofil, Verwaltungsprofil, pädagogisches Profil und geschütztes Förderprofil mittels interner ID. Lernspiele erhalten nur notwendige Maßnahmenparameter, keine Diagnosen oder unnötigen Identitätsdaten.
+
+| Rolle | KD | SP | LF | LB | NA | SD |
+|---|---|---|---|---|---|---|
+| Systemadministrator | E | E | – | – | – | S |
+| Entwickler | – | – | – | – | – | E |
+| Redakteur | – | – | – | – | – | – |
+| Schuladministrator | S | S | – | – | – | E |
+| Fachschaftsleitung | – | E | E | E | – | – |
+| Lehrkraft | S | S | S | S | S | – |
+| Schüler | S | S | S | S | E | – |
+| Privater Lernender | S | S | S | S | E | – |
+| Gast | – | – | – | – | – | – |
+
+S = aufgabenbezogener Zugriff, E = gesondert autorisierter Zugriff, – = kein regulärer Zugriff. KD Konten/Stammdaten, SP Spielprofil, LF Lernfortschritte, LB Leistungsbewertungen, NA Nachteilsausgleich, SD System-/Sicherheitsdaten. Maximal vorgesehene reguläre Zugriffsmöglichkeiten, keine pauschalen Lese-/Schreibrechte; Schüler/private Lernende nur eigene personenbezogene Daten und vorgesehene Ergebnisse, freigegebene fremde Spielprofile getrennt. Keine automatische pädagogische Dateneinsicht durch administrative Hierarchie. Vertretungen wenden bestehende Maßnahmen ohne unnötige Offenlegung an. Keine medizinischen Diagnosen, Gutachten, Therapieberichte, Medikamentenlisten oder medizinischen Begründungen erheben. Mehrschul-Lehrkräfte wechseln autorisierte Arbeitsbereiche ohne Datenvermischung; schulübergreifende Materialien ohne unzulässige personenbezogene Weitergabe. Ausnahmezugriff: Zweck und Umfang dokumentieren, zunächst anonymisierte/fiktive Daten, Erforderlichkeit und Rechtsgrundlage prüfen, ausdrückliche Autorisierung möglichst Vier-Augen-Prinzip, zeitlich und sachlich begrenzt möglichst lesend, automatischer Entzug und Protokollierung. D-008 unverändert: nur fiktive Testdaten in Entwicklung, keine realen Schülerdaten in KI-Prompts oder GitHub. Auswertungen: Lehrkraft zuständige SuS; Fachschaftsleitung/Schulleitung vorrangig anonymisierte fach-/schulbezogene Auswertungen; Schulträger notwendige technische/statistische Daten; Entwickler technische Fehlerberichte ohne reale Schülerdaten; Redakteure anonymisierte Qualitätsinformationen; Mitschüler freigegebene Spielinformationen unter Alias. Schutz vor Reidentifikation insbesondere bei kleinen Gruppen; Exporte ausdrücklich autorisiert und datensparsam. AK-02 regelt Zugriff, AK-16 Rechtsgrundlagen, Verantwortlichkeiten, Verschlüsselung, Löschkonzept, TOM, Betroffenenrechte, DSFA und Sicherheitsmaßnahmen. Katalog bei Bedarf erweiterbar mit gesonderter fachlicher Freigabe. Technische Detailkriterien und abschließende datenschutzrechtliche Prüfung offen. Keine technische Arbeits- oder Produktivfreigabe.
