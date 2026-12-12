@@ -17,3 +17,12 @@ Prüfstand 9060168564171837e5781b3db96fe7ee4e7a3b1e, Basis 76575b053cf01b6e53b2c
 | QS-NP-12 | Teilgeprüft | Übergabebericht gelesen, 17 Abschnitte, dokumentierte Einschränkungen und korrigierter Workflow-Schritt. Reproduktionsskript und Ergebnisdatei noch nicht vollständig geprüft. |
 ## Empfehlung
 Keine abschließende Abnahme bis offene Prüfungen abgeschlossen sind. Kein neuer technischer Mangel abschließend festgestellt; offene Nachweise nicht mit Fehlern gleichsetzen. QS-INT-005/006, WO-004, R-01/R-02 bleiben gesperrt. Keine eigene Ausführung der Projekt-Selbsttests oder Browser, keine technischen Änderungen, kein Merge, keine Produktivsetzung. Konzeptdokument separat auf main erstellt. 
+
+## Fortsetzung und aktualisierte Abnahmeempfehlung
+Statische Prüfung der vollständigen manifest-lib, report-lib und ci-gate sowie Stichproben alter/neuer Selbsttests.
+- QS-NP-B01 (NP-04): checkMandatoryKept prüft before.title und Bestätigungs-ID, verifyConfirmation bindet Belege nicht an einen unveränderlichen vollständigen Vorher-Nachher-Datensatz. Risiko der Wiederverwendung einer Bestätigung für veränderte Zuordnung. Gezielt reproduzieren.
+- QS-NP-B02 (NP-07): attachments/stdout/stderr nur als Arrays geprüft, location nur als Objekt, errorLocation und cause nicht vollständig geprüft. stdout:[null] wird durch sichtbare Regeln nicht beanstandet. Verschachtelte Typprüfung ergänzen und gezielt reproduzieren.
+- NP-08: Exit 0/1, Abschluss, Signal, Jobstatus, Hash und Startzeit sowie Konsistenz im Code bestätigt. Zeitfenster prüft nicht das Ende. Keine eigene Ausführung aller Negativfälle.
+- NP-09/10: Stichproben bestätigen sinnvolle Exitcode- und Meldungsprüfungen. 213 PASS im Original-Log bestätigt; vollständiger 132/81-Einzelfallvergleich offen.
+- Register enthält 18 MC-Einträge; AB-001 weiterhin offen. NP-05/06/11/12: exakter automatisierter Rohdatenvergleich, aktuelle Rohberichte, eigene Reproduktion und vollständiger Prozessnachweis nicht abgeschlossen.
+Empfehlung: Teilabnahme der nachgewiesenen unveränderten Anwendungs-/Testdateien, des Manifests und beobachteter CI-Ergebnisse. Keine abschließende Abnahme WO-003-INTEGRATION-QS. B01/B02 sind statische Befunde, keine reproduzierten falschen Grünbewertungen. Dieser Bericht bleibt ein fortgeschriebener Zwischenbericht. Keine technische Arbeitsfreigabe, kein Merge, keine Produktivsetzung.
