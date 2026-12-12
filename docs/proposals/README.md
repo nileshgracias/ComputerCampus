@@ -1,0 +1,2 @@
+# Verbesserungsvorschläge
+Kim und Claude dürfen unabhängig Vorschläge einreichen. Je Vorschlag: ID, Bezug zu Anforderung/Entscheidung, Problem, Alternative, Begründung, Vor-/Nachteile, Risiken, Abhängigkeiten, Aufwand/Kosten/Sicherheit/Wartbarkeit, Dringlichkeit, Empfehlung, Prüfbelege versus Annahmen, Status. Kim bewertet Claude-Vorschläge unabhängig; Nilesh entscheidet. Keine automatische Implementierungsfreigabe.
