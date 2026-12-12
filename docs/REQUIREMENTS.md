@@ -169,3 +169,27 @@ Konzeptionelle Matrix: V = Verwaltung, E = eingeschränkt, – = kein Zugriff. A
 | Gast | – | – | – | – | E | – | – | – | – | – | – |
 
 Matrix beschreibt Verwaltungsfunktionen, nicht die bereits in AK-02-001 vorgesehene Nutzung/Vorschau von Game. Produktivfreigaben erfordern weiterhin ausdrückliche Zustimmung von Nilesh; Matrix ersetzt diese nicht. Autorisierte Administratoren können Einzelrechte vergeben und entziehen; keine Umgehung von Datenschutzgrenzen, keine Selbstprivilegierung, ausdrückliche Sperren haben Vorrang. Schutzbereiche: personenbezogene Schülerdaten nur ausdrücklich Berechtigte; Bewertungen nur zuständige Lehrkräfte und ausdrücklich Autorisierte; historische Dokumentation keine unkontrollierten Änderungen; Nachteilsausgleich nur bei pädagogischer Zuständigkeit; Systemadministration kein automatischer Zugriff auf pädagogische Daten; Produktivsetzung gesonderte Freigabe; Berechtigungsänderungen nachvollziehbar protokollieren. D-008 gilt weiterhin. Keine Implementierungsfreigabe.
+
+### AK-02-003 – Organisations- und Verwaltungsstruktur
+Status: fachlich freigegeben (D-026).
+
+Drei Nutzungsmodelle: eigenständige Lehrkraft ohne vorherige Schulregistrierung (erforderliche schulische/datenschutzrechtliche Genehmigungen bleiben unberührt), Schulorganisation mit zentraler Verwaltung, private Nutzung ohne Schulzugehörigkeit.
+
+| ID | Anforderung |
+|---|---|
+| ORG-01 | Eigenständige Nutzung durch einzelne Lehrkräfte |
+| ORG-02 | Verwaltung mehrerer unabhängiger Schulen |
+| ORG-03 | Private Nutzung ohne Schulzugehörigkeit |
+| ORG-04 | Verwaltung von Schuljahren und Jahrgangsstufen |
+| ORG-05 | Eigenständige Verwaltung von Klassen und Lerngruppen |
+| ORG-06 | Gleichzeitige Zugehörigkeit zu mehreren Lerngruppen |
+| ORG-07 | Schuljahreswechsel und Versetzung |
+| ORG-08 | Historische Dokumentation |
+| ORG-09 | Klassen- und Schulwechsel |
+| ORG-10 | Nachträgliche Integration in Schulorganisationen |
+| ORG-11 | Jahrgangsübergreifende Lerngruppen |
+| ORG-12 | Strikte organisatorische Datentrennung |
+| ORG-13 | Klassenübergreifende Lerngruppen |
+| ORG-14 | Zuordnung mehrerer Lehrkräfte zu einer Lerngruppe |
+
+Klassen und Lerngruppen sind eigenständige Organisationseinheiten. Lerngruppen können klassenbezogen, klassenübergreifend, jahrgangsübergreifend, individuell zusammengestellt oder zeitlich begrenzt sein. Jeder Schüler grundsätzlich ein Konto; mehrere gleichzeitige Lerngruppenzugehörigkeiten möglich. Lernfortschritte personenbezogen mit Aufgabe, Kompetenz und gegebenenfalls Lerngruppe verknüpfen. Änderungen der Zugehörigkeit dürfen bisherige Fortschritte nicht vernichten. Schuljahreswechsel mit Prüfung und Bestätigung der Zuordnungen; Konten, Avatare und Fortschritte erhalten, historische Einträge innerhalb zulässiger Aufbewahrungsfristen bewahren. Klassenwechsel, Wiederholung und Schulwechsel berücksichtigen; keine automatische personenbezogene Datenübertragung bei Schulwechsel ohne Berechtigung. Eigenständige Lehrkräfte können später nach Prüfung und autorisierter Übernahme einer Schulorganisation beitreten, ohne vollständige Neuanlage. Konkrete Datenmodelle, Aufbewahrungsfristen, Übernahmeverfahren, Zugriffsrechte bei Teamteaching und technische Akzeptanzkriterien offen. D-008 gilt weiterhin. Keine Implementierungsfreigabe.
