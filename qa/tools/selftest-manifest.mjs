@@ -30,7 +30,9 @@ const P = ['chromium', 'firefox', 'webkit'];
 const BASE = { requiredProjects: P, tests: [{ title: 'F-01 Eins' }, { title: 'F-02 Zwei' }, { title: 'B-01 Fehler' }, { title: 'I-01 Info' }, { title: 'L-01 Repo', projects: 'chromium-only' }] };
 const writeM = (m) => fs.writeFileSync(path.join(repo, 'qa', 'qa-manifest.json'), JSON.stringify(m));
 const writeA = (a) => (a === null ? fs.rmSync(path.join(repo, 'qa', 'manifest-changes.json'), { force: true }) : fs.writeFileSync(path.join(repo, 'qa', 'manifest-changes.json'), JSON.stringify(a)));
-g('init', '-q'); g('config', 'user.email', 'selftest@example.invalid'); g('config', 'user.name', 'Selbsttest');
+g('init', '-q');
+g('config', 'user.email', ''); // bewusst leer: keine E-Mail-Adressen in Prüfwerkzeugen (L-04)
+g('config', 'user.name', 'Selbsttest');
 fs.writeFileSync(path.join(repo, 'README'), 'x'); g('add', '-A'); g('commit', '-qm', 'ohne Manifest');
 const noManifestRef = g('rev-parse', 'HEAD').trim();
 writeM(BASE); g('add', '-A'); g('commit', '-qm', 'Referenz');
@@ -53,7 +55,7 @@ writeM({ ...BASE, requiredProjects: ['chromium'] }); check('Browsermatrix verkü
 writeM({ ...BASE, tests: BASE.tests.map((t) => (t.title === 'F-01 Eins' ? { ...t, projects: 'chromium-only' } : t)) }); check('Funktionsprüfung auf chromium-only eingeschränkt', 1, run(['--base=HEAD']), 'chromium-only');
 writeM({ ...BASE, tests: [...BASE.tests, { title: 'F-01 Eins' }] }); check('Doppelter Titel', 1, run(['--base=HEAD']), 'Doppelter Titel');
 writeM(BASE); check('Referenz ohne Manifest (nur Schema)', 0, run([`--base=${noManifestRef}`]), 'enthält kein Manifest');
-check('Referenz nicht vorhanden', 2, run(['--base=0000000000000000000000000000000000000000']), 'nicht verfügbar');
+check('Referenz nicht vorhanden', 2, run(['--base=gibt-es-nicht']), 'nicht verfügbar');
 fs.writeFileSync(path.join(repo, 'qa', 'qa-manifest.json'), '{"tests": ['); check('Manifest beschädigt', 2, run(['--base=HEAD']), 'nicht lesbar');
 fs.rmSync(repo, { recursive: true, force: true });
 
