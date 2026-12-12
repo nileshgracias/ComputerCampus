@@ -1,7 +1,7 @@
 # Projektstatus – 12.12.2026
 
-## Aktueller verbindlicher Stand (D-046)
-Phase M-00. AK-01 und AK-02 abschließend fachlich freigegeben (D-023/D-038), 2/20 = 10 %; nächster fachlicher Bereich AK-03. Zukunftsfeature Schülerfeedback D-036 vorgemerkt. WO-002 dokumentarisch abgenommen D-027; Integration WO-002/003 teilweise abgenommen D-046, Nachbesserung vorbereitet, technische Arbeitsfreigabe ausstehend. WO-004, R-01, R-02, CI-Härtung und Prozessschutz fachlich geplant, nicht technisch arbeitsfreigegeben. Kein Merge, keine Produktivsetzung. D-008 gilt.
+## Aktueller verbindlicher Stand (D-047)
+Phase M-00. AK-01 und AK-02 abschließend fachlich freigegeben (D-023/D-038), 2/20 = 10 %; nächster fachlicher Bereich AK-03. Zukunftsfeature Schülerfeedback D-036 vorgemerkt. WO-002 dokumentarisch abgenommen D-027; Integration WO-002/003 teilweise abgenommen D-046, Nachbesserung QS-INT-001–004 technisch arbeitsfreigegeben D-047; Nachprüfung und abschließende Abnahme ausstehend. WO-004, R-01, R-02, CI-Härtung und Prozessschutz fachlich geplant, nicht technisch arbeitsfreigegeben. Kein Merge, keine Produktivsetzung. D-008 gilt.
 
 ## Historische Statusmeldungen (nicht als aktueller Stand interpretieren)
 Phase: M-00 / Anforderungsdefinition und Vorbereitung Stabilisierung.
@@ -104,3 +104,6 @@ Fachliche Richtlinien verbindlich; technische Umsetzung und konkrete Schutzmecha
 
 
 D-046 (12.12.2026, Nilesh): Fachliche Freigabe QS-INT-001–006 und Teilabnahme Integration WO-002/003 @ 76575b0. MC-001–018 inhaltlich bestätigt; AB-001 abschließende Herkunftsprüfung und Absicherung offen. QS-Bericht docs/reviews/WO-003-INTEGRATION-KIM.md; Nachbesserungsauftrag docs/work-orders/WO-003-INTEGRATION-QS.md vorbereitet, nicht arbeitsfreigegeben. QS-INT-001–004 im Nachbesserungsauftrag, 005 bei R-02 D-041, 006 bei CI-Härtung D-042/D-045. Keine technische Arbeits-, Merge- oder Produktivfreigabe. WO-004 weiterhin nicht arbeitsfreigegeben.
+
+
+D-047 (12.12.2026, Nilesh): Technische Arbeitsfreigabe WO-003-INTEGRATION-QS gemäß D-046 und vorbereitetem Arbeitsauftrag. Ausschließlich QS-INT-001–004 auf integration/wo-002-wo-003, Ausgangscommit 76575b053cf01b6e53b2c2ff84a6ddc779d09823. Keine Anwendungsänderung, kein WO-004, keine Repository-Einstellungsänderung, kein Merge und keine Produktivsetzung. QS-INT-005/006 bleiben gesonderten Aufträgen vorbehalten. Unabhängige Nachprüfung und abschließende Abnahme ausstehend.
