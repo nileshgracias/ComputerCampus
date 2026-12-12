@@ -1,0 +1,318 @@
+{
+ "schema": "cc.manifest-changes/1",
+ "bindingReference": "0d288bf13346e39e41b8c8e2efce62c54100c4ed",
+ "hinweis": "Jede Abweichung des Manifests von der verbindlichen Referenz ist hier mit vorher/nachher, fachlicher Entscheidung (wörtlicher Auszug), Arbeitsfreigabe, Begründung und Prüfstatus dokumentiert. Die automatische Prüfung bestätigt nur formale Vollständigkeit; die inhaltliche Freigabe erfolgt durch Kim bzw. die Projektleitung.",
+ "changes": [
+  {
+   "id": "MC-001",
+   "type": "reclassified",
+   "before": {
+    "title": "I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)"
+   },
+   "after": {
+    "title": "R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029)"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Doppelklick nicht als erfolgreicher Einfachklick werten",
+   "authorization": "D-040",
+   "rationale": "Informative Prüfung I-01 (maus) wird gemäß D-029 und Integrationsauftrag (D-039/D-040) zur Pflichtprüfung R-02 hochgestuft. Gleiche Bedienhandlung wie bisher, jetzt mit verbindlicher Erwartung \"nicht gezählt\". Verschärfung, keine Abschwächung; im aktuellen Anwendungsstand erwartungsgemäß rot.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-002",
+   "type": "reclassified",
+   "before": {
+    "title": "I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)"
+   },
+   "after": {
+    "title": "R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029)"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Doppelklick nicht als erfolgreicher Einfachklick werten",
+   "authorization": "D-040",
+   "rationale": "Informative Prüfung I-01 (touchpad) wird gemäß D-029 und Integrationsauftrag (D-039/D-040) zur Pflichtprüfung R-02 hochgestuft. Gleiche Bedienhandlung wie bisher, jetzt mit verbindlicher Erwartung \"nicht gezählt\". Verschärfung, keine Abschwächung; im aktuellen Anwendungsstand erwartungsgemäß rot.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-003",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-004",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit start:/games/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-005",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit start:/games/maus/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-006",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit start:/games/touchpad/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-007",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit start:/games/tastatur/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-008",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit start:/games/tipp-rennen/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-009",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit challenge:maus:single: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-010",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit challenge:maus:double: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-011",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit challenge:maus:right: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-012",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit challenge:maus:close: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-013",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit challenge:maus:drag: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-014",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit challenge:touchpad:single: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-015",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit challenge:touchpad:double: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-016",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit challenge:touchpad:right: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-017",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit challenge:touchpad:close: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  },
+  {
+   "id": "MC-018",
+   "type": "added",
+   "before": null,
+   "after": {
+    "title": "F-40 Barrierefreiheit challenge:touchpad:drag: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+   },
+   "decision": "D-029",
+   "decisionExcerpt": "Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße",
+   "authorization": "D-040",
+   "rationale": "Neue Pflichtprüfung der Barrierefreiheits-Regression (serious/critical) gegenüber dem dokumentierten Altbestand qa/a11y-baseline.json, je Seite/Zustand und Browser; Vergleich konkreter Befunde. Verschärfung, keine Abschwächung.",
+   "review": {
+    "status": "offen",
+    "by": "Kim",
+    "reference": null
+   }
+  }
+ ],
+ "a11yBaseline": []
+}

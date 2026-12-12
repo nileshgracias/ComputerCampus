@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BINDING_PROJECTS, MANDATORY, CATEGORIES as CAT, catOf, validateManifest } from './manifest-lib.mjs';
+import { validateReport } from './report-lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MANIFEST_PATH = path.join(HERE, '..', 'qa-manifest.json'); // fest, nicht per Umgebung änderbar
@@ -74,9 +75,10 @@ const FILE_RE = /(?:^|\/)results-([a-z0-9-]+)\.json$/;
 function statusOf(t) {
   const rs = t.results || [];
   const last = rs[rs.length - 1];
-  if (t.expectedStatus === 'failed') return { status: 'test.fail()-Markierung', last };
+  if (t.expectedStatus === 'failed' || t.expectedStatus === 'timedOut' || t.expectedStatus === 'interrupted') return { status: 'test.fail()-Markierung', last };
   if (!last) return { status: 'nicht ausgeführt', last };
-  if (rs.length > 1) return { status: 'flaky', last };
+  if (t.status === 'flaky' || rs.length > 1) return { status: 'flaky', last };
+  if (t.status === 'skipped') return { status: 'skipped', last };
   return { status: last.status, last };
 }
 
@@ -90,36 +92,28 @@ for (const f of files) {
   const fm = f.replace(/\\/g, '/').match(FILE_RE);
   if (!fm) { problems.push(`Unzulässiger Dateiname (erwartet results-<projekt>.json): ${label}`); continue; }
   const fileProject = fm[1];
-  if (!j || !Array.isArray(j.suites) || !j.stats || typeof j.stats !== 'object' || !j.config) {
-    problems.push(`Bericht unvollständig (suites/stats/config fehlen): ${label}`); continue;
+  // Vollständige Struktur- und Semantikprüfung (report-lib.mjs); fehlerhafte Berichte werden abgelehnt.
+  const v = validateReport(j, label);
+  if (v.errors.length) {
+    problems.push(`Bericht abgelehnt (${v.errors.length} Strukturfehler): ${label}`);
+    for (const e of v.errors.slice(0, 20)) problems.push(`  ${e}`);
+    if (v.errors.length > 20) problems.push(`  … ${v.errors.length - 20} weitere`);
+    continue;
   }
   if (!filesPerProject.has(fileProject)) filesPerProject.set(fileProject, []);
   filesPerProject.get(fileProject).push(label);
   for (const e of j.errors || []) problems.push(`Globaler Fehler im Bericht ${label}: ${(e.message || '').replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0]}`);
-
-  let parsed = 0;
-  const walk = (suite) => {
-    for (const s of suite.suites || []) walk(s);
-    for (const spec of suite.specs || []) for (const t of spec.tests || []) {
-      parsed++;
-      const project = t.projectName;
-      if (project !== fileProject) problems.push(`Zusammenführungsfehler: ${label} enthält Ergebnis für Projekt "${project}" ("${spec.title}")`);
-      if (!BINDING_PROJECTS.includes(project)) unknownProjects.add(project);
-      const { status, last } = statusOf(t);
-      const key = `${project}␟${spec.title}`;
-      const entry = { project, title: spec.title, status, file: label,
-        error: (last?.error?.message || '').replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0],
-        info: [...new Set((t.annotations || []).concat(last?.annotations || []).filter((a) => a.type === 'info').map((a) => a.description))] };
-      if (!results.has(key)) results.set(key, []);
-      results.get(key).push(entry);
-    }
-  };
-  for (const s of j.suites) walk(s);
-  const st = j.stats;
-  const counted = ['expected', 'unexpected', 'flaky', 'skipped'].map((k) => st[k]);
-  if (counted.some((n) => !Number.isInteger(n) || n < 0)) problems.push(`Bericht unvollständig: Zählstatistik fehlt oder ungültig in ${label}`);
-  else if (counted.reduce((a, b) => a + b, 0) !== parsed) problems.push(`Bericht unvollständig: Statistik nennt ${counted.reduce((a, b) => a + b, 0)} Tests, enthalten sind ${parsed} (${label})`);
-  if (parsed === 0) problems.push(`Bericht enthält keine Testergebnisse: ${label}`);
+  for (const { project, title, test: t } of v.tests) {
+    if (project !== fileProject) problems.push(`Zusammenführungsfehler: ${label} enthält Ergebnis für Projekt "${project}" ("${title}")`);
+    if (!BINDING_PROJECTS.includes(project)) unknownProjects.add(project);
+    const { status, last } = statusOf(t);
+    const key = `${project}\u241f${title}`;
+    const entry = { project, title, status, file: label,
+      error: (last?.error?.message || last?.errors?.[0]?.message || '').replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0],
+      info: [...new Set((t.annotations || []).concat(last?.annotations || []).filter((a) => a.type === 'info').map((a) => a.description))] };
+    if (!results.has(key)) results.set(key, []);
+    results.get(key).push(entry);
+  }
 }
 for (const p of unknownProjects) problems.push(`Ergebnisse für nicht zulässiges Browserprojekt "${p}"`);
 for (const [p, fs_] of filesPerProject) {

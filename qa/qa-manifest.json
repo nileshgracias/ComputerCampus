@@ -147,7 +147,7 @@
    "title": "F-15 maus: Ablegen außerhalb der Zielzone zählt nicht als Treffer"
   },
   {
-   "title": "I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)"
+   "title": "R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029)"
   },
   {
    "title": "F-10 touchpad: Challenge vollständig bestanden, Fortschritt gespeichert, anderer Fortschritt erhalten"
@@ -180,7 +180,7 @@
    "title": "F-15 touchpad: Ablegen außerhalb der Zielzone zählt nicht als Treffer"
   },
   {
-   "title": "I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)"
+   "title": "R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029)"
   },
   {
    "title": "F-20 Tastatur Stufe 1: richtige Taste erhöht die Punktzahl"
@@ -308,6 +308,54 @@
   {
    "title": "L-04 Testdaten: keine E-Mail-Adressen oder Telefonnummern in Prüfwerkzeugen",
    "projects": "chromium-only"
+  },
+  {
+   "title": "F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit start:/games/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit start:/games/maus/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit start:/games/touchpad/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit start:/games/tastatur/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit start:/games/tipp-rennen/: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit challenge:maus:single: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit challenge:maus:double: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit challenge:maus:right: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit challenge:maus:close: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit challenge:maus:drag: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit challenge:touchpad:single: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit challenge:touchpad:double: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit challenge:touchpad:right: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit challenge:touchpad:close: keine neuen serious/critical-Verstöße gegenüber Altbestand"
+  },
+  {
+   "title": "F-40 Barrierefreiheit challenge:touchpad:drag: keine neuen serious/critical-Verstöße gegenüber Altbestand"
   }
  ]
 }

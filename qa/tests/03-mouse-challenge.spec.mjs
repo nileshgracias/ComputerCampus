@@ -103,8 +103,9 @@ for (const game of ['maus', 'touchpad']) {
       });
     }
 
-    // I-01: Bewertungskriterium offen (B-03, Kim: „Klickbewertung prüfen“) – Verhalten nur dokumentieren.
-    test(`I-01 ${game}: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)`, { tag: '@info' }, async ({ page }, info) => {
+    // R-02 (vormals I-01): D-029 – ein Doppelklick auf ein Einfachklick-Ziel darf nicht als erfolgreicher Einfachklick gelten.
+    // Pflichtprüfung (Kategorie R, nicht erfüllte Anforderung); im aktuellen Anwendungsstand erwartungsgemäß rot (B-03).
+    test(`R-02 ${game}: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029)`, { tag: '@req' }, async ({ page }, info) => {
       await page.goto(`games/${game}/`);
       await startMouseChallenge(page);
       const s = await advanceUntil(page, 'single');
@@ -114,6 +115,7 @@ for (const game of ['maus', 'touchpad']) {
       const after = await state(page);
       const counted = after.hits.single > s.hits.single;
       info.annotations.push({ type: 'info', description: `Doppelklick auf Einfachklick-Ziel wird ${counted ? '' : 'nicht '}als Treffer gezählt.` });
+      expect(counted, 'Doppelklick wurde als erfolgreicher Einfachklick gezählt (D-029 nicht erfüllt)').toBe(false);
     });
   });
 }

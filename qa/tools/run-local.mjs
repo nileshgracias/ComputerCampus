@@ -8,7 +8,7 @@ const ALL = ['chromium', 'firefox', 'webkit'];
 const projects = (process.env.QA_PROJECTS || ALL.join(',')).split(',').map((s) => s.trim()).filter(Boolean);
 if (!projects.length || projects.some((p) => !ALL.includes(p))) { console.error(`QA_PROJECTS ungültig: ${process.env.QA_PROJECTS}`); process.exit(2); }
 fs.rmSync('reports', { recursive: true, force: true });
-for (const step of [['tools/selftest-summary.mjs'], ['tools/selftest-manifest.mjs'], ['tools/check-manifest.mjs']]) {
+for (const step of [['tools/selftest-summary.mjs'], ['tools/selftest-manifest.mjs'], ['tools/selftest-ci-gate.mjs'], ['tools/selftest-a11y.mjs'], ['tools/check-manifest.mjs']]) {
   const r = spawnSync('node', step, { stdio: 'inherit' });
   if (r.status !== 0) { console.error(`Abbruch: ${step[0]} fehlgeschlagen`); process.exit(1); }
 }

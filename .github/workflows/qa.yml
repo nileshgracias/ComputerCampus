@@ -1,6 +1,9 @@
-# WO-003 – Automatisierte Qualitätssicherung. Keine Produktivsetzung, keine Schreibrechte.
-# Maßgeblich ist allein der Job "Gesamtstatus". Er ist nur grün, wenn Selbsttests, Manifestprüfung und die
-# Auswertung aller drei Browserberichte (verbindliche Matrix chromium/firefox/webkit) bestanden sind.
+# WO-003 – Automatisierte Qualitätssicherung (Integration D-039/D-040). Keine Produktivsetzung, keine Schreibrechte.
+# Maßgeblich ist allein der Job "Gesamtstatus". Grün nur, wenn
+#   - der Job "Selbsttests und Manifestprüfung" erfolgreich war (inkl. verbindlicher Manifestreferenz 0d288bf),
+#   - alle drei Browser-Jobs (chromium, firefox, webkit) erfolgreich abgeschlossen wurden und echte, zu diesem Lauf
+#     gehörende Berichte geliefert haben (CI-Gate, QS-WO003-006),
+#   - die Auswertung aller Pflichtprüfungen bestanden ist (qa-summary).
 name: QA
 
 on:
@@ -8,12 +11,18 @@ on:
   push:
     branches: ['work/**', 'audit/**', 'integration/**', 'main']
   workflow_dispatch:
+    inputs:
+      negativnachweis:
+        description: 'Nur für Negativnachweise: diesen Browser-Job nach dem Hochladen absichtlich fehlschlagen lassen'
+        type: choice
+        options: [keiner, chromium, firefox, webkit]
+        default: keiner
 
 permissions:
   contents: read
 
 concurrency:
-  group: qa-${{ github.ref }}
+  group: qa-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -26,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # Referenzstände für den Manifestvergleich
+          fetch-depth: 0   # verbindliche Manifestreferenz und Vergleichsstände
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -37,24 +46,33 @@ jobs:
         run: node tools/selftest-summary.mjs
       - name: Selbsttest Manifestprüfung
         run: node tools/selftest-manifest.mjs
-      - name: Manifestprüfung (Schema, Testliste, Referenzvergleich)
+      - name: Selbsttest CI-Gate
+        run: node tools/selftest-ci-gate.mjs
+      - name: Selbsttest Barrierefreiheits-Regression
+        run: node tools/selftest-a11y.mjs
+      - name: Manifestprüfung (Schema, Testliste, verbindliche Referenz, weitere Referenzen)
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          refs=()
-          if [ "$EVENT_NAME" = "pull_request" ]; then refs+=("$PR_BASE"); fi
-          if [ "$EVENT_NAME" = "push" ] && [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then refs+=("$PUSH_BEFORE"); fi
-          if git rev-parse --verify -q origin/main >/dev/null; then refs+=("$(git merge-base HEAD origin/main)"); fi
-          node tools/check-manifest.mjs
-          for r in "${refs[@]}"; do echo "Referenz: $r"; node tools/check-manifest.mjs --no-list --base="$r"; done
+          args=()
+          if [ "$EVENT_NAME" = "pull_request" ]; then args+=("--base=$PR_BASE"); fi
+          if [ "$EVENT_NAME" = "push" ] && [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then args+=("--base=$PUSH_BEFORE"); fi
+          if git rev-parse --verify -q origin/main >/dev/null; then args+=("--base=$(git merge-base HEAD origin/main)"); fi
+          node tools/check-manifest.mjs "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-manifest-check
+          path: qa/reports/manifest-check.md
+          retention-days: 14
 
   browser-tests:
     name: Tests (${{ matrix.project }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -72,12 +90,36 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.project }}
       - name: Playwright (${{ matrix.project }})
-        # Bewertung erst im Job "Gesamtstatus"; dieser Schritt darf den Lauf nicht abbrechen.
-        continue-on-error: true
-        run: npx playwright test --project=${{ matrix.project }}
+        id: pw
+        # Testfehler brechen den Job nicht ab (Auswertung im Gesamtstatus); der Exitcode wird festgehalten.
+        run: |
+          set +e
+          npx playwright test --project=${{ matrix.project }}
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Playwright-Exitcode: $code"
+          exit 0
         env:
           CI: 'true'
           QA_REPORT_NAME: ${{ matrix.project }}
+      - name: Laufmetadaten schreiben (Bericht muss vorhanden sein)
+        env:
+          PROJECT: ${{ matrix.project }}
+          PW_CODE: ${{ steps.pw.outputs.code }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test -s "reports/results-$PROJECT.json" || { echo "Bericht reports/results-$PROJECT.json fehlt oder ist leer"; exit 1; }
+          node -e '
+            const fs = require("fs"), crypto = require("crypto"), e = process.env;
+            const report = `results-${e.PROJECT}.json`;
+            const code = /^\d+$/.test(e.PW_CODE || "") ? Number(e.PW_CODE) : null;
+            const meta = { schema: "cc.run-meta/1", project: e.PROJECT, sha: e.SHA, runId: e.RUN_ID, runAttempt: e.RUN_ATTEMPT,
+              playwrightExitCode: code, reportFile: report, reportSha256: crypto.createHash("sha256").update(fs.readFileSync("reports/" + report)).digest("hex") };
+            fs.writeFileSync(`reports/run-meta-${e.PROJECT}.json`, JSON.stringify(meta, null, 1));
+            console.log(meta);'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -86,6 +128,11 @@ jobs:
             qa/reports/
             qa/test-results/
           retention-days: 14
+      - name: Negativnachweis – absichtlicher Abbruch dieses Browser-Jobs (nur manuell ausgelöst)
+        if: github.event_name == 'workflow_dispatch' && inputs.negativnachweis == matrix.project
+        run: |
+          echo "Absichtlicher Fehlschlag des Browser-Jobs ${{ matrix.project }} zum Nachweis von QS-WO003-006"
+          exit 1
 
   summary:
     name: Gesamtstatus
@@ -97,20 +144,28 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - uses: actions/download-artifact@v4
+        continue-on-error: true   # fehlende Artefakte werden unten als fehlende Berichte/Metadaten rot bewertet
         with:
           pattern: qa-report-*
           path: downloaded
-      - name: Berichte bewerten (ohne Kopieren; doppelte Dateien werden erkannt)
+      - name: Auswertung der Testergebnisse und CI-Gate
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          EXPECTED_SHA: ${{ github.sha }}
+          EXPECTED_RUN_ID: ${{ github.run_id }}
+          EXPECTED_RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           set -uo pipefail
-          mapfile -t FILES < <(find downloaded -type f -name 'results-*.json' | sort)
-          printf 'Gefundene Berichte (%s):\n' "${#FILES[@]}"; printf '  %s\n' "${FILES[@]}"
-          node qa/tools/qa-summary.mjs "${FILES[@]}"
-      - name: Selbsttests und Manifestprüfung müssen bestanden sein
-        if: needs.selftest.result != 'success'
-        run: |
-          echo "Selbsttests oder Manifestprüfung fehlgeschlagen bzw. nicht ausgeführt: ${{ needs.selftest.result }}"
-          exit 1
+          mkdir -p downloaded
+          mapfile -t REPORTS < <(find downloaded -type f -name 'results-*.json' | sort)
+          mapfile -t METAS < <(find downloaded -type f -name 'run-meta-*.json' | sort)
+          printf 'Berichte (%s):\n' "${#REPORTS[@]}"; printf '  %s\n' "${REPORTS[@]}"
+          printf 'Laufmetadaten (%s):\n' "${#METAS[@]}"; printf '  %s\n' "${METAS[@]}"
+          node qa/tools/qa-summary.mjs "${REPORTS[@]}"; s=$?
+          node qa/tools/ci-gate.mjs "${METAS[@]}"; g=$?
+          echo "qa-summary Exit $s · ci-gate Exit $g"
+          if [ "$s" -ne 0 ] || [ "$g" -ne 0 ]; then echo "GESAMTSTATUS: NICHT BESTANDEN"; exit 1; fi
+          echo "GESAMTSTATUS: BESTANDEN"
 
   preview-package:
     name: Vorschau-Paket (Artefakt, keine Veröffentlichung)
