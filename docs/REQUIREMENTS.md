@@ -1,5 +1,5 @@
 # Anforderungskatalog – Entwurf 0.1
-AK-01 abschließend fachlich freigegeben (D-023); 1/20 Bereiche mit Gesamtfreigabe. AK-02: 8/8 Einzelpunkte und QS-Korrekturen fachlich freigegeben (D-037), Gesamtfreigabe offen. Bestehende Einzelentscheidungen siehe DECISION_LOG; GitHub-Issues #1–7 als weitere Konzeptquellen. Akzeptanzkriterien und Prioritäten folgen.
+AK-01 abschließend fachlich freigegeben (D-023); 2/20 Bereiche mit Gesamtfreigabe (AK-01 D-023, AK-02 D-038). Bestehende Einzelentscheidungen siehe DECISION_LOG; GitHub-Issues #1–7 als weitere Konzeptquellen. Akzeptanzkriterien und Prioritäten folgen.
 - AK-01: Projektziele und Produktumfang
 - AK-02: Benutzerrollen und Berechtigungen
 - AK-03: Campus-Spielwelt und Navigation
@@ -127,9 +127,9 @@ Konkrete Messwerte und Akzeptanzkriterien werden in den jeweiligen Anforderungsb
 
 AK-01: Alle sechs Planungspunkte einzeln freigegeben (D-018 bis D-022); abschließende fachliche Bereichsfreigabe D-023. Keine Implementierungs- oder Produktivfreigabe.
 
-## AK-02 – Benutzerrollen und Berechtigungen (Einzelpunkte und QS-Korrekturen freigegeben; Gesamtfreigabe offen)
+## AK-02 – Benutzerrollen und Berechtigungen (abschließend fachlich freigegeben, D-038)
 
-Verbindlicher Stand D-037: acht Planungspunkte und QS-02-001–012 einschließlich LOG-31–34 fachlich freigegeben. Gesamtfreigabe gesondert ausstehend. Die nachfolgenden QS-Konkretisierungen gelten bei Auslegungsunterschieden vorrangig.
+Verbindlicher Stand D-037: acht Planungspunkte und QS-02-001–012 einschließlich LOG-31–34 fachlich freigegeben. Gesamtfreigabe erteilt durch D-038. Die nachfolgenden QS-Konkretisierungen gelten bei Auslegungsunterschieden vorrangig.
 ### AK-02-001 – Definition der Benutzerrollen
 Status: fachlich freigegeben (D-024).
 
@@ -424,3 +424,6 @@ Vom Projektinhaber ausdrücklich zur späteren Umsetzung vorgemerkt: SuS können
 - D-029 (12.12.2026, Nilesh, freigegeben): Direktzugriff auf gesperrte Stationen zuverlässig unterbinden, autorisierte individuelle Freischaltung durch Lehrkraft ermöglichen; nicht nur UI-Sperre. Barrierefreiheit: Altbestand dokumentieren, keine neuen schwerwiegenden Verstöße, Mini-Campus automatisiert und manuell prüfen, WCAG 2.2 AA als Ziel mit später konkretisierten Kriterien. Doppelklick nicht als erfolgreicher Einfachklick werten. Tastatur-Challenge-Bestehensregel in AK-06. CI auch bei Änderungen an main, keine automatische Produktivsetzung.
 Zuordnung: AK-06 Klickbewertung/Tastatur-Challenge; AK-09/11 individuelle Freischaltung; AK-14/16 Zugriffsschutz; AK-17 Testschnittstelle; AK-18 Barrierefreiheit; AK-19 Attribution; AK-20 CI und Abnahme. Detailkriterien offen.
 
+
+
+D-038 (12.12.2026, Nilesh): Abschließende fachliche Gesamtfreigabe AK-02 einschließlich aller Ergänzungen und QS-Korrekturen (D-037, LOG-31–34). Keine technische Arbeits-, Implementierungs-, Merge- oder Produktivfreigabe. Offene technische und rechtliche Detailprüfungen bleiben bestehen.
