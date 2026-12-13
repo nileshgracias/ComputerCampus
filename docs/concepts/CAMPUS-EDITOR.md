@@ -107,3 +107,27 @@ D-057: AR-02 und GT-01–16 fachlich freigegeben. Ergebnisoffener Vergleich A (P
 - GT-16: Endgültige Technologieentscheidung erst nach dokumentiertem Vergleich und gesonderter Freigabe.
 
 Referenzlandschaft: drei Gebäude, Brunnen, Vegetation, unterschiedliche Geländehöhen, Gewässer, bewegliche Spielfigur, zusätzlicher schwebender Geländekörper. Vergleich: Grafik, Bildrate, Ladezeit, Speicherverbrauch, Objektbearbeitung, Gelände, Kameras, Bewegung/Animation/Kollision, Tag-Nacht-Wechsel, Skalierbarkeit, Chrome/Edge/Firefox/Safari, Wartbarkeit, Aufwand, Erweiterbarkeit und Lizenzen. Grafikqualitätsstufen dürfen Lerninhalte, Aufgaben, erreichbare Bereiche und Bewertungen nicht verändern. Stilreferenzen sind Inspiration, keine verbindlichen Qualitätsmaßstäbe. Konkrete Messbedingungen und Grenzwerte noch festzulegen.
+
+## AR-03 – Repository-Struktur (D-059)
+D-059: AR-03 Variante C und RS-01–18 fachlich freigegeben. ComputerCampus bleibt zentrale Projektsteuerung; separates ComputerCampus-Editor-Repository vorgesehen, Core nur bei nachgewiesenem Bedarf und gesonderter Freigabe. Paketverwaltung, Sichtbarkeit, große Grafikdateien und endgültige Modulstruktur offen. Keine Repository-Erstellung, Implementierung oder neue technische Arbeitsfreigabe. AR-04–08 offen; vor AR-04 projektbegleitende Kosten- und Leistungsrechnung konzipieren und einführen. Laufender QS-04-Auftrag unverändert (D-058).
+
+- RS-01: Hybride Repository-Struktur gemäß Variante C.
+- RS-02: Eigenständiges Repository ComputerCampus-Editor.
+- RS-03: Bestehendes ComputerCampus-Repository als zentrale Projektsteuerung erhalten.
+- RS-04: Eigenständig ausführbarer und testbarer Campus-Editor.
+- RS-05: Spätere vollständige Integration in ComputerCampus Studio.
+- RS-06: Modulare Trennung von Datenmodell, Analyse, Rendering, Bedienoberfläche und Objektkatalog.
+- RS-07: Versionierte und dokumentierte Schnittstellen zwischen Anwendungen und Modulen.
+- RS-08: Eindeutige maßgebliche Quelle für gemeinsam genutzte Daten und Komponenten.
+- RS-09: Vermeidung redundanter Implementierungen.
+- RS-10: Keine zyklischen Modul- oder Repository-Abhängigkeiten.
+- RS-11: Nachvollziehbare Versionierung gemeinsam genutzter Bibliotheken.
+- RS-12: Vorbereitung unabhängiger paralleler Entwicklung durch mehrere Agenten.
+- RS-13: Getrennte Arbeitsbranches und Arbeitsverzeichnisse für parallele Aufträge.
+- RS-14: Einheitliche Qualitäts- und Sicherheitsanforderungen für alle Repositories.
+- RS-15: Verbindliche Anwendung unserer bestehenden Prozess- und Freigaberegeln.
+- RS-16: Unabhängige Tests einzelner Module sowie anwendungsübergreifende Integrationstests.
+- RS-17: Nachvollziehbare Zuordnung von Anforderungen, Arbeitsaufträgen, Änderungen und Prüfnachweisen.
+- RS-18: Neue Repositories und Ausgliederungen ausschließlich nach gesonderter Freigabe.
+
+Vorgeschlagene interne Struktur: apps/editor-standalone; packages/campus-model, campus-analysis, campus-render-2d, campus-render-3d, campus-editor-ui, campus-adapters, campus-catalog; schemas, assets, tests, docs, prototypes. Konkrete Struktur nach AR-02 abstimmen. Zentrale Benutzerverwaltung und Lernfortschritt nicht im Editor duplizieren. D-008/D-045/D-050/D-058 gelten; Koordinationsfunktion noch nicht aktiviert.
