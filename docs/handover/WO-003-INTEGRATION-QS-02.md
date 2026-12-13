@@ -19,7 +19,7 @@ Alle Belege liegen in `docs/handover/WO-003-INTEGRATION-QS-02-belege/`.
 |---|---|
 | Ausgangscommit (verbindlich) | `9060168564171837e5781b3db96fe7ee4e7a3b1e` |
 | Korrekturcommit (Werkzeuge, Selbsttests, Belege) | `1531b00701cc9c294310edf0e3aab9e7f819dbfc` |
-| Abschlusscommit | der Commit, der diesen Bericht hinzufügt; er ändert nur `docs/handover/WO-003-INTEGRATION-QS-02.md`. Werkzeugstand und CI-Nachweis beziehen sich auf `1531b00`. |
+| Berichtscommits | `4467dd17fde3df81a252867f4d56d58773f1f71f` (dieser Bericht) und der unmittelbar folgende Commit (CI-Auszug `belege/ci-lauf-49045086153.txt`, beim ersten Commit versehentlich nicht aufgenommen, sowie diese Korrektur). Beide ändern nur `docs/handover/`. Werkzeugstand und CI-Nachweis beziehen sich auf `1531b00`. |
 | main zum Prüfzeitpunkt (unverändert durch mich) | `1dfd1054cc978d27a1c145c379d39944b0c1ae5e` |
 
 ## 3. Prozessvorprüfungen [N]
@@ -44,7 +44,7 @@ Beleg: `prozessvorpruefung.txt`.
   - Temporäre Klone lagen nur unter `/tmp`.
 - **main:** In dieser Bearbeitung habe ich nichts auf main geändert.
 
-## 4. Geänderte und neue Dateien (`9060168..1531b00`, 30 Dateien)
+## 4. Geänderte und neue Dateien (`9060168..1531b00`: 30 Dateien; danach nur Berichtsdateien)
 
 | Datei | Art | Bezug |
 |---|---|---|
@@ -55,7 +55,7 @@ Beleg: `prozessvorpruefung.txt`.
 | `qa/tools/selftest-summary.mjs`, `selftest-ci-gate.mjs`, `selftest-manifest.mjs` | erweitert | Fixtures an das Typformat angepasst, neue Fälle |
 | `docs/handover/WO-003-INTEGRATION-QS-02-repro-ergaenzung.mjs` | neu | Reproduktion B03 und B01-T03 mit gebundenem Beleg |
 | `docs/handover/WO-003-INTEGRATION-QS-02-selftest-zuordnung.md` | neu | Einzelfallzuordnung 132/81/neu |
-| `docs/handover/WO-003-INTEGRATION-QS-02-belege/` | neu (21 Dateien) | unveränderte Skripte vom 12.12.2026, Rohprotokolle vorher/nachher, Selbsttestprotokolle, Zuordnungsskripte, Validierung realer Berichte, Typdefinitions-Prüfsummen, CI-Auszug |
+| `docs/handover/WO-003-INTEGRATION-QS-02-belege/` | neu (21 Dateien in `1531b00`, dazu `ci-lauf-49045086153.txt` im Berichtscommit) | unveränderte Skripte vom 12.12.2026, Rohprotokolle vorher/nachher, Selbsttestprotokolle, Zuordnungsskripte, Validierung realer Berichte, Typdefinitions-Prüfsummen, CI-Auszug |
 | `docs/handover/WO-003-INTEGRATION-QS-02.md` | neu | dieser Bericht |
 
 Unverändert gegenüber `9060168` [N]: die acht Anwendungsdateien (Abschnitt 13), `qa/qa-manifest.json`, `qa/tests/**`, `qa/manifest-changes.json`, `qa/a11y-baseline.json` und `.github/workflows/qa.yml`.
@@ -328,6 +328,7 @@ Ebenfalls unverändert: Manifest (114 Einträge, 98 Pflicht), Testfälle, Regist
 
 ## 14. Abweichungen, eigene Fehler und Einschränkungen
 
+- **Eigener Fehler (behoben):** Den CI-Auszug `belege/ci-lauf-49045086153.txt` hatte ich im ersten Berichtscommit `4467dd1` nicht aufgenommen; er folgt im nächsten Commit.
 - **Eigener Fehler (vor dem Commit behoben):** Die Hash-Formatprüfung der Bindung hatte zunächst das 40-stellige SHA-Muster statt 64 Hexzeichen verwendet. Dadurch wurden alle Bestätigungen abgelehnt (rot, nicht grün). Ich habe das vor dem Commit korrigiert.
 - **Lesart von B01-T03 isoliert:** siehe Abschnitt 5, **Prüfung durch Kim erbeten**.
 - **Grenze bei `config.projects[]`:** siehe Abschnitt 6.

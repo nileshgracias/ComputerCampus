@@ -1,0 +1,115 @@
+Lauf 49045086153 · Commit 1531b00701cc9c294310edf0e3aab9e7f819dbfc · push · Versuch 1 · Ergebnis failure · 2026-12-13T00:20:21Z
+Job 150860412537 Selbsttests und Manifestprüfung: success
+Job 150860412688 Vorschau-Paket (Artefakt, keine Veröffentlichung): success
+Job 150860412738 Tests (webkit): success
+Job 150860412779 Tests (firefox): success
+Job 150860412898 Tests (chromium): success
+Job 150863110051 Gesamtstatus: failure
+
+## Gesamtstatus (Job 150863110051), Auszug
+- qa-report-webkit (ID: 16647211353, Size: 22025256, Expected Digest: sha256:a9ebd4b4a413a21aaf41b56fd2d455c1c68b6302aa66eb8b960f29dce05c8b56)
+- qa-report-firefox (ID: 16647177283, Size: 61325260, Expected Digest: sha256:69bb7a53648a738749925d10c402641ebd170253f0fded43e7eb83fd6b7512b2)
+- qa-report-chromium (ID: 16646962657, Size: 23917143, Expected Digest: sha256:131b843f6378f21cbc3c3f6076df7006528ed76d988d8dc73f7b13f87c211d79)
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+| Kategorie | bestanden | rot / nicht ausgeführt | davon nicht ausgeführt |
+| F – Funktionsprüfung (Pflicht) | 222 | 0 | 0 |
+| B – Bekannter Anwendungsfehler (Pflicht) | 0 | 30 | 0 |
+| R – Nicht erfüllte Anforderung (Pflicht) | 0 | 12 | 0 |
+| L – Repository-Prüfung (Pflicht) | 10 | 0 | 0 |
+| I – Informativ | 48 | 0 | 0 |
+| Browser | Prüfung | Status | Ergebnis |
+# CI-Gate: ✅ GRÜN
+| Job selftest | success |
+| Job browser-tests | success |
+| Browser chromium | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 45.725 s nach Jobbeginn, Ende 0.274 s vor Metadaten |
+| Browser firefox | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 23.560 s nach Jobbeginn, Ende 0.375 s vor Metadaten |
+| Browser webkit | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 53.381 s nach Jobbeginn, Ende 0.268 s vor Metadaten |
+qa-summary Exit 1 · ci-gate Exit 0
+
+## Selbsttests und Manifestprüfung (Job 150860412537), Auszug
+SELBSTTEST AUSWERTUNG BESTANDEN (136 Fälle)
+SELBSTTEST MANIFEST BESTANDEN (86 Fälle)
+SELBSTTEST CI-GATE BESTANDEN (59 Fälle)
+SELBSTTEST BARRIEREFREIHEIT BESTANDEN (14 Fälle)
+# Manifestprüfung: ✅ formal gültig
+- Bestätigter Stand der Änderungsdatensätze 76575b053cf01b6e53b2c2ff84a6ddc779d09823: 18 Datensätze, Gegenprobe SHA-256 9c5721aed3e6b793d8793f2e11f717ff0f8903b205a3ed36036ce3e2eba2469b ✓.
+- Verbindliche Referenz 0d288bf: 98 Einträge (80 Pflicht) → aktuell 114 (98 Pflicht); entfernt 2, ergänzt 18, Geltungsbereich geändert 0.
+- Pflichtprüfungen der Referenz 0d288bf unverändert vorhanden: 80 von 80.
+- Pflichtprüfungen der Integrationsreferenz 76575b0 unverändert vorhanden: 98 von 98.
+- Referenz 906016856417: 0 entfallene/eingeschränkte Pflichtprüfungen, davon unbelegt 0.
+- Referenz a230e79ad8d6 enthält kein Manifest.
+- Altbestand AB-001: Referenz 76575b0:qa/a11y-baseline.json, SHA-256 cef461e351d5…, 96 Befundkennungen.
+- Aktueller Altbestand gegenüber Referenz: 96 Kennungen, 0 zusätzlich, 0 entfallen (behoben/entfernt).
+- Anker-Konstanten: main enthält noch keine Prüfwerkzeuge – Vergleich erst nach Integration möglich (Grenze, siehe QS-INT-006).
+| MC-001 | reclassified | I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 0556e26838006b2bd9dce25c2ab0c35a10dc31edcdd6350b01736f8263a62217 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-002 | reclassified | I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 43a47b08b946aabd30651f599f282a18dd9957b2e068d36fe89142658712cdbe | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-003 | added | – | F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 07a83d5725a435b747f26c30c0e61b53b7f0c4979b6e1f76e2b222306425cca1 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-004 | added | – | F-40 Barrierefreiheit start:/games/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 01b186ab4c59687a8dfeab3ae0b47dcf94d32100955cc1a74a41a428dd69a8b8 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-005 | added | – | F-40 Barrierefreiheit start:/games/maus/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 57d164cea8a3306e06f40b3a094ea4ac234e7ae7ae7c0a9135e5efbfbb2eadcb | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-006 | added | – | F-40 Barrierefreiheit start:/games/touchpad/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 892d1af40df099d5f9b6a081ff0057d28ceb19ef8c45165a11fc73a48e9f9423 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-007 | added | – | F-40 Barrierefreiheit start:/games/tastatur/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | c75c7e919c58ef0b414cee45d82e135aa8509ebef2c8ef4e5868d7a554bf316f | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-008 | added | – | F-40 Barrierefreiheit start:/games/tipp-rennen/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 4462a535edb924f4b6f726018f799f45e788a51d9d5eab372c0c5b6e310dedbb | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-009 | added | – | F-40 Barrierefreiheit challenge:maus:single: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 27b5be31a17a0eb9c4ec4d5c493e4e7642d5c1b1e67fcd61029fcdaf6a867b2b | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-010 | added | – | F-40 Barrierefreiheit challenge:maus:double: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 0a0c46c798fb1163b8f2766e5f1085beddb1c11b0581db7f747b50d2bf69935d | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-011 | added | – | F-40 Barrierefreiheit challenge:maus:right: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | dba7226090d7f2b1eee6b7ae7d93836d50649453c48bdf6efa481e03c99111a0 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-012 | added | – | F-40 Barrierefreiheit challenge:maus:close: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 6ca6239be00d66f23942932c883bcf4cb0e3c383f5f13c1338bb277566ddc461 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-013 | added | – | F-40 Barrierefreiheit challenge:maus:drag: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | f84eb7fd88052067d72c555eada3dff5703fc3133399287281e78d63c4f58391 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-014 | added | – | F-40 Barrierefreiheit challenge:touchpad:single: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | c2f353cc4b832e8b0cbf4a25bc7e4ce04fe804b1452153515194df0b3a6950e8 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-015 | added | – | F-40 Barrierefreiheit challenge:touchpad:double: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | bc36cc3fd47aaa272dc80027397fd8bf4af8e602b1aa05c983ab618a71d310f4 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-016 | added | – | F-40 Barrierefreiheit challenge:touchpad:right: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 8a43e2747384091bc904ca64b712ae7feffb32e0013a36e548373125e755e877 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-017 | added | – | F-40 Barrierefreiheit challenge:touchpad:close: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | c0cf4c17031557dd65f5eefabebbef2c400da50dd14c5b3aabe4966b33bdc907 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-018 | added | – | F-40 Barrierefreiheit challenge:touchpad:drag: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 89ef1c8a777ad6d8ac684ca6779cf057ffa741ab721dfec96f24897d02f18781 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+
+## Browser-Job 150860412898, Laufmetadaten
+Running 114 tests using 2 workers
+  14 failed
+  100 passed (5.9m)
+Playwright-Exitcode: 1
+  schema: 'cc.run-meta/2',
+  project: 'chromium',
+  sha: '1531b00701cc9c294310edf0e3aab9e7f819dbfc',
+  runId: '49045086153',
+  runAttempt: '1',
+  playwrightExitCode: 1,
+  processSignal: null,
+  processCompleted: true,
+  jobStartedAt: '2026-12-13T00:20:34.111Z',
+  metaWrittenAt: '2026-12-13T00:27:11.570Z',
+  reportFile: 'results-chromium.json',
+  reportSha256: '0b72eb3ed87ad5c0f33c103f71caeda441ee26a1019662c707078c880b8d32e0'
+
+## Browser-Job 150860412779, Laufmetadaten
+Running 114 tests using 2 workers
+  14 failed
+  90 passed (6.5m)
+Playwright-Exitcode: 1
+  schema: 'cc.run-meta/2',
+  project: 'firefox',
+  sha: '1531b00701cc9c294310edf0e3aab9e7f819dbfc',
+  runId: '49045086153',
+  runAttempt: '1',
+  playwrightExitCode: 1,
+  processSignal: null,
+  processCompleted: true,
+  jobStartedAt: '2026-12-13T00:20:28.684Z',
+  metaWrittenAt: '2026-12-13T00:27:21.127Z',
+  reportFile: 'results-firefox.json',
+  reportSha256: 'afa3ed1c96bf46ccab6c26a123cfc1b168973b3bfcf1080a6f5ae3f42d6709d4'
+
+## Browser-Job 150860412738, Laufmetadaten
+Running 114 tests using 2 workers
+  14 failed
+  90 passed (7.8m)
+Playwright-Exitcode: 1
+  schema: 'cc.run-meta/2',
+  project: 'webkit',
+  sha: '1531b00701cc9c294310edf0e3aab9e7f819dbfc',
+  runId: '49045086153',
+  runAttempt: '1',
+  playwrightExitCode: 1,
+  processSignal: null,
+  processCompleted: true,
+  jobStartedAt: '2026-12-13T00:20:33.641Z',
+  metaWrittenAt: '2026-12-13T00:29:16.800Z',
+  reportFile: 'results-webkit.json',
+  reportSha256: 'e80abe42a1fcdfccf90aedfe062499b1653836d096e393225116cab81ac7c433'
