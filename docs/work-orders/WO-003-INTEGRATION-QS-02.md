@@ -41,7 +41,7 @@ D-049 (technische Arbeitsfreigabe), D-048 (fachliche Freigabe und Bezugsstand), 
 
 ### 3. QS-NP-B01 – Bestätigungsbindung (kritisch)
 - Kanonischer Datensatz je Registereintrag: ID, Typ, before/after mit Titel, effektiver Kategorie und effektiver Browsergeltung aus dem jeweiligen historischen Manifest, Referenzstand, decision, decisionExcerpt, authorization. Kanonisierung eindeutig spezifizieren und dokumentieren; SHA-256 darüber.
-- MC-001 bis MC-018: Datensatz muss exakt dem Stand in 76575b053cf01b6e53b2c2ff84a6ddc779d09823:qa/manifest-changes.json entsprechen (Kategorie/Geltung aus 76575b0:qa/qa-manifest.json bzw. Referenzmanifest 0d288bf). Bezugsstand im Werkzeug fest verankert. Keine neuen Bestätigungen konstruieren.
+- MC-001 bis MC-018: Datensatz muss exakt dem Stand in 76575b053cf01b6e53b2c2ff84a6ddc779d09823:qa/manifest-changes.json entsprechen (Kategorie/Geltung aus 76575b053cf01b6e53b2c2ff84a6ddc779d09823:qa/qa-manifest.json bzw. Referenzmanifest 0d288bf13346e39e41b8c8e2efce62c54100c4ed). Bezugsstand im Werkzeug fest verankert. Keine neuen Bestätigungen konstruieren.
 - Künftige Bestätigungen: Der bestätigende Nachweis auf main (Prüfbericht oder Entscheidung) muss den kanonischen Datensatzhash nennen; ein Hash nur im veränderlichen Register genügt nicht.
 - Jede Abweichung zwischen aktuellem und bestätigtem Datensatz (Zuordnung, Typ, Scope, Kategorie, Referenz, Entscheidungsbezug, auch bei gleichzeitiger Register- und Hashänderung) führt zur Ablehnung, in checkChangeRegistry und checkMandatoryKept.
 - Abnahme: B01-T01a/b und T02 isoliert und in der vollständigen Manifestprüfung einschließlich Testlistenabgleich abgelehnt, T03 angenommen; 80/80 und 98/98 Pflichtprüfungen erhalten.
@@ -71,3 +71,7 @@ WO-004, R-01/R-02, QS-INT-005/006, Anwendungsquellcode, Testmanifest, fachliche 
 
 ### 9. Abschluss
 Nur auf integration/wo-002-wo-003 committen und pushen. Rückmeldung an Nilesh und Kim mit Abschlusscommit, CI-Lauf-IDs, Ergebnissen B01–B03, Anzahl bestandener/fehlgeschlagener Prüfungen, Risiken und Speicherort des Berichts. Danach unabhängige QS durch Kim (NP-01 bis NP-12 erneut bewerten); Abnahme ausschließlich durch Nilesh.
+
+## Verbindliche Klarstellung D-049 (13.12.2026)
+B01: Alle historischen Referenz- und Belegcommits als vollständige 40-stellige Commit-SHAs führen; fehlende oder nicht eindeutig auflösbare Referenzen kontrolliert ablehnen. B02: Exakte Playwright-Version aus qa/package-lock.json bestimmen und dokumentieren; Formatvalidierung anhand der offiziellen Typdefinitionen genau dieser Version und realer CI-Berichte aller drei Browser. B03: Zeittoleranz vorab als feste, begründete Obergrenze im Werkzeug festlegen; keine dynamische Erweiterung anhand des zu prüfenden Berichts; Grenzwerttests genau an und knapp über der Grenze.
+Alle bisherigen Abnahmekriterien und Grenzen gelten unverändert. Vor Arbeitsbeginn Referenzen tatsächlich auflösen und prüfen; bei Abweichungen stoppen. Start erst nach ausdrücklichem Startsignal von Nilesh.
