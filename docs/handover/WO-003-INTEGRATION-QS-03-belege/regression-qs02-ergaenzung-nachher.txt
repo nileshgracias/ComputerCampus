@@ -1,0 +1,30 @@
+Werkzeugstand: /tmp/qs03-after
+=== QS-NP-B03 (Jobbeginn 10:00:00.000, Berichtsbeginn 10:00:30.000, Metadaten 10:05:00.000) ===
+--- B03-R Reproduktionsfall: Dauer 60 min (firefox stats.duration = 3600000 ms)
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser firefox | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser firefox: Berichtsende (Beginn + Dauer 3600000 ms = 2026-12-12T11:00:30.000Z) liegt 3330.000 s nach dem Schreiben der Metadaten 2026-12-12T10:05:00.000Z (Toleranz 2.000 s; Start-/Endzeitwiderspruch)
+--- B03-K Kontrollbericht: Dauer 10 ms (firefox stats.duration = 10 ms)
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 0
+# CI-Gate: ✅ GRÜN
+| Browser firefox | gültig, Exitcode 1: regulärer Testfehler (1 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.990 s vor Metadaten |
+--- B03-G1 Grenzwert: Ende = Metadaten + 2000 ms (firefox stats.duration = 272000 ms)
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 0
+# CI-Gate: ✅ GRÜN
+| Browser firefox | gültig, Exitcode 1: regulärer Testfehler (1 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende -2.000 s vor Metadaten |
+--- B03-G2 Grenzwert: Ende = Metadaten + 2001 ms (firefox stats.duration = 272001 ms)
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser firefox | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser firefox: Berichtsende (Beginn + Dauer 272001 ms = 2026-12-12T10:05:02.001Z) liegt 2.001 s nach dem Schreiben der Metadaten 2026-12-12T10:05:00.000Z (Toleranz 2.000 s; Start-/Endzeitwiderspruch)
+
+=== QS-NP-B01-T03 mit gebundenem Beleg (isoliert, synthetisch) ===
+kanonischer Datensatzhash: 5e7b8e33d6bb275b3eae314e12dc84a1222d7e7dcc100782dea9ec1317e819af
+Beleg-Auszug: MC-001 Datensatz-SHA-256 5e7b8e33d6bb275b3eae314e12dc84a1222d7e7dcc100782dea9ec1317e819af einzeln geprüft und inhaltlich als gleichwertig bestätigt
+checkChangeRegistry → violations: []
+Kontrolle B01-T01a mit demselben gebundenen Beleg (Nachfolger F-08) → violations: ["MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 916944440048624d1bfc766b7a3a873d25e1cf569966f41bf76d7561f10b935e nicht (Bestätigung nicht an diesen Datensatz gebunden)"]
+
+=== Zusammenfassung ===
+B03 Reproduktionsfall: Exit 1 (erwartet 1 = rot) · Kontrollbericht: Exit 0 (erwartet 0) · Grenzwert +2000 ms: Exit 0 (erwartet 0) · Grenzwert +2001 ms: Exit 1 (erwartet 1)
+B01-T03 gebunden: angenommen (erwartet: Annahme) · Kontrolle T01a: abgelehnt (erwartet: Ablehnung)

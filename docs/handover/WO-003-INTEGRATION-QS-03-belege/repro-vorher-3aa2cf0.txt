@@ -1,0 +1,327 @@
+Werkzeugstand: /tmp/qs03-before
+Werkzeug-SHA-256: report-lib.mjs 3468f0f4aa520519cd8642536c59e6752499d0ac12150546348310cbd50b0f3c · qa-summary.mjs 91fbcef05006440899a0d8490a5df3fc7190d86293ff2d2dfaa8c239a0596ed3 · ci-gate.mjs 47d1f46c61516597efe9edd3db215dc7bf5db5d2496dbf9c27266db08216b3d6
+
+=== Kontrolle (NK-05): vollständige gültige Berichte, alle Tests bestanden ===
+--- K-00 unveränderter Kontrollbericht
+    config.projects[firefox] (firefox-Bericht): (keine Veränderung)
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+
+=== Teil 1 (NK-02): je ein Pflichtfeld entfernt ===
+--- R-01 config.projects[firefox].id fehlt
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- R-02 config.projects[firefox].outputDir fehlt
+    config.projects[firefox] (firefox-Bericht): {"repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- R-03 config.projects[firefox].repeatEach fehlt
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- R-04 config.projects[firefox].metadata fehlt
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- R-05 config.projects[firefox].testDir fehlt
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- R-06 config.projects[firefox].testIgnore fehlt
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- R-07 config.projects[firefox].testMatch fehlt
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- R-08 config.projects[firefox].timeout fehlt
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"]}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+
+=== Teil 2 (NK-03): falsche Typen/Strukturen (ablehnen) und gültige Varianten laut Typdefinition (annehmen) ===
+--- T-01 config.projects[firefox].id = 5
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":5,"name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (2 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: id ist kein Text
+    -   results-firefox.json: Projekt firefox: id 5 ≠ name
+--- T-02 config.projects[firefox].id = null
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":null,"name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (2 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: id ist kein Text
+    -   results-firefox.json: Projekt firefox: id null ≠ name
+--- T-03 config.projects[firefox].id = "webkit"
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"webkit","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: id "webkit" ≠ name
+    # CI-Gate: ❌ ROT
+--- T-04 config.projects[firefox].outputDir = 5
+    config.projects[firefox] (firefox-Bericht): {"outputDir":5,"repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: outputDir ist kein Text
+    # CI-Gate: ❌ ROT
+--- T-05 config.projects[firefox].outputDir = null
+    config.projects[firefox] (firefox-Bericht): {"outputDir":null,"repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: outputDir ist kein Text
+    # CI-Gate: ❌ ROT
+--- T-06 config.projects[firefox].outputDir = ["/x"]
+    config.projects[firefox] (firefox-Bericht): {"outputDir":["/x"],"repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: outputDir ist kein Text
+    # CI-Gate: ❌ ROT
+--- T-07 config.projects[firefox].repeatEach = "1"
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":"1","retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: repeatEach ist keine positive Ganzzahl
+    # CI-Gate: ❌ ROT
+--- T-08 config.projects[firefox].repeatEach = -1
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":-1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: repeatEach ist keine positive Ganzzahl
+    # CI-Gate: ❌ ROT
+--- T-09 config.projects[firefox].repeatEach = null
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":null,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: repeatEach ist keine positive Ganzzahl
+    # CI-Gate: ❌ ROT
+--- T-10 config.projects[firefox].metadata = []
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":[],"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: metadata ist kein Objekt
+    # CI-Gate: ❌ ROT
+--- T-11 config.projects[firefox].metadata = null
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":null,"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: metadata ist kein Objekt
+    # CI-Gate: ❌ ROT
+--- T-12 config.projects[firefox].metadata = "x"
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":"x","id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: metadata ist kein Objekt
+    # CI-Gate: ❌ ROT
+--- T-13 config.projects[firefox].testDir = 5
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":5,"testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: testDir ist kein Text
+    # CI-Gate: ❌ ROT
+--- T-14 config.projects[firefox].testDir = {}
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":{},"testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: testDir ist kein Text
+    # CI-Gate: ❌ ROT
+--- T-15 config.projects[firefox].testIgnore = "**/x"
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":"**/x","testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: testIgnore ist keine Textliste
+    # CI-Gate: ❌ ROT
+--- T-16 config.projects[firefox].testIgnore = [1]
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[1],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: testIgnore ist keine Textliste
+    # CI-Gate: ❌ ROT
+--- T-17 config.projects[firefox].testIgnore = [{}]
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[{}],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: testIgnore ist keine Textliste
+    # CI-Gate: ❌ ROT
+--- T-18 config.projects[firefox].testIgnore = null
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":null,"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: testIgnore ist keine Textliste
+    # CI-Gate: ❌ ROT
+--- T-19 config.projects[firefox].testMatch = "**/*.spec.mjs"
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":"**/*.spec.mjs","timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: testMatch ist keine Textliste
+    # CI-Gate: ❌ ROT
+--- T-20 config.projects[firefox].testMatch = [null]
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":[null],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: testMatch ist keine Textliste
+    # CI-Gate: ❌ ROT
+--- T-21 config.projects[firefox].testMatch = {}
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":{},"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: testMatch ist keine Textliste
+    # CI-Gate: ❌ ROT
+--- T-22 config.projects[firefox].timeout = "30000"
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":"30000"}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: timeout ist keine nichtnegative Zahl
+    # CI-Gate: ❌ ROT
+--- T-23 config.projects[firefox].timeout = -1
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":-1}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: timeout ist keine nichtnegative Zahl
+    # CI-Gate: ❌ ROT
+--- T-24 config.projects[firefox].timeout = null
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":null}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: timeout ist keine nichtnegative Zahl
+    # CI-Gate: ❌ ROT
+--- T-25 config.projects[firefox].repeatEach = 0
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":0,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: repeatEach ist keine positive Ganzzahl
+    # CI-Gate: ❌ ROT
+--- T-26 config.projects[firefox].repeatEach = 0.5
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":0.5,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 1 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 1 · Stacktrace: nein
+    # QA-Gesamtstatus: ❌ NICHT BESTANDEN
+    - Bericht abgelehnt (1 Strukturfehler): results-firefox.json
+    -   results-firefox.json: Projekt firefox: repeatEach ist keine positive Ganzzahl
+    # CI-Gate: ❌ ROT
+--- T-27 config.projects[firefox].repeatEach = 2
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":2,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- T-28 config.projects[firefox].timeout = 0
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":0}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- T-29 config.projects[firefox].metadata = {"fiktiv":{"verschachtelt":[1,"a"]}}
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{"fiktiv":{"verschachtelt":[1,"a"]}},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- T-30 config.projects[firefox].testIgnore = ["/fiktiv-regex/i","**/node_modules/**"]
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":["/fiktiv-regex/i","**/node_modules/**"],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- T-31 config.projects[firefox].testMatch = []
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"/fiktiv/qa/test-results","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":[],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+--- T-32 config.projects[firefox].outputDir = ""
+    config.projects[firefox] (firefox-Bericht): {"outputDir":"","repeatEach":1,"retries":0,"metadata":{},"id":"firefox","name":"firefox","testDir":"/fiktiv/qa/tests","testIgnore":[],"testMatch":["**/*.@(spec|test).?(c|m)[jt]s?(x)"],"timeout":30000}
+    $ node tools/qa-summary.mjs <3 Berichte> → Exit 0 · $ node tools/ci-gate.mjs <3 Metadateien> → Exit 0 · Stacktrace: nein
+    # QA-Gesamtstatus: ✅ BESTANDEN
+    # CI-Gate: ✅ GRÜN
+    | Browser firefox | gültig, Exitcode 0: alle Tests erwartungsgemäß · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+
+=== Zusammenfassung ===
+| Fall | Veränderung | erwartet | qa-summary | ci-gate | Stacktrace | Erwartung erfüllt |
+|---|---|---|---|---|---|---|
+| K-00 | unveränderter Kontrollbericht | annehmen | 0 | 0 | nein | ja |
+| R-01 | config.projects[firefox].id fehlt | ablehnen | 0 | 0 | nein | NEIN |
+| R-02 | config.projects[firefox].outputDir fehlt | ablehnen | 0 | 0 | nein | NEIN |
+| R-03 | config.projects[firefox].repeatEach fehlt | ablehnen | 0 | 0 | nein | NEIN |
+| R-04 | config.projects[firefox].metadata fehlt | ablehnen | 0 | 0 | nein | NEIN |
+| R-05 | config.projects[firefox].testDir fehlt | ablehnen | 0 | 0 | nein | NEIN |
+| R-06 | config.projects[firefox].testIgnore fehlt | ablehnen | 0 | 0 | nein | NEIN |
+| R-07 | config.projects[firefox].testMatch fehlt | ablehnen | 0 | 0 | nein | NEIN |
+| R-08 | config.projects[firefox].timeout fehlt | ablehnen | 0 | 0 | nein | NEIN |
+| T-01 | config.projects[firefox].id = 5 | ablehnen | 1 | 1 | nein | ja |
+| T-02 | config.projects[firefox].id = null | ablehnen | 1 | 1 | nein | ja |
+| T-03 | config.projects[firefox].id = "webkit" | ablehnen | 1 | 1 | nein | ja |
+| T-04 | config.projects[firefox].outputDir = 5 | ablehnen | 1 | 1 | nein | ja |
+| T-05 | config.projects[firefox].outputDir = null | ablehnen | 1 | 1 | nein | ja |
+| T-06 | config.projects[firefox].outputDir = ["/x"] | ablehnen | 1 | 1 | nein | ja |
+| T-07 | config.projects[firefox].repeatEach = "1" | ablehnen | 1 | 1 | nein | ja |
+| T-08 | config.projects[firefox].repeatEach = -1 | ablehnen | 1 | 1 | nein | ja |
+| T-09 | config.projects[firefox].repeatEach = null | ablehnen | 1 | 1 | nein | ja |
+| T-10 | config.projects[firefox].metadata = [] | ablehnen | 1 | 1 | nein | ja |
+| T-11 | config.projects[firefox].metadata = null | ablehnen | 1 | 1 | nein | ja |
+| T-12 | config.projects[firefox].metadata = "x" | ablehnen | 1 | 1 | nein | ja |
+| T-13 | config.projects[firefox].testDir = 5 | ablehnen | 1 | 1 | nein | ja |
+| T-14 | config.projects[firefox].testDir = {} | ablehnen | 1 | 1 | nein | ja |
+| T-15 | config.projects[firefox].testIgnore = "**/x" | ablehnen | 1 | 1 | nein | ja |
+| T-16 | config.projects[firefox].testIgnore = [1] | ablehnen | 1 | 1 | nein | ja |
+| T-17 | config.projects[firefox].testIgnore = [{}] | ablehnen | 1 | 1 | nein | ja |
+| T-18 | config.projects[firefox].testIgnore = null | ablehnen | 1 | 1 | nein | ja |
+| T-19 | config.projects[firefox].testMatch = "**/*.spec.mjs" | ablehnen | 1 | 1 | nein | ja |
+| T-20 | config.projects[firefox].testMatch = [null] | ablehnen | 1 | 1 | nein | ja |
+| T-21 | config.projects[firefox].testMatch = {} | ablehnen | 1 | 1 | nein | ja |
+| T-22 | config.projects[firefox].timeout = "30000" | ablehnen | 1 | 1 | nein | ja |
+| T-23 | config.projects[firefox].timeout = -1 | ablehnen | 1 | 1 | nein | ja |
+| T-24 | config.projects[firefox].timeout = null | ablehnen | 1 | 1 | nein | ja |
+| T-25 | config.projects[firefox].repeatEach = 0 | ablehnen | 1 | 1 | nein | ja |
+| T-26 | config.projects[firefox].repeatEach = 0.5 | ablehnen | 1 | 1 | nein | ja |
+| T-27 | config.projects[firefox].repeatEach = 2 | annehmen | 0 | 0 | nein | ja |
+| T-28 | config.projects[firefox].timeout = 0 | annehmen | 0 | 0 | nein | ja |
+| T-29 | config.projects[firefox].metadata = {"fiktiv":{"verschachtelt":[1,"a"]}} | annehmen | 0 | 0 | nein | ja |
+| T-30 | config.projects[firefox].testIgnore = ["/fiktiv-regex/i","**/node_modules/**"] | annehmen | 0 | 0 | nein | ja |
+| T-31 | config.projects[firefox].testMatch = [] | annehmen | 0 | 0 | nein | ja |
+| T-32 | config.projects[firefox].outputDir = "" | annehmen | 0 | 0 | nein | ja |
+
+Erfüllt: 33/41 · nicht erfüllt: R-01, R-02, R-03, R-04, R-05, R-06, R-07, R-08

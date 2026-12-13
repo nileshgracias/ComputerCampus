@@ -1,15 +1,23 @@
 // Strukturelle und semantische Validierung von Playwright-JSON-Berichten (QS-WO003-005, nachgebessert QS-INT-003/D-047,
-// QS-NP-B02/D-048/D-049).
+// QS-NP-B02/D-048/D-049, Restbefund config.projects[] QS-NP-B02/D-051/D-052).
 // Formatgrundlage (Klarstellung D-049): Playwright-Version laut qa/package-lock.json = PLAYWRIGHT_VERSION (1.63.0);
 // offizielle Typdefinitionen node_modules/playwright/types/testReporter.d.ts (JSONReport, JSONReportSuite,
 // JSONReportSpec, JSONReportTest, JSONReportError, JSONReportTestResult, JSONReportTestStep, JSONReportSTDIOEntry,
 // TestError) und test.d.ts (Location, TestAnnotation, TestStatus); abgeglichen mit realen CI-Berichten aller drei Browser.
 //   Pflicht laut Typdefinition (fehlend oder falscher Typ → Bericht ungültig):
 //     JSONReport {config, suites, errors: TestError[], stats{startTime, duration, expected, unexpected, flaky, skipped}};
-//     config.version (FullConfig.version); config.projects[] {name, retries} (für die Auswertung erforderlich);
-//       Bewusste Grenze: Die laut Typdefinition ebenfalls vorhandenen Konfigurationsangaben der Projekte (outputDir,
-//       repeatEach, metadata, id, testDir, testIgnore, testMatch, timeout) beeinflussen die Auswertung nicht; sie werden
-//       typgeprüft, wenn vorhanden (id muss dem Namen entsprechen), ihr Fehlen allein führt nicht zur Ablehnung.
+//     config.version (FullConfig.version); config.projects[] mit allen zehn Feldern laut Typdefinition (QS-NP-B02,
+//       NK-01 gemäß D-051/D-052): outputDir: string, repeatEach: number, retries: number, metadata: Metadata
+//       ({[key: string]: any}), id: string, name: string, testDir: string, testIgnore: string[], testMatch: string[],
+//       timeout: number. Fehlt eines, ist der Bericht ungültig. Zulässige Varianten und begründete Einschränkungen:
+//       - name: nicht leerer Text; id: Text, gleich name (Playwright 1.63 vergibt id = name, bei doppelten Namen name+Zahl;
+//         doppelte Projektnamen wären für die Browserzuordnung mehrdeutig und werden dadurch abgelehnt);
+//       - retries: gleich der verbindlichen Wiederholungszahl (0);
+//       - repeatEach: Ganzzahl ≥ 1 (Playwright akzeptiert jede Zahl ≥ 0; 0 oder Bruchteile haben für die verbindliche
+//         Ausführung jeder Pflichtprüfung keine definierte Bedeutung – begründete Einschränkung, unverändert seit D-047);
+//       - timeout: Zahl ≥ 0 (0 = ohne Zeitlimit); metadata: Objekt (kein Array, nicht null), beliebiger Inhalt;
+//       - outputDir/testDir: Text (auch leer zulässig); testIgnore/testMatch: Liste von Texten (auch leer; Muster und
+//         serialisierte reguläre Ausdrücke wie "/x/i", vgl. serializePatterns im JSON-Reporter).
 //       Übrige config-Felder (FullConfig) werden nicht ausgewertet;
 //     JSONReportSuite {title, file, column, line, specs}, optional suites;
 //     JSONReportSpec {tags: string[], title, ok, tests, id, file, line, column};
@@ -35,6 +43,8 @@
 //   - spec.ok = kein Test "unexpected". Projekt-ID = Projektname.
 //   - Bekannte Annotationen: "info" (Text), "a11y-capture" (JSON {browser = Projekt, state, findings[]}).
 export const PLAYWRIGHT_VERSION = '1.63.0';
+/** Felder von JSONReport.config.projects[] laut testReporter.d.ts (Playwright 1.63.0). */
+export const PROJECT_FIELDS = Object.freeze(['outputDir', 'repeatEach', 'retries', 'metadata', 'id', 'name', 'testDir', 'testIgnore', 'testMatch', 'timeout']);
 export const RESULT_STATUSES = new Set(['passed', 'failed', 'timedOut', 'skipped', 'interrupted']);
 export const TEST_STATUSES = new Set(['expected', 'unexpected', 'flaky', 'skipped']);
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -133,9 +143,10 @@ export function validateReport(j, label, { expectedRetries = 0 } = {}) {
     else for (const [i, p] of j.config.projects.entries()) {
       if (!isObj(p) || !isStr(p.name) || !p.name) { E(`config.projects[${i}] ohne name`); continue; }
       if (p.retries !== expectedRetries) E(`Projekt ${p.name}: retries=${safe(p.retries)} (erwartet ${expectedRetries})`);
-      // Konfigurationsangaben ohne Einfluss auf die Auswertung: Typprüfung, wenn vorhanden (siehe Kopfkommentar)
+      // QS-NP-B02 / NK-01 (D-051/D-052): alle zehn Felder laut Typdefinition JSONReport.config.projects[] sind Pflicht.
+      for (const k of PROJECT_FIELDS) if (!(k in p)) E(`Projekt ${p.name}: Pflichtfeld ${k} fehlt`);
       for (const k of ['outputDir', 'id', 'testDir']) if (k in p && !isStr(p[k])) E(`Projekt ${p.name}: ${k} ist kein Text`);
-      if ('id' in p && p.id !== p.name) E(`Projekt ${p.name}: id ${safe(p.id)} ≠ name`);
+      if ('id' in p && isStr(p.id) && p.id !== p.name) E(`Projekt ${p.name}: id ${safe(p.id)} ≠ name`);
       if ('repeatEach' in p && (!isInt(p.repeatEach) || p.repeatEach < 1)) E(`Projekt ${p.name}: repeatEach ist keine positive Ganzzahl`);
       if ('timeout' in p && !isNonNegNum(p.timeout)) E(`Projekt ${p.name}: timeout ist keine nichtnegative Zahl`);
       if ('metadata' in p && !isObj(p.metadata)) E(`Projekt ${p.name}: metadata ist kein Objekt`);

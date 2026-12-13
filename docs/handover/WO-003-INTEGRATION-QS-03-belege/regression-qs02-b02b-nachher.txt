@@ -1,0 +1,64 @@
+--- B02-T01 (stdout: [null])
+validateReport.errors: ["results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt","results-chromium.json: Projekt chromium: Pflichtfeld repeatEach fehlt","results-chromium.json: Projekt chromium: Pflichtfeld metadata fehlt"]
+$ node tools/qa-summary.mjs <3 Berichte> → Exit 1
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+Lauf: **verbindlicher Freigabelauf** (chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json, results-firefox.json, results-webkit.json
+- Bericht abgelehnt (9 Strukturfehler): results-chromium.json
+-   results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt
+-   results-chromium.json: Projekt chromium: Pflichtfeld repeatEach fehlt
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser chromium | ungültig (Ausführungs-/Nachweisfehler) |
+| Browser firefox | ungültig (Ausführungs-/Nachweisfehler) |
+| Browser webkit | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser chromium: Bericht ungültig (9 Befunde, z. B. results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt)
+- Browser firefox: Bericht ungültig (8 Befunde, z. B. results-firefox.json: Projekt firefox: Pflichtfeld outputDir fehlt)
+--- B02-T02 (attachments: [{name:5, contentType:null, path:{}}])
+validateReport.errors: ["results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt","results-chromium.json: Projekt chromium: Pflichtfeld repeatEach fehlt","results-chromium.json: Projekt chromium: Pflichtfeld metadata fehlt"]
+$ node tools/qa-summary.mjs <3 Berichte> → Exit 1
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+Lauf: **verbindlicher Freigabelauf** (chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json, results-firefox.json, results-webkit.json
+- Bericht abgelehnt (11 Strukturfehler): results-chromium.json
+-   results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt
+-   results-chromium.json: Projekt chromium: Pflichtfeld repeatEach fehlt
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser chromium | ungültig (Ausführungs-/Nachweisfehler) |
+| Browser firefox | ungültig (Ausführungs-/Nachweisfehler) |
+| Browser webkit | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser chromium: Bericht ungültig (11 Befunde, z. B. results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt)
+- Browser firefox: Bericht ungültig (8 Befunde, z. B. results-firefox.json: Projekt firefox: Pflichtfeld outputDir fehlt)
+--- B02-T04 (unverändert gültig)
+validateReport.errors: ["results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt","results-chromium.json: Projekt chromium: Pflichtfeld repeatEach fehlt","results-chromium.json: Projekt chromium: Pflichtfeld metadata fehlt"]
+$ node tools/qa-summary.mjs <3 Berichte> → Exit 1
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+Lauf: **verbindlicher Freigabelauf** (chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json, results-firefox.json, results-webkit.json
+- Bericht abgelehnt (8 Strukturfehler): results-chromium.json
+-   results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt
+-   results-chromium.json: Projekt chromium: Pflichtfeld repeatEach fehlt
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser chromium | ungültig (Ausführungs-/Nachweisfehler) |
+| Browser firefox | ungültig (Ausführungs-/Nachweisfehler) |
+| Browser webkit | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser chromium: Bericht ungültig (8 Befunde, z. B. results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt)
+- Browser firefox: Bericht ungültig (8 Befunde, z. B. results-firefox.json: Projekt firefox: Pflichtfeld outputDir fehlt)
+--- Kontrolle (stdout fehlt (vom Validator erkannt))
+validateReport.errors: ["results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt","results-chromium.json: Projekt chromium: Pflichtfeld repeatEach fehlt","results-chromium.json: Projekt chromium: Pflichtfeld metadata fehlt"]
+$ node tools/qa-summary.mjs <3 Berichte> → Exit 1
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+Lauf: **verbindlicher Freigabelauf** (chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json, results-firefox.json, results-webkit.json
+- Bericht abgelehnt (9 Strukturfehler): results-chromium.json
+-   results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt
+-   results-chromium.json: Projekt chromium: Pflichtfeld repeatEach fehlt
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser chromium | ungültig (Ausführungs-/Nachweisfehler) |
+| Browser firefox | ungültig (Ausführungs-/Nachweisfehler) |
+| Browser webkit | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser chromium: Bericht ungültig (9 Befunde, z. B. results-chromium.json: Projekt chromium: Pflichtfeld outputDir fehlt)
+- Browser firefox: Bericht ungültig (8 Befunde, z. B. results-firefox.json: Projekt firefox: Pflichtfeld outputDir fehlt)

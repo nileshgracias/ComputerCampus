@@ -114,6 +114,10 @@ run('B03 Toleranz nicht durch den Bericht erweiterbar (Angabe im Bericht wird ig
 run('B02 stdout enthält null (Prüfsumme passt) → rot', 1, { reportOpts: { firefox: { mutate: (rep) => { r0(rep).stdout = [null]; } } }, msg: 'Browser firefox: Bericht ungültig' });
 run('B02 Ungültiger Anhang (Prüfsumme passt) → rot', 1, { reportOpts: { firefox: { mutate: (rep) => { r0(rep).attachments = [{ name: 5, contentType: null, path: {} }]; } } }, msg: 'Anhang-name fehlt oder ist kein Text' });
 run('B02 Ungültige errorLocation (Prüfsumme passt) → rot', 1, { reportOpts: { firefox: { mutate: (rep) => { r0(rep).errorLocation = { file: 5, line: 'zwölf', column: null }; } } }, msg: 'errorLocation: Location.file' });
+// --- QS-NP-B02 Restbefund (D-051/D-052): fehlende Pflichtfelder in config.projects[] (Prüfsumme neu berechnet) → rot
+for (const f of ['id', 'outputDir', 'repeatEach', 'metadata', 'testDir', 'testIgnore', 'testMatch', 'timeout'])
+  run(`B02-NK05 config.projects[].${f} fehlt (Prüfsumme passt, alle Tests bestanden) → rot`, 1, { reportOpts: { firefox: { failed: false, mutate: (rep) => { delete rep.config.projects[0][f]; } } }, msg: `Pflichtfeld ${f} fehlt` });
+run('B02-NK05 Positive Kontrolle: vollständige Berichte, alle Tests bestanden → grün', 0, { reportOpts: { chromium: { failed: false }, firefox: { failed: false }, webkit: { failed: false } }, msg: 'Browser firefox | gültig, Exitcode 0' });
 run('NEEDS_JSON fehlt', 2, { needs: 'FEHLT', msg: 'Umgebung unvollständig' });
 run('NEEDS_JSON beschädigt', 2, { needs: '{"selftest":', msg: 'nicht lesbar' });
 run('EXPECTED_SHA fehlt', 2, { env: { EXPECTED_SHA: undefined }, msg: 'EXPECTED_SHA' });

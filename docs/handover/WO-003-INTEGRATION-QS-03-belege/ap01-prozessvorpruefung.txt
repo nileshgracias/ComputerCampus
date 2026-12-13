@@ -1,0 +1,18 @@
+Zeit: 2026-12-13T20:05:46Z
+Remote: https://github.com/nileshgracias/computercampus
+Toplevel: /home/claude/wt-int
+Branch: integration/wo-002-wo-003
+HEAD: 3aa2cf01e1de53c94e71818b7efeaf6d720698dd
+3aa2cf01e1de53c94e71818b7efeaf6d720698dd	refs/heads/integration/wo-002-wo-003
+e3736f2bf12e4221e8ed21892d96af5c13a57579	refs/heads/main
+Status (inkl. unversioniert):
+Stash: 0
+main-Dokumente gelesen: e3736f2bf12e4221e8ed21892d96af5c13a57579
+d506281 Vorfahre von main
+node_modules/@playwright/test 1.63.0 sha512-oxMK4vllB9RK5NQ2l1pq1IfOf2AvnEuj/vYGDj0H2nMtmtZpKtCwt/l00GEO6xjGfpBNAvjovvYdCm50dRQkpQ==
+node_modules/playwright 1.63.0 sha512-+7ziBLidS4NaNCdt57SUDT+wYmmd5fmiQejUic/kb+YsYSCPyOOE9sebzMjNmQrsnNpDJqd4WHvV/8lfKfUDUg==
+node_modules/playwright-core 1.63.0 sha512-rYCsBF/M5HjUch52bbtVONEFjv6Xu8sm8h72dNlR5bzIE1fvC/bxgspzkjSfU+MweEMmPM8KJebG6nnyxo5mCg==
+  "version": "1.63.0",
+0304f69294f8221b82ec6b4c75511dd6d824f04b1a0999409c79931cd33219e3  qa/node_modules/playwright/types/testReporter.d.ts
+0c45393d79498d440f99e8eb10d93609742f073dfc631feab5ab0f1a6b21c056  qa/node_modules/playwright/types/test.d.ts
+v22.23.5

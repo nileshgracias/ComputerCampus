@@ -1,0 +1,15 @@
+[PASS]  1 1 Unveränderter Altbestand → keine neuen Befunde (bestanden) – {"added":[],"fixed":[],"unchanged":["color-contrast|serious|#keyboard-link","color-contrast|serious|.locked:nth-child(2) > p","label|critical|#name-input"]}
+[PASS]  2 2 Reduzierter Altbestand ohne neue Verstöße → bestanden, behobene nur als Hinweis – behoben: color-contrast|serious|#keyboard-link ; label|critical|#name-input
+[PASS]  3 3 Zusätzlicher schwerwiegender Verstoß → rot – neu: link-name|serious|footer > a
+[PASS]  4 4 Neuer Verstoß bei unveränderter Gesamtanzahl (anderer behoben) → rot – Anzahl 3→3, neu link-name|serious|footer > a, behoben label|critical|#name-input
+[PASS]  5 6a Veränderter Schweregrad bei gleicher Anzahl → neuer Befund (rot) – neu: color-contrast|critical|.locked:nth-child(2) > p
+[PASS]  6 6b Veränderte Regel bei gleicher Anzahl → neuer Befund (rot) – neu: link-in-text-block|serious|.locked:nth-child(2) > p
+[PASS]  7 6c Verschobene Zuordnung (Browser/Zustand) bei gleicher Anzahl → neue Kennung erkannt – neu: firefox|start:/games/|color-contrast|serious|.locked:nth-child(2) > p
+[PASS]  8 Gültige Referenz wird geladen
+[PASS]  9 5a Fehlende Referenz → Fehler (rot) – Altbestandsreferenz fehlt
+[PASS] 10 5b Beschädigte Referenz (Prüfsumme passt) → Fehler (rot) – Altbestandsreferenz beschädigt: Unterminated string in JSON at position 19 (line 1 column 20)
+[PASS] 11 5c Unautorisiert erweiterte Referenz (Prüfsumme weicht ab) → Fehler (rot) – Altbestandsreferenz verändert oder nicht freigegeben: SHA-256 6a17a01dcfef9a8c0de76cd918e1e2b68620b5508081aafeb820e82b92df591e ≠ c03c54c2216d39ca152321a9d0d8a32b2bf7ca8b3c368eabb260f259ef3fba9b
+[PASS] 12 5d Unvollständige Referenz (Zustand fehlt) → Fehler (rot) – Altbestandsreferenz ungültig: entries.webkit["challenge:maus:drag"] fehlt
+[PASS] 13 Ungültige Befundkennung wird erkannt – ungültiger Befund in chromium/start:/: "nur-text"
+[PASS] 14 Unbekanntes Browserprojekt in der Referenz wird erkannt – unbekanntes Browserprojekt edge
+SELBSTTEST BARRIEREFREIHEIT BESTANDEN (14 Fälle)

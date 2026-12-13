@@ -197,11 +197,30 @@ t('B02 Pflichtfeld test.projectId fehlt', 1, { msg: 'projectId undefined ≠ pro
 t('B02 Pflichtfeld test.timeout fehlt', 1, { msg: 'timeout fehlt oder ist ungültig', reports: mut('firefox', (r) => { delete ft(r).timeout; }) });
 t('B02 Pflichtfeld result.parallelIndex fehlt', 1, { msg: 'parallelIndex fehlt oder ist ungültig', reports: mut('firefox', (r) => { delete fr(r).parallelIndex; }) });
 t('B02 config.projects[].outputDir mit falschem Typ', 1, { msg: 'Projekt firefox: outputDir ist kein Text', reports: mut('firefox', (r) => { r.config.projects[0].outputDir = 5; }) });
-t('B02 Positiv: Konfigurationsangaben der Projekte ohne Auswertungseinfluss dürfen fehlen (nur name/retries erforderlich)', 0, { reports: mut('firefox', (r) => { r.config.projects[0] = { name: 'firefox', retries: 0 }; }) });
+t('B02 config.projects[] nur mit name/retries (Restbefund D-051) → abgelehnt', 1, { msg: 'Projekt firefox: Pflichtfeld outputDir fehlt', reports: mut('firefox', (r) => { r.config.projects[0] = { name: 'firefox', retries: 0 }; }) });
 t('B02 config.projects[].id ≠ name', 1, { msg: 'Projekt firefox: id "webkit" ≠ name', reports: mut('firefox', (r) => { r.config.projects[0].id = 'webkit'; }) });
 t('B02 config.projects[].testMatch keine Textliste', 1, { msg: 'Projekt firefox: testMatch ist keine Textliste', reports: mut('firefox', (r) => { r.config.projects[0].testMatch = [{}]; }) });
 t('B02 config.projects[].repeatEach 0', 1, { msg: 'Projekt firefox: repeatEach ist keine positive Ganzzahl', reports: mut('firefox', (r) => { r.config.projects[0].repeatEach = 0; }) });
-t('B02 Positiv: zusätzliche, nicht typisierte Felder werden nicht pauschal abgelehnt', 0, { reports: mut('firefox', (r) => { fr(r).fiktivesZusatzfeld = { a: 1 }; r.config.fiktiv = true; ft(r).zusatz = 'x'; }) });
+
+// --- QS-NP-B02 Restbefund (D-051/D-052, NK-01–NK-05): Pflichtfelder von config.projects[] laut Typdefinition 1.63.0
+const PF = ['id', 'outputDir', 'repeatEach', 'metadata', 'testDir', 'testIgnore', 'testMatch', 'timeout'];
+for (const f of PF) t(`B02-NK02 config.projects[].${f} fehlt`, 1, { msg: `Projekt firefox: Pflichtfeld ${f} fehlt`, reports: mut('firefox', (r) => { delete r.config.projects[0][f]; }) });
+t('B02-NK02 config.projects[].retries fehlt', 1, { msg: 'Projekt firefox: Pflichtfeld retries fehlt', reports: mut('firefox', (r) => { delete r.config.projects[0].retries; }) });
+const PT = [
+  ['id', 5, 'id ist kein Text'], ['id', null, 'id ist kein Text'],
+  ['outputDir', null, 'outputDir ist kein Text'], ['outputDir', ['/x'], 'outputDir ist kein Text'],
+  ['testDir', 5, 'testDir ist kein Text'], ['testDir', {}, 'testDir ist kein Text'],
+  ['repeatEach', '1', 'repeatEach ist keine positive Ganzzahl'], ['repeatEach', -1, 'repeatEach ist keine positive Ganzzahl'], ['repeatEach', 0.5, 'repeatEach ist keine positive Ganzzahl'], ['repeatEach', null, 'repeatEach ist keine positive Ganzzahl'],
+  ['metadata', [], 'metadata ist kein Objekt'], ['metadata', null, 'metadata ist kein Objekt'], ['metadata', 'x', 'metadata ist kein Objekt'],
+  ['testIgnore', '**/x', 'testIgnore ist keine Textliste'], ['testIgnore', [1], 'testIgnore ist keine Textliste'], ['testIgnore', null, 'testIgnore ist keine Textliste'],
+  ['testMatch', '**/*.spec.mjs', 'testMatch ist keine Textliste'], ['testMatch', [null], 'testMatch ist keine Textliste'], ['testMatch', {}, 'testMatch ist keine Textliste'],
+  ['timeout', '30000', 'timeout ist keine nichtnegative Zahl'], ['timeout', -1, 'timeout ist keine nichtnegative Zahl'], ['timeout', null, 'timeout ist keine nichtnegative Zahl'],
+];
+for (const [f, v, m] of PT) t(`B02-NK03 config.projects[].${f} = ${JSON.stringify(v)}`, 1, { msg: `Projekt firefox: ${m}`, reports: mut('firefox', (r) => { r.config.projects[0][f] = v; }) });
+const PV = [['repeatEach', 2], ['timeout', 0], ['metadata', { fiktiv: { verschachtelt: [1, 'a'] } }], ['testIgnore', ['/fiktiv-regex/i', '**/node_modules/**']], ['testMatch', []], ['outputDir', ''], ['testDir', '']];
+for (const [f, v] of PV) t(`B02-NK03 Positiv: gültige Variante config.projects[].${f} = ${JSON.stringify(v)}`, 0, { reports: mut('firefox', (r) => { r.config.projects[0][f] = v; }) });
+t('B02-NK04 Positiv: config.projects[] mit allen drei Projekten (wie reale Berichte)', 0, { reports: mut('firefox', (r) => { r.config.projects = ['chromium', 'firefox', 'webkit'].map((n) => ({ ...r.config.projects[0], id: n, name: n })); }) });
+t('B02-NK04 Fremdes Projekt in config.projects[] unvollständig → abgelehnt', 1, { msg: 'Projekt webkit: Pflichtfeld metadata fehlt', reports: mut('firefox', (r) => { const w = { ...r.config.projects[0], id: 'webkit', name: 'webkit' }; delete w.metadata; r.config.projects.push(w); }) });t('B02 Positiv: zusätzliche, nicht typisierte Felder werden nicht pauschal abgelehnt', 0, { reports: mut('firefox', (r) => { fr(r).fiktivesZusatzfeld = { a: 1 }; r.config.fiktiv = true; ft(r).zusatz = 'x'; }) });
 // --- Verbindliche Browsermatrix (Befund Kim)
 t('QA_REQUIRED_PROJECTS=chromium wird abgelehnt (früher falsch-grün)', 2, { msg: 'QA_REQUIRED_PROJECTS wird nicht mehr unterstützt', reports: { 'results-chromium.json': report('chromium', fullEntries('chromium')) }, env: { QA_REQUIRED_PROJECTS: 'chromium' } });
 t('QA_REQUIRED_PROJECTS="," wird abgelehnt (früher grün trotz Fehler)', 2, { reports: all({ 'F-01 Funktion|chromium': ['F-01 Funktion', 'failed'] }), env: { QA_REQUIRED_PROJECTS: ',' } });
