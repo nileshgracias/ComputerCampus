@@ -4,9 +4,13 @@
 // Aufruf:
 //   node tools/qa-summary.mjs <reports/results-chromium.json> <…firefox.json> <…webkit.json>    verbindlicher Freigabelauf
 //   node tools/qa-summary.mjs --partial=chromium reports/results-chromium.json                 lokale Teilprüfung
+//   node tools/qa-summary.mjs --stability-repeat-each=<N> <…chromium.json> <…firefox.json> <…webkit.json>
+//                                                         Stabilitätslauf (QS-04, K-01): ausdrücklich aktiviert, N > 1
+//                                                         als positive Ganzzahl vorgegeben (nie aus dem Bericht)
 //
 // Exit-Codes: 0 = Freigabelauf BESTANDEN · 1 = NICHT BESTANDEN · 2 = Aufruf-/Konfigurationsfehler
 //             3 = Teilprüfung ohne Befund (ausdrücklich KEIN Freigabelauf; Exit ≠ 0, damit kein Gate sie als grün wertet)
+//             4 = Stabilitätslauf ohne Befund (ausdrücklich KEIN regulärer Pflichtlauf und KEIN Freigabelauf)
 //
 // Regeln (Auszug):
 //  - Verbindliche Browsermatrix fest im Code: chromium, firefox, webkit. Die frühere Umgebungsvariable
@@ -16,11 +20,15 @@
 //  - Ergebnisse werden nie überschrieben: doppelte Schlüssel (Projekt + Titel) → Fehler, abweichende Status → „widersprüchlich“.
 //  - F/B/R/L sind Pflicht; nur „passed“ erfüllt. Nicht ausgeführt, übersprungen, Zeitüberschreitung, flaky,
 //    test.fail(), nicht registrierte Tests, unbekannte Projekte → NICHT BESTANDEN. I beeinflusst den Status nie.
+//  - QS-04 (D-054/D-055): Berichtsbefunde nach Ebenen [Format] / [Projektregel] / [Ausführung] (report-lib.mjs).
+//    Geplante Wiederholungen eines Testfalls werden zu EINER Pflichtprüfung gebündelt (RE-06): bestanden nur, wenn
+//    alle erwarteten Wiederholungen bestanden; gemischte, übersprungene (K-03), fehlende, zusätzliche oder doppelte
+//    Ausführungen → nicht bestanden. Regulärer Pflichtlauf erwartet repeatEach = 1. Flaky → nicht bestanden (K-02).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BINDING_PROJECTS, MANDATORY, CATEGORIES as CAT, catOf, validateManifest } from './manifest-lib.mjs';
-import { validateReport } from './report-lib.mjs';
+import { validateReport, groupStatus, LEVELS, REGULAR_REPEAT_EACH } from './report-lib.mjs';
 
 // Kontrollierte Fehlerbehandlung (QS-INT-003): Jeder unerwartete Fehler endet mit Meldung und Exit 2, nie mit Exit 0
 // und nie mit einem unkommentierten Stacktrace.
@@ -46,9 +54,16 @@ if (process.env.QA_REQUIRED_PROJECTS !== undefined) {
   configErrors.push('QA_REQUIRED_PROJECTS wird nicht mehr unterstützt (verkürzte Matrix könnte falsch-grün werden). Für lokale Teilprüfungen --partial=<projekte> verwenden.');
 }
 let partial = null;
+let stability = null; // erwarteter repeatEach-Wert eines ausdrücklich aktivierten Stabilitätslaufs (K-01)
+const STAB = '--stability-repeat-each=';
 const files = [];
 for (const a of process.argv.slice(2)) {
-  if (a.startsWith('--partial=')) {
+  if (a.startsWith(STAB)) {
+    if (stability !== null) configErrors.push(`${STAB.slice(0, -1)} mehrfach angegeben`);
+    const v = a.slice(STAB.length);
+    if (!/^[0-9]+$/.test(v) || Number(v) < 2 || !Number.isSafeInteger(Number(v))) { configErrors.push(`${STAB.slice(0, -1)}: "${v}" ist keine positive Ganzzahl größer als 1 (Stabilitätslauf erfordert einen vorgegebenen Wert > 1)`); stability = -1; }
+    else stability = Number(v);
+  } else if (a.startsWith('--partial=')) {
     if (partial) configErrors.push('--partial mehrfach angegeben');
     partial = a.slice('--partial='.length).split(',').map((s) => s.trim());
   } else if (a.startsWith('--')) configErrors.push(`Unbekannte Option ${a}`);
@@ -62,6 +77,7 @@ if (partial) {
   if (partial.length && !bad.length && partial.length === BINDING_PROJECTS.length) warnings.push('--partial mit allen drei Projekten: wird dennoch nur als Teilprüfung gewertet. Für den Freigabelauf --partial weglassen.');
 }
 const required = partial && !configErrors.length ? [...partial] : [...BINDING_PROJECTS];
+const expectedRepeatEach = stability && stability > 1 ? stability : REGULAR_REPEAT_EACH;
 if (files.length === 0) configErrors.push('Keine Berichtsdatei angegeben');
 
 // ---- Manifest ------------------------------------------------------------------------------------------------------
@@ -104,9 +120,12 @@ for (const f of files) {
   if (!fm) { problems.push(`Unzulässiger Dateiname (erwartet results-<projekt>.json): ${label}`); continue; }
   const fileProject = fm[1];
   // Vollständige Struktur- und Semantikprüfung (report-lib.mjs); fehlerhafte Berichte werden abgelehnt.
-  const v = validateReport(j, label);
+  const v = validateReport(j, label, { expectedRepeatEach });
+  // K-02: flaky gesondert kennzeichnen (gilt als nicht bestanden; Retries zählen nicht als geplante Wiederholungen)
+  for (const f of v.flaky) problems.push(`Flaky (nicht bestanden, K-02): "${f.title}" [${f.project}] – ${f.results} Ergebnisse durch Wiederholungsversuche in ${label}`);
   if (v.errors.length) {
-    problems.push(`Bericht abgelehnt (${v.errors.length} Strukturfehler): ${label}`);
+    const byLevel = Object.values(LEVELS).map((l) => `${l} ${v.issues.filter((i) => i.level === l).length}`).join(' · ');
+    problems.push(`Bericht abgelehnt (${v.errors.length} Strukturfehler; ${byLevel}): ${label}`);
     for (const e of v.errors.slice(0, 20)) problems.push(`  ${e}`);
     if (v.errors.length > 20) problems.push(`  … ${v.errors.length - 20} weitere`);
     continue;
@@ -114,10 +133,13 @@ for (const f of files) {
   if (!filesPerProject.has(fileProject)) filesPerProject.set(fileProject, []);
   filesPerProject.get(fileProject).push(label);
   for (const e of j.errors || []) problems.push(`Globaler Fehler im Bericht ${label}: ${txt(e?.message || e?.stack).replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0]}`);
-  for (const { project, title, test: t } of v.tests) {
+  for (const g of v.groups) {
+    const { project, title } = g;
     if (project !== fileProject) problems.push(`Zusammenführungsfehler: ${label} enthält Ergebnis für Projekt "${project}" ("${title}")`);
     if (!BINDING_PROJECTS.includes(project)) unknownProjects.add(project);
-    const { status, last } = statusOf(t);
+    const { status, run } = groupStatus(g, statusOf, expectedRepeatEach);
+    const t = g.runs.find((r) => r.index === run.index)?.test || g.runs[0].test;
+    const last = run.last;
     const key = `${project}\u241f${title}`;
     const entry = { project, title, status, file: label,
       error: txt(last?.error?.message || last?.errors?.[0]?.message).replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0],
@@ -177,11 +199,15 @@ const realProblems = [...new Set(problems.filter(Boolean))];
 // ---- Ausgabe -------------------------------------------------------------------------------------------------------
 let headline, code;
 if (partial) { headline = failed ? '❌ TEILPRÜFUNG NICHT BESTANDEN' : '⚠️ TEILPRÜFUNG OHNE BEFUND – KEIN FREIGABELAUF'; code = failed ? 1 : 3; }
+else if (stability) { headline = failed ? '❌ STABILITÄTSLAUF NICHT BESTANDEN' : '⚠️ STABILITÄTSLAUF OHNE BEFUND – KEIN REGULÄRER PFLICHTLAUF, KEIN FREIGABELAUF'; code = failed ? 1 : 4; }
 else { headline = failed ? '❌ NICHT BESTANDEN' : '✅ BESTANDEN'; code = failed ? 1 : 0; }
 const lines = [`# QA-Gesamtstatus: ${headline}`, ''];
 lines.push(partial
   ? `Lauf: **Teilprüfung** (${required.join(', ')}) – zählt nicht als verbindlicher Freigabelauf (verbindlich: ${BINDING_PROJECTS.join(', ')}).`
-  : `Lauf: **verbindlicher Freigabelauf** (${BINDING_PROJECTS.join(', ')}).`);
+  : stability
+    ? `Lauf: **Stabilitätslauf** (${BINDING_PROJECTS.join(', ')}) – zählt nicht als regulärer Pflichtlauf und nicht als Freigabelauf.`
+    : `Lauf: **verbindlicher Freigabelauf** (${BINDING_PROJECTS.join(', ')}).`);
+if (stability) lines.push(`Stabilitätslauf: **ausdrücklich aktiviert**, erwartet repeatEach = ${stability} je Testfall (vorgegeben, nicht aus dem Bericht). Wiederholungen werden je Testfall zu einer Pflichtprüfung gebündelt; der Lauf ersetzt keinen regulären Pflichtlauf.`);
 lines.push(`Berichtsdateien: ${files.map((f) => path.basename(f)).join(', ')}`, '');
 lines.push('| Kategorie | bestanden | rot / nicht ausgeführt | davon nicht ausgeführt |', '|---|---|---|---|');
 for (const c of ['F', 'B', 'R', 'L', 'I']) {

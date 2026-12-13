@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+// QS-04 (K-05): Fixtures tragen echte Playwright-1.63.0-Test-IDs (spec.id), damit jede Ausführung identifizierbar ist.
+import { playwrightTestId } from './report-lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-selftest-'));
@@ -30,7 +32,7 @@ function report(project, entries, { stats, errors = [], omit = [], retries = 0, 
     const results = (opts.results ? opts.results : status === 'nicht ausgeführt' ? [] : [status]).map((s, i) => mkResult(s, i));
     const t = { projectName: opts.project || project, projectId: opts.project || project, expectedStatus, timeout: 1000,
       annotations: expectedStatus === 'skipped' ? [{ type: 'skip', description: 'Fiktiv übersprungen' }] : [], results, status: opts.testStatus || derive(expectedStatus, results) };
-    return { title, ok: t.status !== 'unexpected', tags: [], tests: [t], id: `id-${title.slice(0, 8)}`, file: 'x.spec.mjs', line: 1, column: 1 };
+    return { title, ok: t.status !== 'unexpected', tags: [], tests: [t], id: playwrightTestId(t.projectId, 'x.spec.mjs', 'x.spec.mjs', [title]), file: 'x.spec.mjs', line: 1, column: 1 };
   });
   const st = { expected: 0, unexpected: 0, flaky: 0, skipped: 0 };
   for (const sp of specs) st[sp.tests[0].status]++;
@@ -86,7 +88,7 @@ t('Abgebrochen (interrupted)', 1, { reports: all({ 'F-01 Funktion|chromium': ['F
 t('Erst im Wiederholungsversuch bestanden (flaky)', 1, { reports: all({ 'F-01 Funktion|chromium': ['F-01 Funktion', 'passed', { results: ['failed', 'passed'] }] }) });
 t('test.fail()-Markierung', 1, { reports: all({ 'B-01 Bekannter Fehler|chromium': ['B-01 Bekannter Fehler', 'passed', { expected: 'failed' }] }) });
 // --- Doppelte und widersprüchliche Ergebnisse (Befund Kim)
-const extraSpec = (title, project, status) => ({ title: 'y.spec.mjs', file: 'y.spec.mjs', line: 0, column: 0, specs: [{ title, ok: status === 'passed', tags: [], id: 'id-extra', file: 'y.spec.mjs', line: 1, column: 1, tests: [{ projectName: project, projectId: project, timeout: 1000, expectedStatus: 'passed', annotations: [], status: status === 'passed' ? 'expected' : 'unexpected', results: [mkResult(status)] }] }] });
+const extraSpec = (title, project, status) => ({ title: 'y.spec.mjs', file: 'y.spec.mjs', line: 0, column: 0, specs: [{ title, ok: status === 'passed', tags: [], id: playwrightTestId(project, 'y.spec.mjs', 'y.spec.mjs', [title]), file: 'y.spec.mjs', line: 1, column: 1, tests: [{ projectName: project, projectId: project, timeout: 1000, expectedStatus: 'passed', annotations: [], status: status === 'passed' ? 'expected' : 'unexpected', results: [mkResult(status)] }] }] });
 { const r = all(); r['results-chromium.json'].suites.push(extraSpec('B-01 Bekannter Fehler', 'chromium', 'passed')); r['results-chromium.json'].stats.expected++;
   t('Doppeltes Ergebnis (gleicher Status) im selben Bericht', 1, { reports: r, msg: 'Doppeltes Ergebnis für "B-01' }); }
 { const r = all({ 'B-01 Bekannter Fehler|chromium': ['B-01 Bekannter Fehler', 'failed'] }); r['results-chromium.json'].suites.push(extraSpec('B-01 Bekannter Fehler', 'chromium', 'passed')); r['results-chromium.json'].stats.expected++;
@@ -206,18 +208,25 @@ t('B02 config.projects[].repeatEach 0', 1, { msg: 'Projekt firefox: repeatEach i
 const PF = ['id', 'outputDir', 'repeatEach', 'metadata', 'testDir', 'testIgnore', 'testMatch', 'timeout'];
 for (const f of PF) t(`B02-NK02 config.projects[].${f} fehlt`, 1, { msg: `Projekt firefox: Pflichtfeld ${f} fehlt`, reports: mut('firefox', (r) => { delete r.config.projects[0][f]; }) });
 t('B02-NK02 config.projects[].retries fehlt', 1, { msg: 'Projekt firefox: Pflichtfeld retries fehlt', reports: mut('firefox', (r) => { delete r.config.projects[0].retries; }) });
+// QS-04 (D-055, Ergänzung AP-07): Gruppe „22 ungültige Typen und Werte“ (vormals „22 falsche Typen“, Fälle 124–145).
+// Jeder Fall prüft zusätzlich die Ebene der Meldung (RE-07): [Format] = Typdefinition bzw. Laufzeitregel von
+// Playwright 1.63.0, [Projektregel] = formal zulässig, für verbindliche ComputerCampus-Prüfläufe unzulässig.
+const F_ = 'Format'; const P_ = 'Projektregel';
 const PT = [
-  ['id', 5, 'id ist kein Text'], ['id', null, 'id ist kein Text'],
-  ['outputDir', null, 'outputDir ist kein Text'], ['outputDir', ['/x'], 'outputDir ist kein Text'],
-  ['testDir', 5, 'testDir ist kein Text'], ['testDir', {}, 'testDir ist kein Text'],
-  ['repeatEach', '1', 'repeatEach ist keine positive Ganzzahl'], ['repeatEach', -1, 'repeatEach ist keine positive Ganzzahl'], ['repeatEach', 0.5, 'repeatEach ist keine positive Ganzzahl'], ['repeatEach', null, 'repeatEach ist keine positive Ganzzahl'],
-  ['metadata', [], 'metadata ist kein Objekt'], ['metadata', null, 'metadata ist kein Objekt'], ['metadata', 'x', 'metadata ist kein Objekt'],
-  ['testIgnore', '**/x', 'testIgnore ist keine Textliste'], ['testIgnore', [1], 'testIgnore ist keine Textliste'], ['testIgnore', null, 'testIgnore ist keine Textliste'],
-  ['testMatch', '**/*.spec.mjs', 'testMatch ist keine Textliste'], ['testMatch', [null], 'testMatch ist keine Textliste'], ['testMatch', {}, 'testMatch ist keine Textliste'],
-  ['timeout', '30000', 'timeout ist keine nichtnegative Zahl'], ['timeout', -1, 'timeout ist keine nichtnegative Zahl'], ['timeout', null, 'timeout ist keine nichtnegative Zahl'],
+  ['id', 5, 'id ist kein Text', F_], ['id', null, 'id ist kein Text', F_],
+  ['outputDir', null, 'outputDir ist kein Text', F_], ['outputDir', ['/x'], 'outputDir ist kein Text', F_],
+  ['testDir', 5, 'testDir ist kein Text', F_], ['testDir', {}, 'testDir ist kein Text', F_],
+  ['repeatEach', '1', 'repeatEach ist keine Zahl', F_], ['repeatEach', -1, 'repeatEach ist negativ', F_], ['repeatEach', 0.5, 'repeatEach ist keine positive Ganzzahl', P_], ['repeatEach', null, 'repeatEach ist keine Zahl', F_],
+  ['metadata', [], 'metadata ist kein Objekt', F_], ['metadata', null, 'metadata ist kein Objekt', F_], ['metadata', 'x', 'metadata ist kein Objekt', F_],
+  ['testIgnore', '**/x', 'testIgnore ist keine Textliste', F_], ['testIgnore', [1], 'testIgnore ist keine Textliste', F_], ['testIgnore', null, 'testIgnore ist keine Textliste', F_],
+  ['testMatch', '**/*.spec.mjs', 'testMatch ist keine Textliste', F_], ['testMatch', [null], 'testMatch ist keine Textliste', F_], ['testMatch', {}, 'testMatch ist keine Textliste', F_],
+  ['timeout', '30000', 'timeout ist keine nichtnegative Zahl', F_], ['timeout', -1, 'timeout ist keine nichtnegative Zahl', F_], ['timeout', null, 'timeout ist keine nichtnegative Zahl', F_],
 ];
-for (const [f, v, m] of PT) t(`B02-NK03 config.projects[].${f} = ${JSON.stringify(v)}`, 1, { msg: `Projekt firefox: ${m}`, reports: mut('firefox', (r) => { r.config.projects[0][f] = v; }) });
-const PV = [['repeatEach', 2], ['timeout', 0], ['metadata', { fiktiv: { verschachtelt: [1, 'a'] } }], ['testIgnore', ['/fiktiv-regex/i', '**/node_modules/**']], ['testMatch', []], ['outputDir', ''], ['testDir', '']];
+for (const [f, v, m, lvl] of PT) t(`B02-NK03 ${lvl === F_ ? 'Formatfehler' : 'Projektregelverstoß'}: config.projects[].${f} = ${JSON.stringify(v)}`, 1, { msg: `[${lvl}] Projekt firefox: ${m}`, reports: mut('firefox', (r) => { r.config.projects[0][f] = v; }) });
+// QS-04 (K-01): repeatEach = 2 ist formal gültig, im regulären Pflichtlauf aber ein Projektregelverstoß (Fall 146,
+// Erwartung 0 → 1); die positive Variante für Stabilitätsläufe prüfen die Fälle ab QS-04 (--stability-repeat-each=2).
+t('B02-NK03 → K-01 Projektregelverstoß: config.projects[].repeatEach = 2 im regulären Pflichtlauf (formal gültig)', 1, { msg: '[Projektregel] Projekt firefox: repeatEach=2 ≠ erwarteter Wert 1', reports: mut('firefox', (r) => { r.config.projects[0].repeatEach = 2; }) });
+const PV = [['timeout', 0], ['metadata', { fiktiv: { verschachtelt: [1, 'a'] } }], ['testIgnore', ['/fiktiv-regex/i', '**/node_modules/**']], ['testMatch', []], ['outputDir', ''], ['testDir', '']];
 for (const [f, v] of PV) t(`B02-NK03 Positiv: gültige Variante config.projects[].${f} = ${JSON.stringify(v)}`, 0, { reports: mut('firefox', (r) => { r.config.projects[0][f] = v; }) });
 t('B02-NK04 Positiv: config.projects[] mit allen drei Projekten (wie reale Berichte)', 0, { reports: mut('firefox', (r) => { r.config.projects = ['chromium', 'firefox', 'webkit'].map((n) => ({ ...r.config.projects[0], id: n, name: n })); }) });
 t('B02-NK04 Fremdes Projekt in config.projects[] unvollständig → abgelehnt', 1, { msg: 'Projekt webkit: Pflichtfeld metadata fehlt', reports: mut('firefox', (r) => { const w = { ...r.config.projects[0], id: 'webkit', name: 'webkit' }; delete w.metadata; r.config.projects.push(w); }) });t('B02 Positiv: zusätzliche, nicht typisierte Felder werden nicht pauschal abgelehnt', 0, { reports: mut('firefox', (r) => { fr(r).fiktivesZusatzfeld = { a: 1 }; r.config.fiktiv = true; ft(r).zusatz = 'x'; }) });
@@ -244,6 +253,54 @@ t('Manifest: ungültiger Titel ohne Präfix', 2, { reports: all(), manifest: { .
 t('Manifest: leere Testliste', 2, { reports: all(), manifest: { ...GOOD_MANIFEST, tests: [] } });
 t('Manifest: beschädigt', 2, { reports: all(), rawManifest: '{"tests": [' });
 t('Manifest: unbekanntes Feld (z. B. optional:true)', 2, { reports: all(), manifest: { ...GOOD_MANIFEST, tests: GOOD_MANIFEST.tests.map((x) => (x.title.startsWith('F-') ? { ...x, optional: true } : x)) } });
+
+// ===== QS-04 (D-054/D-055) – ergänzende Fälle; bisherige Nummern 1–176 bleiben unverändert =====
+// Ebenen (RE-01/RE-07), K-01: regulärer Pflichtlauf erwartet repeatEach 1, Stabilitätslauf nur ausdrücklich
+t('QS04-S01 Formatfehler: repeatEach fehlt → Ebene [Format]', 1, { msg: '[Format] Projekt firefox: Pflichtfeld repeatEach fehlt', reports: mut('firefox', (r) => { delete r.config.projects[0].repeatEach; }) });
+t('QS04-S02 Formatfehler: repeatEach Boolean → Ebene [Format]', 1, { msg: '[Format] Projekt firefox: repeatEach ist keine Zahl', reports: mut('firefox', (r) => { r.config.projects[0].repeatEach = true; }) });
+t('QS04-S03 Formatfehler: repeatEach Objekt → Ebene [Format]', 1, { msg: '[Format] Projekt firefox: repeatEach ist keine Zahl', reports: mut('firefox', (r) => { r.config.projects[0].repeatEach = {}; }) });
+t('QS04-S04 Formatfehler: repeatEach Liste → Ebene [Format]', 1, { msg: '[Format] Projekt firefox: repeatEach ist keine Zahl', reports: mut('firefox', (r) => { r.config.projects[0].repeatEach = [1]; }) });
+t('QS04-S05 Projektregelverstoß: repeatEach 0 → Ebene [Projektregel]', 1, { msg: '[Projektregel] Projekt firefox: repeatEach ist keine positive Ganzzahl (0;', reports: mut('firefox', (r) => { r.config.projects[0].repeatEach = 0; }) });
+t('QS04-S06 Projektregelverstoß: repeatEach 1,5 → Ebene [Projektregel]', 1, { msg: '[Projektregel] Projekt firefox: repeatEach ist keine positive Ganzzahl (1.5;', reports: mut('firefox', (r) => { r.config.projects[0].repeatEach = 1.5; }) });
+t('QS04-S07 Projektregelverstoß: repeatEach 3 im Stabilitätslauf 2 (≠ vorgegebener Wert)', 1, { args: ['--stability-repeat-each=2'], msg: '[Projektregel] Projekt firefox: repeatEach=3 ≠ erwarteter Wert 2', reports: mut('firefox', (r) => { r.config.projects[0].repeatEach = 3; }) });
+t('QS04-S08 Formatfehler und Projektregelverstoß werden getrennt gezählt', 1, { msg: 'Format 1 · Projektregel 1 · Ausführung 0', reports: mut('firefox', (r) => { r.config.projects[0].repeatEach = 0; r.config.projects[0].timeout = '1'; }) });
+t('QS04-S09 Projektregel: retries=1 bleibt unzulässig (Ebene [Projektregel])', 1, { msg: '[Projektregel] Projekt webkit: retries=1 (erwartet 0)', reports: all({}, { webkit: { retries: 1 } }) });
+t('QS04-S10 Formatfehler: retries negativ', 1, { msg: '[Format] Projekt webkit: retries ist negativ', reports: all({}, { webkit: { retries: -1 } }) });
+t('QS04-S11 K-02: flaky gesondert gekennzeichnet und nicht bestanden', 1, { msg: 'Flaky (nicht bestanden, K-02): "F-01 Funktion" [chromium]', reports: all({ 'F-01 Funktion|chromium': ['F-01 Funktion', 'passed', { results: ['failed', 'passed'] }] }) });
+t('QS04-S12 K-05: spec.id ohne passende Test-ID → Ebene [Ausführung]', 1, { msg: '[Ausführung]', reports: mut('firefox', (r) => { r.suites[0].specs[0].id = '0123456789abcdef0123-0123456789abcdef0123'; }) });
+t('QS04-S13 Unzulässiges Duplikat: identische Spec doppelt (Wiederholungsindex 0 mehrfach)', 1, { msg: 'unzulässiges Duplikat – Wiederholungsindex 0 mehrfach ausgeführt', reports: mut('firefox', (r) => { r.suites[0].specs.push(structuredClone(r.suites[0].specs[0])); r.stats.expected++; }) });
+// Aufruf des Stabilitätslaufs
+t('QS04-S14 --stability-repeat-each=1 → Aufruffehler', 2, { msg: 'keine positive Ganzzahl größer als 1', reports: all(), args: ['--stability-repeat-each=1'] });
+t('QS04-S15 --stability-repeat-each=0 → Aufruffehler', 2, { reports: all(), args: ['--stability-repeat-each=0'] });
+t('QS04-S16 --stability-repeat-each=2.5 → Aufruffehler', 2, { reports: all(), args: ['--stability-repeat-each=2.5'] });
+t('QS04-S17 --stability-repeat-each= (leer) → Aufruffehler', 2, { reports: all(), args: ['--stability-repeat-each='] });
+t('QS04-S18 --stability-repeat-each doppelt → Aufruffehler', 2, { msg: 'mehrfach angegeben', reports: all(), args: ['--stability-repeat-each=2', '--stability-repeat-each=2'] });
+t('QS04-S19 Stabilitätslauf 2 mit Berichten repeatEach 1 → nicht bestanden (unvollständig)', 1, { msg: 'unvollständig – 1 von 2 geplanten Ausführungen vorhanden', reports: all(), args: ['--stability-repeat-each=2'] });
+
+// ===== QS-04 (K-06): echte Playwright-1.63.0-Berichte synthetischer Testfunktionen (tools/fixtures/runner) =====
+const RUNNER = path.join(HERE, 'fixtures', 'runner', 'berichte');
+const RUNNER_MANIFEST = { requiredProjects: PROJECTS, tests: ['F-01 Funktion', 'F-02 Ähnlich', 'F-02a Ähnlich', 'F-03 Verschachtelt', 'B-01 Bekannter Fehler', 'R-01 Anforderung', 'I-01 Info', 'L-01 Repo'].map((x) => (x.startsWith('L-') ? { title: x, projects: 'chromium-only' } : { title: x })) };
+const real = (c, f = c, w = c, mutate = {}) => Object.fromEntries([['chromium', c], ['firefox', f], ['webkit', w]].map(([p, scen]) => {
+  const j = JSON.parse(fs.readFileSync(path.join(RUNNER, scen, `results-${p}.json`), 'utf8')); if (mutate[p]) mutate[p](j); return [`results-${p}.json`, j]; }));
+const tr = (name, exp, reports, o = {}) => t(name, exp, { manifest: RUNNER_MANIFEST, reports, ...o });
+const S2 = ['--stability-repeat-each=2'];
+tr('QS04-R01 Runner: regulär repeatEach 1, alle bestanden → bestanden; 12 Funktionsprüfungen', 0, real('regulaer-r1'), { msg: '| F – Funktionsprüfung (Pflicht) | 12 | 0 | 0 |' });
+tr('QS04-R02 Runner: regulärer Anwendungsfehler wird als ROT – failed ausgewertet', 1, real('fehler-r1'), { msg: '| F | chromium | F-01 Funktion | ROT – failed |' });
+tr('QS04-R03 Runner: echter Lauf repeatEach 2 im regulären Pflichtlauf → nicht bestanden (Projektregel + Duplikat)', 1, real('regulaer-r2'), { msg: 'unzulässiges Duplikat – 2 Ausführungen, erwartet 1' });
+tr('QS04-R04 Runner: repeatEach 0 → nicht bestanden (Projektregel)', 1, real('laufzeit-r0', 'regulaer-r1', 'regulaer-r1'), { msg: '[Projektregel] Projekt chromium: repeatEach ist keine positive Ganzzahl (0;' });
+tr('QS04-R05 Runner: repeatEach 0,5 → nicht bestanden (Projektregel)', 1, real('laufzeit-r0.5', 'regulaer-r1', 'regulaer-r1'), { msg: '[Projektregel] Projekt chromium: repeatEach ist keine positive Ganzzahl (0.5;' });
+tr('QS04-R06 Runner: repeatEach 1,5 (zwei Ausführungen) → nicht bestanden (Projektregel)', 1, real('laufzeit-r1.5', 'regulaer-r1', 'regulaer-r1'), { msg: 'repeatEach ist keine positive Ganzzahl (1.5;' });
+tr('QS04-R07 Runner: flaky (retries 1) → nicht bestanden, gesondert gekennzeichnet (K-02)', 1, real('flaky-retry1', 'regulaer-r1', 'regulaer-r1'), { msg: 'Flaky (nicht bestanden, K-02): "F-01 Funktion" [chromium]' });
+tr('QS04-R08 Runner: Stabilitätslauf 2, zweimal bestanden → je eine bestandene Pflichtprüfung (12, nicht 24), Exit 4', 4, real('regulaer-r2'), { args: S2, msg: '| F – Funktionsprüfung (Pflicht) | 12 | 0 | 0 |' });
+tr('QS04-R09 Runner: Stabilitätslauf 2, einmal bestanden + einmal fehlgeschlagen → eine nicht bestandene Pflichtprüfung', 1, real('gemischt-r2', 'regulaer-r2', 'regulaer-r2'), { args: S2, msg: '| F | chromium | F-01 Funktion | ROT – failed (Wiederholung 1) |' });
+tr('QS04-R10 Runner: Stabilitätslauf 2, Wiederholung übersprungen → unvollständig, nicht bestanden (K-03)', 1, real('skipwdh-r2', 'regulaer-r2', 'regulaer-r2'), { args: S2, msg: 'ROT – unvollständig – Wiederholung 1 übersprungen' });
+tr('QS04-R11 Runner: Stabilitätslauf 2, dreimal ausgeführt → unzulässige zusätzliche Ausführung', 1, real('regulaer-r3', 'regulaer-r2', 'regulaer-r2'), { args: S2, msg: 'unzulässige zusätzliche Ausführung – 3 Ausführungen, erwartet 2' });
+tr('QS04-R12 Runner: Stabilitätslauf 2, nur einmal ausgeführt → unvollständig', 1, real('regulaer-r1', 'regulaer-r2', 'regulaer-r2'), { args: S2, msg: 'unvollständig – 1 von 2 geplanten Ausführungen vorhanden' });
+tr('QS04-R13 Runner: Stabilitätslauf 2, zusammengeführte Form (cwd = rootDir) → gleiche Bewertung, Exit 4', 4, real('regulaer-r2-zusammengefuehrt', 'regulaer-r2', 'regulaer-r2'), { args: S2, msg: '| F – Funktionsprüfung (Pflicht) | 12 | 0 | 0 |' });
+tr('QS04-R14 Runner: Stabilitätslauf 2, Wiederholung 1 entfernt → unvollständig', 1, real('regulaer-r2', 'regulaer-r2', 'regulaer-r2', { chromium: (j) => { const sp = j.suites[0].specs; const i = sp.findIndex((x, k) => k > 0 && x.title === 'F-01 Funktion'); sp.splice(i, 1); j.stats.expected--; } }), { args: S2, msg: '"F-01 Funktion" [chromium]: unvollständig – 1 von 2' });
+tr('QS04-R15 Runner: regulär, ähnliche Titel F-02/F-02a als getrennte Pflichtprüfungen bestanden', 0, real('regulaer-r1'), { msg: '| F – Funktionsprüfung (Pflicht) | 12 | 0 | 0 |' });
+tr('QS04-R16 Runner: verschiedener Testfall mit gleichem Titel (andere Zeile) → Doppeltes Ergebnis, kein Wiederholungsfall', 1, real('regulaer-r1', 'regulaer-r1', 'regulaer-r1', { chromium: (j) => { const c = structuredClone(j.suites[0].specs.find((x) => x.title === 'F-02 Ähnlich')); c.line = 99; j.suites[0].specs.push(c); j.stats.expected++; } }), { msg: 'Doppeltes Ergebnis für "F-02 Ähnlich" [chromium]' });
+tr('QS04-R17 Runner: fehlende Pflichtprüfung (Spec entfernt) → nicht ausgeführt', 1, real('regulaer-r1', 'regulaer-r1', 'regulaer-r1', { webkit: (j) => { j.suites[0].specs = j.suites[0].specs.filter((x) => x.title !== 'R-01 Anforderung'); j.stats.expected--; } }), { msg: '| R | webkit | R-01 Anforderung | ROT – nicht ausgeführt |' });
 
 fs.rmSync(tmp, { recursive: true, force: true });
 const bad = res.filter((x) => !x).length;

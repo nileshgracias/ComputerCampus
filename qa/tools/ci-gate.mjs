@@ -13,16 +13,21 @@
 //  - QS-NP-B03: Berichtsbeginn und Berichtsende (stats.startTime + stats.duration) sowie Beginn und Ende jedes
 //    Ergebnisses im durch die Metadaten belegten Zeitfenster [jobStartedAt, metaWrittenAt] liegen (feste Toleranz
 //    TIME_TOLERANCE_MS, siehe unten); Zeitstempel als ISO 8601 mit Zeitzone, Dauer in Millisekunden (endlich, ≥ 0).
+//  - QS-04 (D-054/D-055): der Bericht dieselben Ebenen [Format] / [Projektregel] / [Ausführung] erfüllt wie in
+//    qa-summary (gemeinsame report-lib): regulärer Pflichtlauf erwartet repeatEach = 1; jede Ausführung identifizierbar;
+//    keine fehlenden, zusätzlichen oder doppelten geplanten Wiederholungen (konsistent mit qa-summary, RE-AK-07).
 // Reguläre Anwendungstestfehler (Exit 1, konsistenter Bericht) machen das Gate NICHT rot; sie wertet qa-summary aus.
 // Unerwartete Exitcodes (z. B. 2, 130, 137), Abbrüche und Widersprüche sind Ausführungs-/Infrastrukturfehler → rot.
 // Vertrauensgrenze: Die SHA-256 verknüpft Bericht und Metadaten innerhalb desselben Artefakts. Sie ist keine unabhängige
 // kryptografische Herkunftsbestätigung – wer den Workflow oder den Job manipulieren kann, kann beides erzeugen.
 // Aufruf: NEEDS_JSON='${{ toJSON(needs) }}' EXPECTED_SHA=… EXPECTED_RUN_ID=… EXPECTED_RUN_ATTEMPT=… node tools/ci-gate.mjs <run-meta-*.json …>
+//         Stabilitätslauf (K-01, nur ausdrücklich): … node tools/ci-gate.mjs --stability-repeat-each=<N> <run-meta-*.json …>
 // Exit: 0 grün · 1 rot · 2 Aufruf-/Umgebungsfehler oder interner Fehler (nie grün)
+//       4 Stabilitätslauf ohne Befund (ausdrücklich kein regulärer Pflichtlauf; nie als grün zu werten)
 import fs from 'node:fs';
 import path from 'node:path';
 import { BINDING_PROJECTS, sha256 } from './manifest-lib.mjs';
-import { validateReport, reportFigures } from './report-lib.mjs';
+import { validateReport, reportFigures, REGULAR_REPEAT_EACH, LEVELS } from './report-lib.mjs';
 
 const fatal = (msg) => {
   const t = `# CI-Gate: ⛔ ${msg}`;
@@ -59,8 +64,23 @@ for (const j of REQUIRED_JOBS) {
   if (r !== 'success') red.push(`Erforderlicher Job "${j}" nicht erfolgreich abgeschlossen: ${r ?? 'fehlt'}`);
 }
 
+const STAB = '--stability-repeat-each=';
+let stability = null;
+const metaArgs = [];
+for (const a of process.argv.slice(2)) {
+  if (a.startsWith(STAB)) {
+    const v = a.slice(STAB.length);
+    if (stability !== null) fatal(`${STAB.slice(0, -1)} mehrfach angegeben`);
+    if (!/^[0-9]+$/.test(v) || Number(v) < 2 || !Number.isSafeInteger(Number(v))) fatal(`${STAB.slice(0, -1)}: "${v}" ist keine positive Ganzzahl größer als 1`);
+    stability = Number(v);
+  } else if (a.startsWith('--')) fatal(`Unbekannte Option ${a}`);
+  else metaArgs.push(a);
+}
+const expectedRepeatEach = stability ?? REGULAR_REPEAT_EACH;
+if (stability) out.push(`| Lauf | Stabilitätslauf, erwartet repeatEach = ${stability} (ausdrücklich aktiviert; kein regulärer Pflichtlauf) |`);
+
 const metas = new Map();
-for (const f of process.argv.slice(2)) {
+for (const f of metaArgs) {
   const m = path.basename(f).match(/^run-meta-([a-z0-9-]+)\.json$/);
   if (!m) { red.push(`Unzulässiger Metadatei-Name: ${f}`); continue; }
   if (!metas.has(m[1])) metas.set(m[1], []);
@@ -101,10 +121,20 @@ for (const p of BINDING_PROJECTS) {
     let rep = null;
     try { rep = JSON.parse(raw); } catch (e) { errs.push(`Bericht beschädigt: ${e.message}`); }
     if (rep) {
-      const v = validateReport(rep, `results-${p}.json`);
-      if (v.errors.length) errs.push(`Bericht ungültig (${v.errors.length} Befunde, z. B. ${v.errors[0]})`);
+      const v = validateReport(rep, `results-${p}.json`, { expectedRepeatEach });
+      if (v.errors.length) {
+        const byLevel = Object.values(LEVELS).map((l) => `${l} ${v.issues.filter((i) => i.level === l).length}`).join(' · ');
+        errs.push(`Bericht ungültig (${v.errors.length} Befunde; ${byLevel}; z. B. ${v.errors[0]})`);
+        for (const e of v.issues.filter((i) => i.level === LEVELS.EXECUTION).slice(0, 5)) errs.push(`Ausführungsbefund: ${e.message}`);
+        for (const f of v.flaky.slice(0, 5)) errs.push(`Flaky (nicht bestanden, K-02): "${f.title}" [${f.project}]`);
+      }
       else {
         if (v.tests.some((t) => t.project !== p)) errs.push('Bericht enthält Ergebnisse anderer Projekte');
+        // QS-04 (RE-AK-07): verschiedene Testfälle mit identischem Titel sind für die Zuordnung zum Manifest mehrdeutig;
+        // qa-summary meldet sie als doppeltes Ergebnis – das Gate wertet sie ebenso als ungültig (keine Wiederholungen).
+        const seen = new Map();
+        for (const g of v.groups) { const k = `${g.project}\u241f${g.title}`; seen.set(k, (seen.get(k) || 0) + 1); }
+        for (const [k, c] of seen) if (c > 1) errs.push(`Doppeltes Ergebnis: ${c} verschiedene Testfälle mit dem Titel "${k.split('\u241f')[1]}" (keine geplanten Wiederholungen; Zuordnung mehrdeutig)`);
         const fig = reportFigures(rep);
         const failing = fig.unexpected > 0 || fig.flaky > 0 || fig.globalErrors > 0;
         if (code === 0 && failing) errs.push(`Widerspruch: Exitcode 0, aber Bericht mit ${fig.unexpected} unerwarteten, ${fig.flaky} flaky Tests, ${fig.globalErrors} globalen Fehlern`);
@@ -137,7 +167,8 @@ for (const p of BINDING_PROJECTS) {
   for (const e of errs) red.push(`Browser ${p}: ${e}`);
   out.push(`| Browser ${p} | ${errs.length ? 'ungültig (Ausführungs-/Nachweisfehler)' : `gültig, Exitcode ${code}: ${kind}`} |`);
 }
-const text = [`# CI-Gate: ${red.length ? '❌ ROT' : '✅ GRÜN'}`, '', '| Prüfung | Ergebnis |', '|---|---|', ...out, '', ...red.map((r) => `- ${r}`)].join('\n');
+const head = red.length ? '❌ ROT' : stability ? '⚠️ STABILITÄTSLAUF GÜLTIG – KEIN REGULÄRER PFLICHTLAUF' : '✅ GRÜN';
+const text = [`# CI-Gate: ${head}`, '', '| Prüfung | Ergebnis |', '|---|---|', ...out, '', ...red.map((r) => `- ${r}`)].join('\n');
 console.log(text);
 try { if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, text + '\n'); } catch { /* optional */ }
-process.exit(red.length ? 1 : 0);
+process.exit(red.length ? 1 : stability ? 4 : 0);

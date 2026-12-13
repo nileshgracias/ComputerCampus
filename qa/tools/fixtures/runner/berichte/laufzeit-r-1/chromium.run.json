@@ -1,0 +1,18 @@
+{
+ "start": "2026-12-13T22:30:06.983Z",
+ "end": "2026-12-13T22:30:07.410Z",
+ "cwd": ".",
+ "command": "node node_modules/playwright/cli.js test -c tools/fixtures/runner/playwright.synthetic.config.mjs --project=chromium",
+ "env": {
+  "SYN_SCENARIO": "regulaer",
+  "SYN_REPEAT": "-1",
+  "SYN_RETRIES": "0",
+  "SYN_OUT": "tools/fixtures/runner/berichte/laufzeit-r-1/results-chromium.json",
+  "SYN_TMP": "<temporär>"
+ },
+ "exitCode": 1,
+ "signal": null,
+ "stdout": "",
+ "stderr": "Error: tools/fixtures/runner/playwright.synthetic.config.mjs: config.projects[0].repeatEach must be a non-negative number\n    at errorWithFile (/home/claude/wt-int/qa/node_modules/playwright/lib/common/index.js:368:10)\n    at validateProject (/home/claude/wt-int/qa/node_modules/playwright/lib/common/index.js:1417:13)\n    at /home/claude/wt-int/qa/node_modules/playwright/lib/common/index.js:1356:7\n    at Array.forEach (<anonymous>)\n    at validateConfig (/home/claude/wt-int/qa/node_modules/playwright/lib/common/index.js:1355:21)\n    at loadConfig (/home/claude/wt-int/qa/node_modules/playwright/lib/common/index.js:1276:3)\n    at Object.loadConfigFromFile (/home/claude/wt-int/qa/node_modules/playwright/lib/common/index.js:1490:10)\n    at runTests (/home/claude/wt-int/qa/node_modules/playwright/lib/cli/testActions.js:46:18)\n    at _Command.<anonymous> (/home/claude/wt-int/qa/node_modules/playwright/lib/program.js:55:7)\n",
+ "reportWritten": false
+}
