@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// CI-Gate (QS-WO003-006, nachgebessert QS-INT-004 gemäß D-047): Job-Abschluss, Prozessabschluss, Konsistenz von
+// CI-Gate (QS-WO003-006, nachgebessert QS-INT-004 gemäß D-047, QS-NP-B03 gemäß D-048/D-049): Job-Abschluss, Prozessabschluss, Konsistenz von
 // Playwright-Exitcode und Bericht sowie Zugehörigkeit der Berichte zu diesem Lauf.
 // Grün nur, wenn
 //  - die Jobs "selftest" und "browser-tests" (Matrix chromium/firefox/webkit) mit "success" abgeschlossen sind,
@@ -9,7 +9,10 @@
 //  - der Playwright-Exitcode 0 oder 1 ist (Playwright: 0 = alle Tests erwartungsgemäß, 1 = Testfehler) und zum Bericht
 //    passt: 0 ⇔ keine unerwarteten/flaky Tests und keine globalen Fehler; 1 ⇔ mindestens eines davon,
 //  - der Bericht existiert, die notierte SHA-256 hat, vollständig validiert (report-lib) und nur Ergebnisse dieses
-//    Projekts enthält, und sein Startzeitpunkt im Zeitfenster des Jobs liegt.
+//    Projekts enthält,
+//  - QS-NP-B03: Berichtsbeginn und Berichtsende (stats.startTime + stats.duration) sowie Beginn und Ende jedes
+//    Ergebnisses im durch die Metadaten belegten Zeitfenster [jobStartedAt, metaWrittenAt] liegen (feste Toleranz
+//    TIME_TOLERANCE_MS, siehe unten); Zeitstempel als ISO 8601 mit Zeitzone, Dauer in Millisekunden (endlich, ≥ 0).
 // Reguläre Anwendungstestfehler (Exit 1, konsistenter Bericht) machen das Gate NICHT rot; sie wertet qa-summary aus.
 // Unerwartete Exitcodes (z. B. 2, 130, 137), Abbrüche und Widersprüche sind Ausführungs-/Infrastrukturfehler → rot.
 // Vertrauensgrenze: Die SHA-256 verknüpft Bericht und Metadaten innerhalb desselben Artefakts. Sie ist keine unabhängige
@@ -29,7 +32,19 @@ const fatal = (msg) => {
 process.on('uncaughtException', (e) => fatal(`Interner Fehler (kontrolliert abgebrochen): ${String(e?.message ?? e).split('\n')[0]}`));
 
 const REQUIRED_JOBS = ['selftest', 'browser-tests'];
-const CLOCK_TOLERANCE_MS = 60_000;
+/**
+ * QS-NP-B03 (Klarstellung D-049): feste, vorab festgelegte Obergrenze der zeitlichen Toleranz in Millisekunden.
+ * Begründung: Alle verglichenen Zeitstempel stammen aus demselben Job auf demselben Runner (eine Uhr, keine
+ * Uhrenabweichung zwischen Rechnern); die Reihenfolge ist kausal festgelegt (Jobbeginn → Playwright-Start →
+ * Playwright-Ende → Schreiben der Metadaten). Die Toleranz deckt nur Rundung und Auflösung (Millisekunden,
+ * Gleitkomma-Dauer) sowie geringe Abweichungen zwischen monotoner und Wanduhr ab. Beobachtet (Lauf 49027169306):
+ * Playwright-Ende → Metadaten ≈ 0,3 s, Jobbeginn → Playwright-Start ≈ 24–38 s, also ohne Toleranzbedarf; 2 s sind
+ * damit eine großzügige, aber enge Obergrenze. Die Toleranz wird nie anhand des geprüften Berichts erweitert.
+ */
+export const TIME_TOLERANCE_MS = 2000;
+const ISO_TS = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,9})?(Z|[+-]\d{2}:\d{2})$/;
+const isTs = (s) => typeof s === 'string' && ISO_TS.test(s) && Number.isFinite(Date.parse(s));
+const fmtS = (ms) => `${(ms / 1000).toFixed(3)} s`;
 const out = []; const red = [];
 const env = process.env;
 const missingEnv = ['NEEDS_JSON', 'EXPECTED_SHA', 'EXPECTED_RUN_ID', 'EXPECTED_RUN_ATTEMPT'].filter((k) => !env[k]);
@@ -52,7 +67,6 @@ for (const f of process.argv.slice(2)) {
   metas.get(m[1]).push(f);
 }
 for (const p of metas.keys()) if (!BINDING_PROJECTS.includes(p)) red.push(`Laufmetadaten für unzulässiges Projekt "${p}"`);
-const isDate = (s) => typeof s === 'string' && !Number.isNaN(Date.parse(s));
 
 for (const p of BINDING_PROJECTS) {
   const list = metas.get(p) || [];
@@ -75,7 +89,7 @@ for (const p of BINDING_PROJECTS) {
   else if (code >= 128) errs.push(`Playwright-Exitcode ${code}: Prozessabbruch durch Signal ${code - 128} (Ausführungs-/Infrastrukturfehler)`);
   else if (code !== 0 && code !== 1) errs.push(`Unerwarteter Playwright-Exitcode ${code} (Ausführungs-/Konfigurationsfehler, kein regulärer Testfehler)`);
   // Zeitfenster
-  if (!isDate(meta.jobStartedAt) || !isDate(meta.metaWrittenAt)) errs.push('jobStartedAt/metaWrittenAt fehlen oder sind keine Zeitstempel');
+  if (!isTs(meta.jobStartedAt) || !isTs(meta.metaWrittenAt)) errs.push('jobStartedAt/metaWrittenAt fehlen oder sind keine Zeitstempel (ISO 8601 mit Zeitzone)');
   else if (Date.parse(meta.jobStartedAt) > Date.parse(meta.metaWrittenAt)) errs.push('jobStartedAt liegt nach metaWrittenAt (widersprüchlich)');
   // Bericht
   if (meta.reportFile !== `results-${p}.json`) errs.push(`reportFile=${JSON.stringify(meta.reportFile)}`);
@@ -95,11 +109,28 @@ for (const p of BINDING_PROJECTS) {
         const failing = fig.unexpected > 0 || fig.flaky > 0 || fig.globalErrors > 0;
         if (code === 0 && failing) errs.push(`Widerspruch: Exitcode 0, aber Bericht mit ${fig.unexpected} unerwarteten, ${fig.flaky} flaky Tests, ${fig.globalErrors} globalen Fehlern`);
         if (code === 1 && !failing) errs.push('Widerspruch: Exitcode 1, aber Bericht ohne unerwartete Tests und ohne globale Fehler');
-        if (isDate(meta.jobStartedAt) && isDate(meta.metaWrittenAt)) {
-          const st = Date.parse(fig.startTime);
-          if (st < Date.parse(meta.jobStartedAt) - CLOCK_TOLERANCE_MS || st > Date.parse(meta.metaWrittenAt) + CLOCK_TOLERANCE_MS) errs.push(`Bericht-Startzeit ${fig.startTime} außerhalb des Job-Zeitfensters (Bericht aus anderem Lauf?)`);
+        let timing = '';
+        if (isTs(meta.jobStartedAt) && isTs(meta.metaWrittenAt)) {
+          const t0 = Date.parse(meta.jobStartedAt); const t1 = Date.parse(meta.metaWrittenAt); const T = TIME_TOLERANCE_MS;
+          if (!isTs(fig.startTime)) errs.push(`Bericht-Startzeit ${JSON.stringify(fig.startTime)} ist kein Zeitstempel mit Zeitzone`);
+          else if (typeof fig.duration !== 'number' || !Number.isFinite(fig.duration) || fig.duration < 0) errs.push(`Berichtsdauer ${JSON.stringify(fig.duration)} ist keine endliche nichtnegative Zahl (Millisekunden)`);
+          else {
+            const rs = Date.parse(fig.startTime); const re = rs + fig.duration;
+            if (rs < t0 - T) errs.push(`Berichtsbeginn ${fig.startTime} liegt ${fmtS(t0 - rs)} vor dem Jobbeginn ${meta.jobStartedAt} (Toleranz ${fmtS(T)}; Bericht aus anderem Lauf?)`);
+            if (rs > t1 + T) errs.push(`Berichtsbeginn ${fig.startTime} liegt nach dem Schreiben der Metadaten ${meta.metaWrittenAt} (widersprüchlich)`);
+            if (re > t1 + T) errs.push(`Berichtsende (Beginn + Dauer ${fig.duration} ms = ${new Date(re).toISOString()}) liegt ${fmtS(re - t1)} nach dem Schreiben der Metadaten ${meta.metaWrittenAt} (Toleranz ${fmtS(T)}; Start-/Endzeitwiderspruch)`);
+            let bad = 0; let firstBad = '';
+            for (const r of fig.results) {
+              const ok = isTs(r.startTime) && Number.isFinite(r.duration) && r.duration >= 0;
+              const s0 = ok ? Date.parse(r.startTime) : NaN; const e0 = s0 + r.duration;
+              const why = !ok ? 'Zeitangaben ungültig' : s0 < Math.max(t0, rs) - T ? 'beginnt vor Job-/Berichtsbeginn' : e0 > Math.min(t1, re) + T ? 'endet nach Berichtsende bzw. Metadaten' : '';
+              if (why) { bad++; if (!firstBad) firstBad = `"${r.title}" (${why})`; }
+            }
+            if (bad) errs.push(`${bad} Ergebnis(se) außerhalb des Zeitfensters von Bericht und Job, z. B. ${firstBad} (Toleranz ${fmtS(T)})`);
+            timing = ` · Zeitfenster: Beginn ${fmtS(rs - t0)} nach Jobbeginn, Ende ${fmtS(t1 - re)} vor Metadaten`;
+          }
         }
-        if (!errs.length) kind = code === 0 ? 'alle Tests erwartungsgemäß' : `regulärer Testfehler (${fig.unexpected} unerwartet) – Auswertung durch qa-summary`;
+        if (!errs.length) kind = (code === 0 ? 'alle Tests erwartungsgemäß' : `regulärer Testfehler (${fig.unexpected} unerwartet) – Auswertung durch qa-summary`) + timing;
       }
     }
   }

@@ -1,0 +1,87 @@
+[PASS]  1 A Keine Abweichung, leeres Register → gültig – keine Verstöße
+[PASS]  2 A Pflichtprüfung entfernt ohne Registereintrag → Verstoß – Entfernung gegenüber Referenz nicht im Änderungsregister dokumentiert: "F-02 Zwei" [F]
+[PASS]  3 A Pflichtprüfung entfernt, Eintrag vollständig, aber Prüfung offen → Verstoß – MC-001: Entfernung/Ersetzung/Einschränkung der Pflichtprüfung "F-02 Zwei" erfordert eine belegte bestätigte inhaltliche Prüfung (auch wenn der Nachfolger fehlt)
+[PASS]  4 A Pflichtprüfung entfernt, Prüfung durch Kim bestätigt (belegter Prüfbericht und Entscheidung auf main nennen ID) → gültig – keine Verstöße
+[PASS]  5 A Bestätigung verweist auf Prüfbericht/Entscheidung ohne diese Änderungs-ID → Verstoß – MC-002: behauptete Bestätigung nicht belegt: weder Entscheidungs- noch Prüfberichtsauszug nennt MC-002 ausdrücklich; Beleg nennt den kanonischen Datensatzhash d05b2c2c73198c70e7aef8e8e3381fd41e29c61a5421d8704da7477307e220e0 nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS]  6 A Beliebige vorhandene Entscheidungs-ID (D-902) mit Auszug aus D-901 → Verstoß – MC-001: decisionExcerpt steht nicht wörtlich in D-902
+[PASS]  7 A Auszug zu kurz → Verstoß – MC-001: decisionExcerpt (wörtlicher Auszug, mind. 15 Zeichen) fehlt
+[PASS]  8 A Bestätigung durch nicht berechtigte Person → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Bestätigung durch nicht freigabeberechtigte Person ("Claude")
+[PASS]  9 A Hochstufung I→R (Verschärfung) mit offener Prüfung → formal gültig – keine Verstöße
+[PASS] 10 A Herabstufung F→I mit offener Prüfung → Verstoß – MC-001: Entfernung/Ersetzung/Einschränkung der Pflichtprüfung "F-02 Zwei" erfordert eine belegte bestätigte inhaltliche Prüfung (auch wenn der Nachfolger Kategorie I hat)
+[PASS] 11 A Einschränkung auf chromium-only mit offener Prüfung → Verstoß – MC-001: Entfernung/Ersetzung/Einschränkung der Pflichtprüfung "F-01 Eins" erfordert eine belegte bestätigte inhaltliche Prüfung (auch wenn der Nachfolger Kategorie F hat)
+[PASS] 12 A Neue Pflichtprüfung nicht dokumentiert → Verstoß – Ergänzung gegenüber Referenz nicht im Änderungsregister dokumentiert: "F-03 Neu" [F]
+[PASS] 13 A Registereintrag ohne tatsächliche Änderung → Verstoß – MC-001: before "F-02 Zwei" entspricht keiner tatsächlichen Entfernung/Änderung gegenüber Referenz
+[PASS] 14 A Zwei Einträge für dieselbe Entfernung → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 113f3bba377fc1b74bc4eadaa73167a8b7d336a7c45eb870cbe027887a0ab2dd nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS] 15 A Abgelehnte Änderung → Verstoß – MC-001: Änderung wurde in der Prüfung abgelehnt
+[PASS] 16 A INT-001 Ersetzung Pflicht→Pflicht (F-02 → F-09) mit offener Prüfung → Verstoß (Lücke vor Korrektur) – MC-001: Entfernung/Ersetzung/Einschränkung der Pflichtprüfung "F-02 Zwei" erfordert eine belegte bestätigte inhaltliche Prüfung (auch wenn der Nachfolger Kategorie F hat)
+[PASS] 17 A INT-001 Ersetzung anspruchsvoll → weniger anspruchsvoll (F-02 → L-09 chromium-only) offen → Verstoß – MC-001: Entfernung/Ersetzung/Einschränkung der Pflichtprüfung "F-02 Zwei" erfordert eine belegte bestätigte inhaltliche Prüfung (auch wenn der Nachfolger Kategorie L hat)
+[PASS] 18 A INT-001 Ersetzung Pflicht→Pflicht mit belegter Bestätigung → gültig – keine Verstöße
+[PASS] 19 A INT-001 Umbenennung einer Pflichtprüfung (F-02 → F-02 Zwei neu) offen → Verstoß – MC-001: Entfernung/Ersetzung/Einschränkung der Pflichtprüfung "F-02 Zwei" erfordert eine belegte bestätigte inhaltliche Prüfung (auch wenn der Nachfolger Kategorie F hat)
+[PASS] 20 A INT-001 Bestätigung behauptet, Beleg fehlt → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Beleg (review.evidence) fehlt
+[PASS] 21 A INT-001 Beleg-Commit gehört nicht zu main → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Beleg nicht prüfbar: Commit ddddddd gehört nicht zu main; DECISION_LOG am Beleg-Commit nicht prüfbar: Commit ddddddd gehört nicht zu main; Beleg nennt den kanonischen Datensatzhash 113f3bba377fc1b74bc4eadaa73167a8b7d336a7c45eb870cbe027887a0ab2dd nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS] 22 A INT-001 Auszug steht nicht im Prüfbericht → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Auszug steht nicht wörtlich in docs/reviews/REVIEW-OK.md@cccccccccccccccccccccccccccccccccccccccc; Beleg nennt den kanonischen Datensatzhash 113f3bba377fc1b74bc4eadaa73167a8b7d336a7c45eb870cbe027887a0ab2dd nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS] 23 A INT-001 Weder Entscheidung noch Prüfberichtsauszug nennen die ID → Verstoß – MC-001: behauptete Bestätigung nicht belegt: weder Entscheidungs- noch Prüfberichtsauszug nennt MC-001 ausdrücklich; Beleg nennt den kanonischen Datensatzhash 113f3bba377fc1b74bc4eadaa73167a8b7d336a7c45eb870cbe027887a0ab2dd nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS] 24 A INT-001 Bestätigende Entscheidung nicht im DECISION_LOG des Beleg-Commits → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Entscheidung D-999 nicht im DECISION_LOG@cccccccccccccccccccccccccccccccccccccccc; Beleg nennt den kanonischen Datensatzhash 113f3bba377fc1b74bc4eadaa73167a8b7d336a7c45eb870cbe027887a0ab2dd nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS] 25 A INT-001 Prüfbericht außerhalb docs/reviews → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Beleg: Prüfbericht unter docs/reviews/*.md erforderlich
+[PASS] 26 A INT-001 Verschärfung mit unbelegter behaupteter Bestätigung → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Beleg (review.evidence) fehlt
+[PASS] 27 A B01-T03 Gebundener Datensatz (Hash im Beleg) unverändert → gültig – keine Verstöße
+[PASS] 28 A B01-T01a Nachfolger nachträglich geändert (F-09 → F-08), Beleg unverändert → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash ada776ea8cdb6915e4fa97e47279bf7cf39476c4ae6a56fe52091d2aaf15465b nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS] 29 A B01-T01b Vorgänger nachträglich geändert (F-02 → F-01), Beleg unverändert → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 308cabbbb5cba70675820580a42261baf89b64282eb445949e90538c895c0ac1 nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS] 30 A B01 Typ nachträglich geändert (reclassified → removed + F-09 ungeprüft) → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 2e07b2f2962f876932784ec07e71d3d016e6a93dcb16326034da293918e44486 nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS] 31 A B01 Entscheidungsbezug nachträglich geändert (D-901 statt D-904) → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash ee3abd712fc00e2e930f6396bc527bb9876512b6be762a85f92cb90a3fc2291d nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS] 32 A B01 Register und Hash gleichzeitig geändert (neuer Hash nur im Auszug, nicht im Prüfbericht) → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Auszug steht nicht wörtlich in docs/reviews/REVIEW-OK.md@cccccccccccccccccccccccccccccccccccccccc
+[PASS] 33 A B01-T02 Ausgangslage: drei gebundene Ergänzungen → gültig – keine Verstöße
+[PASS] 34 A B01-T02 Bestätigung von MC-003 für den Wegfall der Pflichtprüfung F-02 wiederverwendet → Verstoß – MC-003: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 3786daf7179cf95528a8decbde0934701d23ca68c79fff6dec4e96f72156fd60 nicht (Bestätigung nicht an diesen Datensatz gebunden)
+[PASS] 35 A B01-T02 checkMandatoryKept: Wiederverwendung → Verstoß – Pflichtprüfung gegenüber Referenz entfernt/eingeschränkt ohne belegte, an den Datensatz gebundene Bestätigung: "F-02 Zwei" (MC-003: Beleg nennt den kanonischen Datensatzhash 3786daf7179cf95528a8decbde0934701d23ca68c79fff6dec4e96f72156fd60 nicht (Bestätigung nicht an diesen Datensatz gebunden))
+[PASS] 36 A B01-T03 checkMandatoryKept: gebundene Ersetzung → gültig – keine Verstöße
+[PASS] 37 A B01 Historischer Beleg, Datensatz exakt wie bestätigter Stand → gültig – keine Verstöße
+[PASS] 38 A B01 Historischer Beleg, Nachfolger geändert → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Datensatz weicht vom bestätigten Stand 76575b053cf01b6e53b2c2ff84a6ddc779d09823 ab (kanonischer Hash ada776ea8cdb6915e4fa97e47279bf7cf39476c4ae6a56fe52091d2aaf15465b ≠ bestätigt ff8d1c6fe1b6c05c9a3f27426b4ef626f29ae1d929f755bd78c713265fbc34e3; abweichend: after) – Bestätigung nicht übertragbar
+[PASS] 39 A B01 Historischer Beleg, Geltung eingeschränkt (chromium-only) → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Datensatz weicht vom bestätigten Stand 76575b053cf01b6e53b2c2ff84a6ddc779d09823 ab (kanonischer Hash c2ea02d3a0a0654cc01498d003a73b0913c55b1c8f4fbfe83e788efce788a5f0 ≠ bestätigt ff8d1c6fe1b6c05c9a3f27426b4ef626f29ae1d929f755bd78c713265fbc34e3; abweichend: after) – Bestätigung nicht übertragbar
+[PASS] 40 A B01 Historischer Beleg, Kategorie geändert (F-09 → I-09) → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Datensatz weicht vom bestätigten Stand 76575b053cf01b6e53b2c2ff84a6ddc779d09823 ab (kanonischer Hash 9120dbfd620c83b2b925d5c5248d1f3ed06ad75536bfaadd55b7681c532a8bae ≠ bestätigt ff8d1c6fe1b6c05c9a3f27426b4ef626f29ae1d929f755bd78c713265fbc34e3; abweichend: after) – Bestätigung nicht übertragbar
+[PASS] 41 A B01 Historischer Beleg, Entscheidungsauszug geändert → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Datensatz weicht vom bestätigten Stand 76575b053cf01b6e53b2c2ff84a6ddc779d09823 ab (kanonischer Hash 9e8f81d3939c0a95a397c94ef7f8e2c44913810e78ec63388c291ace4cf9acc2 ≠ bestätigt ff8d1c6fe1b6c05c9a3f27426b4ef626f29ae1d929f755bd78c713265fbc34e3; abweichend: decisionExcerpt) – Bestätigung nicht übertragbar
+[PASS] 42 A B01 Historischer Beleg für ID außerhalb des bestätigten Stands (MC-002) → Verstoß – MC-002: behauptete Bestätigung nicht belegt: historische Bestätigung (D-046) gilt nur für Datensätze des bestätigten Stands 76575b053cf01b6e53b2c2ff84a6ddc779d09823; MC-002 ist dort nicht enthalten
+[PASS] 43 A B01 Beleg-Commit als Kurzform (7 Zeichen) → Verstoß – MC-001: behauptete Bestätigung nicht belegt: Beleg: vollständige Commit-SHA (40 Zeichen) erforderlich
+[PASS] 44 A B01 Bindung ohne ermittelbaren Datensatzhash → kontrolliert abgelehnt – Bindung: kanonischer Datensatzhash nicht ermittelbar (interner Fehler)
+[PASS] 45 B origin/main (Belegquelle) in der lokalen Kopie verfügbar – 1dfd1054cc97
+[PASS] 46 B Arbeitsstand gegenüber verbindlicher Referenz formal gültig (ohne Testliste) – Exit 0 (erwartet 0)
+[PASS] 47 B Arbeitsstand: Manifest stimmt exakt mit Testliste überein – Exit 0 (erwartet 0)
+[PASS] 48 B Push 1 (Entfernung, Vergleich mit vorherigem Push) → Verstoß – Exit 1 (erwartet 1)
+[PASS] 49 B Push 2 (Vergleich nur mit Push 1 wäre unauffällig) → verbindliche Referenz bleibt Verstoß – Exit 1 (erwartet 1)
+[PASS] 50 B Push 2: Vergleich mit Push 1 allein meldet keine Abschwächung (Nachweis der früheren Lücke)
+[PASS] 51 B Push 2: auch die Integrationsreferenz 76575b0 meldet den Wegfall – Exit 1 (erwartet 1)
+[PASS] 52 B Entfernung mit beliebiger vorhandener Entscheidung (D-001, wörtlicher Auszug) und offener Prüfung → Verstoß – Exit 1 (erwartet 1)
+[PASS] 53 B … mit behaupteter Bestätigung ohne vorhandene Prüfdatei → Verstoß – Exit 1 (erwartet 1)
+[PASS] 54 B Echte Bestätigungen MC-001–018 sind auf main belegt (Prüfbericht Kim, D-046) – Exit 0 (erwartet 0)
+[PASS] 55 B Beleg-Commit nicht auf main (Integrationsbranch) → Verstoß – Exit 1 (erwartet 1)
+[PASS] 56 B Manipulierter Prüfberichtsauszug → Verstoß – Exit 1 (erwartet 1)
+[PASS] 57 B Bestätigung Claude statt freigabeberechtigter Person → Verstoß – Exit 1 (erwartet 1)
+[PASS] 58 B main-Referenz nicht verfügbar → Bestätigungen nicht belegbar → Verstoß – Exit 1 (erwartet 1)
+[PASS] 59 B Ersetzung Pflicht→Pflicht im echten Manifest, Prüfung offen → Verstoß – Exit 1 (erwartet 1)
+[PASS] 60 B Wegfall einer bei der Integration ergänzten Pflichtprüfung → Verstoß gegenüber 76575b0 – Exit 1 (erwartet 1)
+[PASS] 61 B B01-T01 MC-001/MC-002 Nachfolger vertauscht, Bestätigung unverändert → Verstoß – Exit 1 (erwartet 1)
+[PASS] 62 B B01-T02 Bestätigung von MC-003 für Wegfall von F-13 maus wiederverwendet → Verstoß – Exit 1 (erwartet 1)
+[PASS] 63 B B01-T02 … auch Integrationsreferenz und --base melden den Wegfall
+[PASS] 64 B B01 Entscheidungsauszug eines bestätigten Eintrags geändert → Verstoß – Exit 1 (erwartet 1)
+[PASS] 65 B B01 Gegenprobe des bestätigten Stands manipuliert → kein Freigabelauf (Exit 2) – Exit 2 (erwartet 2)
+[PASS] 66 B B01 Beleg-Commit als Kurzform → Verstoß – Exit 1 (erwartet 1)
+[PASS] 67 B B01 Beleg-Commit vollständig, aber nicht vorhanden → Verstoß – Exit 1 (erwartet 1)
+[PASS] 68 B B01 --base als Kurzform → kein Freigabelauf (Exit 2) – Exit 2 (erwartet 2)
+[PASS] 69 B B01 --base als symbolischer Name → kein Freigabelauf (Exit 2) – Exit 2 (erwartet 2)
+[PASS] 70 B B01 --base vollständig, aber nicht vorhanden → kein Freigabelauf (Exit 2) – Exit 2 (erwartet 2)
+[PASS] 71 B A11Y-1 Unautorisierte Erweiterung (nur Datei) → Verstoß – Exit 1 (erwartet 1)
+[PASS] 72 B A11Y-2 Gleichzeitige Manipulation von Datei und Prüfsummen-Konstante → Verstoß (feste Referenz) – Exit 1 (erwartet 1)
+[PASS] 73 B A11Y-2 … Prüfsummenvergleich allein wäre unauffällig (Nachweis der früheren Lücke)
+[PASS] 74 B A11Y-3 Schrittweise Erweiterung über mehrere Pushes → Verstoß – Exit 1 (erwartet 1)
+[PASS] 75 B A11Y-4 Referenzcommit nicht abrufbar → kein Freigabelauf (Exit 2) – Exit 2 (erwartet 2)
+[PASS] 76 B A11Y-5 Gleiche Anzahl, aber neuer konkreter Befund → Verstoß – Exit 1 (erwartet 1)
+[PASS] 77 B A11Y-6 Veränderte Zuordnung (Browser) → Verstoß – Exit 1
+[PASS] 78 B A11Y-6 Veränderte Zuordnung (Zustand) → Verstoß – Exit 1
+[PASS] 79 B A11Y-6 Veränderte Zuordnung (Regel) → Verstoß – Exit 1
+[PASS] 80 B A11Y-6 Veränderte Zuordnung (Schweregrad) → Verstoß – Exit 1
+[PASS] 81 B A11Y Positiv: behobener Altbefund (Wegfall) ist kein Verstoß – Exit 0 (erwartet 0)
+[PASS] 82 B A11Y AB-001 ohne Referenzcommit → Verstoß – Exit 1 (erwartet 1)
+[PASS] 83 B Testfall ohne Manifesteintrag → Verstoß – Exit 1 (erwartet 1)
+[PASS] 84 B Manifesteintrag ohne Testfall → Verstoß – Exit 1 (erwartet 1)
+[PASS] 85 B Flacher Klon enthält die verbindliche Referenz nicht
+[PASS] 86 B Flacher Klon: verbindliche Referenz fehlt → kein Freigabelauf (Exit 2) – Exit 2 (erwartet 2)
+SELBSTTEST MANIFEST BESTANDEN (86 Fälle)

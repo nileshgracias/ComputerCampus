@@ -16,6 +16,21 @@ export const A11Y_BASELINE_REF_SHA256 = 'cef461e351d590c0603efecd49e68848bdee7df
 /** SHA-256 der aktuell verwendeten Datei qa/a11y-baseline.json (darf von der Referenz nur durch Entfernen behobener Befunde
  *  oder eine bestätigte Erweiterung abweichen; geprüft durch check-manifest.mjs gegen A11Y_BASELINE_REF). */
 export const A11Y_BASELINE_SHA256 = 'cef461e351d590c0603efecd49e68848bdee7df7b4718a631d47d36c0b4419f5';
+/** Vollständige 40-stellige Commit-SHA (Klarstellung D-049: Kurzformen und symbolische Namen sind als historische
+ *  Referenz- und Belegcommits unzulässig). */
+export const SHA40_RE = /^[0-9a-f]{40}$/;
+/**
+ * QS-NP-B01 (D-048/D-049): Bestätigte Änderungsdatensätze MC-001–018 sind an den historischen Stand gebunden, den Kim
+ * geprüft und D-046 bestätigt hat. Bezugsstand: qa/manifest-changes.json, qa/qa-manifest.json am Commit
+ * CONFIRMED_RECORDS_REF; Vorher-Seite aus BINDING_MANIFEST_REF. Der historische Beleg trägt nur Datensätze, deren
+ * kanonischer Hash exakt dem historischen Datensatz entspricht.
+ */
+export const CONFIRMED_RECORDS_REF = BINDING_INTEGRATION_REF;
+export const CONFIRMED_RECORDS_EVIDENCE = Object.freeze({ commit: 'd5062817480c4ffa94b25e251f9f18e27d00b3c2', path: 'docs/reviews/WO-003-INTEGRATION-KIM.md', decision: 'D-046' });
+/** Gegenprobe: SHA-256 über die sortierte Liste {id, recordSha256} aller Datensätze am Stand CONFIRMED_RECORDS_REF. */
+export const CONFIRMED_RECORDS_SET_SHA256 = '9c5721aed3e6b793d8793f2e11f717ff0f8903b205a3ed36036ce3e2eba2469b';
+/** Version der Kanonisierung (siehe canonicalRecord/canonicalJson). */
+export const RECORD_CANON_VERSION = 'cc.mc-record/1';
 /** Personen, deren dokumentierte Bestätigung eine Abschwächung tragen kann (AK-01: Abnahme Nilesh; QS Kim). */
 export const APPROVERS = Object.freeze(['Kim', 'Nilesh']);
 export const MANDATORY = new Set(['F', 'B', 'R', 'L']);
@@ -23,7 +38,7 @@ export const CATEGORIES = { F: 'Funktionsprüfung', B: 'Bekannter Anwendungsfehl
 export const TITLE_RE = /^([FBRLI])-\d+[a-z]? \S/;
 export const catOf = (title) => (String(title).match(TITLE_RE) || [])[1] || '?';
 export const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
-const scopeOf = (t) => (t && t.projects === 'chromium-only' ? 'chromium-only' : 'alle Browser');
+export const scopeOf = (t) => (t && t.projects === 'chromium-only' ? 'chromium-only' : 'alle Browser');
 
 /** Prüft Struktur und Regeln des Manifests. Gibt Fehlermeldungen zurück (leer = gültig). */
 export function validateManifest(m) {
@@ -92,36 +107,96 @@ export function coveredIds(text, prefix = 'MC') {
 }
 
 /**
+ * Kanonisierung (RECORD_CANON_VERSION cc.mc-record/1), QS-NP-B01:
+ *  - Datensatz: { v, id, type, base, before, after, decision, decisionExcerpt, authorization }
+ *    before/after: null oder { title, category, scope, inManifest } mit category = Präfix des Titels (F/B/R/L/I),
+ *    scope = effektive Browsergeltung ("alle Browser" | "chromium-only") aus dem zugehörigen Manifest
+ *    (before: Referenzmanifest base, after: Manifest des jeweiligen Stands), inManifest = Eintrag im Manifest vorhanden.
+ *    base = vollständige SHA des Referenzstands, gegen den die Änderung dokumentiert ist (BINDING_MANIFEST_REF).
+ *    decisionExcerpt mit zusammengefassten Leerzeichen (norm); authorization: Text oder null.
+ *  - Serialisierung: JSON ohne Leerraum, Objektschlüssel rekursiv nach Codepunkten sortiert, Texte Unicode-NFC, UTF-8.
+ *  - recordSha256 = SHA-256 (hex, klein) dieser Serialisierung. Begründung (rationale) und review sind nicht Teil des
+ *    Datensatzes: Sie beschreiben bzw. bestätigen ihn.
+ */
+export function canonicalJson(v) {
+  if (v === null || typeof v === 'boolean' || typeof v === 'number') return JSON.stringify(v);
+  if (typeof v === 'string') return JSON.stringify(v.normalize('NFC'));
+  if (Array.isArray(v)) return `[${v.map(canonicalJson).join(',')}]`;
+  if (typeof v === 'object') return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k.normalize('NFC'))}:${canonicalJson(v[k])}`).join(',')}}`;
+  throw new Error(`nicht kanonisierbarer Wert (${typeof v})`);
+}
+export function canonicalRecord(ch, { baseManifest, stateManifest, baseRef }) {
+  const side = (t, m) => {
+    if (!t || typeof t !== 'object' || typeof t.title !== 'string') return null;
+    const e = (m?.tests || []).find((x) => x && x.title === t.title);
+    return { title: t.title, category: catOf(t.title), scope: e ? scopeOf(e) : scopeOf(t), inManifest: !!e };
+  };
+  return { v: RECORD_CANON_VERSION, id: String(ch?.id ?? ''), type: String(ch?.type ?? ''), base: baseRef,
+    before: side(ch?.before, baseManifest), after: side(ch?.after, stateManifest),
+    decision: String(ch?.decision ?? ''), decisionExcerpt: norm(ch?.decisionExcerpt), authorization: ch?.authorization ? String(ch.authorization) : null };
+}
+export const recordSha256 = (rec) => sha256(Buffer.from(canonicalJson(rec), 'utf8'));
+/** Historische Datensätze am bestätigten Stand: Map id → { record, hash } und Gegenprobe-Hash über alle. */
+export function historicalRecords({ registry, baseManifest, stateManifest, baseRef }) {
+  const map = new Map();
+  for (const ch of Array.isArray(registry?.changes) ? registry.changes : []) {
+    const record = canonicalRecord(ch, { baseManifest, stateManifest, baseRef });
+    map.set(record.id, { record, hash: recordSha256(record) });
+  }
+  const setHash = sha256(Buffer.from(canonicalJson([...map].sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, x]) => ({ id, recordSha256: x.hash }))), 'utf8'));
+  return { map, setHash };
+}
+const isHistoricalEvidence = (ev) => ev && ev.commit === CONFIRMED_RECORDS_EVIDENCE.commit && ev.path === CONFIRMED_RECORDS_EVIDENCE.path && ev.decision === CONFIRMED_RECORDS_EVIDENCE.decision;
+
+/**
  * Prüft eine behauptete Bestätigung (review) eines Registereintrags.
  * evidenceReader({commit, path}) → { ok, text?, reason? } liest eine Datei an einem Commit, der zu main gehören muss.
- * Verlangt: status "bestätigt", by ∈ APPROVERS, Beleg (Commit/Datei/wörtlicher Auszug) und bestätigende Entscheidung
- * (Entscheidung/wörtlicher Auszug im DECISION_LOG desselben Commits), die die Änderungs-ID ausdrücklich nennt.
+ * Verlangt: status "bestätigt", by ∈ APPROVERS, Beleg (vollständige Commit-SHA/Datei/wörtlicher Auszug) und bestätigende
+ * Entscheidung (Entscheidung/wörtlicher Auszug im DECISION_LOG desselben Commits), die die Änderungs-ID ausdrücklich nennt.
+ * QS-NP-B01: Zusätzlich muss die Bestätigung an genau diesen Datensatz gebunden sein (binding.recordHash):
+ *  - historischer Beleg (CONFIRMED_RECORDS_EVIDENCE): nur für IDs des bestätigten Stands und nur, wenn der kanonische
+ *    Hash exakt dem historischen Datensatz entspricht (binding.historical);
+ *  - jeder andere Beleg: der wörtlich belegte Prüfberichts- oder Entscheidungsauszug muss den kanonischen Hash nennen.
  * Rückgabe: Liste von Mängeln (leer = formal belegt). Ob die Bestätigung inhaltlich zutrifft, prüft kein Skript.
  */
-export function verifyConfirmation(id, rv, evidenceReader) {
+export function verifyConfirmation(id, rv, evidenceReader, binding = {}) {
   const errs = [];
   if (!rv || rv.status !== 'bestätigt') return ['keine bestätigte Prüfung (review.status ≠ "bestätigt")'];
   if (!APPROVERS.includes(rv.by)) errs.push(`Bestätigung durch nicht freigabeberechtigte Person (${JSON.stringify(rv.by)})`);
   const ev = rv.evidence;
   if (!ev || typeof ev !== 'object') return [...errs, 'Beleg (review.evidence) fehlt'];
-  if (!/^[0-9a-f]{40}$/.test(ev.commit || '')) errs.push('Beleg: vollständige Commit-SHA (40 Zeichen) erforderlich');
+  if (!SHA40_RE.test(ev.commit || '')) errs.push('Beleg: vollständige Commit-SHA (40 Zeichen) erforderlich');
   if (!/^docs\/reviews\/[\w.-]+\.md$/.test(ev.path || '')) errs.push('Beleg: Prüfbericht unter docs/reviews/*.md erforderlich');
   if (norm(ev.excerpt).length < 20) errs.push('Beleg: wörtlicher Auszug aus dem Prüfbericht (mind. 20 Zeichen) erforderlich');
   if (!/^D-\d{3}$/.test(ev.decision || '')) errs.push('Beleg: bestätigende Entscheidung (D-xxx) erforderlich');
   if (norm(ev.decisionExcerpt).length < 10) errs.push('Beleg: wörtlicher Auszug der bestätigenden Entscheidung erforderlich');
+  if (!/^[0-9a-f]{64}$/.test(binding.recordHash || '')) errs.push('Bindung: kanonischer Datensatzhash nicht ermittelbar (interner Fehler)');
   if (errs.length) return errs;
   const rep = evidenceReader({ commit: ev.commit, path: ev.path });
   if (!rep.ok) errs.push(`Beleg nicht prüfbar: ${rep.reason}`);
-  else if (!norm(rep.text).includes(norm(ev.excerpt))) errs.push(`Auszug steht nicht wörtlich in ${ev.path}@${ev.commit.slice(0, 7)}`);
+  else if (!norm(rep.text).includes(norm(ev.excerpt))) errs.push(`Auszug steht nicht wörtlich in ${ev.path}@${ev.commit}`);
   const log = evidenceReader({ commit: ev.commit, path: 'docs/DECISION_LOG.md' });
   if (!log.ok) errs.push(`DECISION_LOG am Beleg-Commit nicht prüfbar: ${log.reason}`);
   else {
     const dt = decisionText(log.text, ev.decision);
-    if (!dt) errs.push(`Entscheidung ${ev.decision} nicht im DECISION_LOG@${ev.commit.slice(0, 7)}`);
+    if (!dt) errs.push(`Entscheidung ${ev.decision} nicht im DECISION_LOG@${ev.commit}`);
     else if (!norm(dt).includes(norm(ev.decisionExcerpt))) errs.push(`Auszug steht nicht wörtlich in ${ev.decision}`);
     else if (!coveredIds(ev.decisionExcerpt, id.slice(0, 2)).has(id) && !coveredIds(ev.excerpt, id.slice(0, 2)).has(id)) errs.push(`weder Entscheidungs- noch Prüfberichtsauszug nennt ${id} ausdrücklich`);
   }
+  // Bindung an den Datensatz
+  if (isHistoricalEvidence(ev)) {
+    const h = binding.historical instanceof Map ? binding.historical.get(id) : undefined;
+    if (!h) errs.push(`historische Bestätigung (${CONFIRMED_RECORDS_EVIDENCE.decision}) gilt nur für Datensätze des bestätigten Stands ${CONFIRMED_RECORDS_REF}; ${id} ist dort nicht enthalten`);
+    else if (h.hash !== binding.recordHash) errs.push(`Datensatz weicht vom bestätigten Stand ${CONFIRMED_RECORDS_REF} ab (kanonischer Hash ${binding.recordHash} ≠ bestätigt ${h.hash}${diffFields(h.record, binding.record)}) – Bestätigung nicht übertragbar`);
+  } else if (!norm(ev.excerpt).includes(binding.recordHash) && !norm(ev.decisionExcerpt).includes(binding.recordHash)) {
+    errs.push(`Beleg nennt den kanonischen Datensatzhash ${binding.recordHash} nicht (Bestätigung nicht an diesen Datensatz gebunden)`);
+  }
   return errs;
+}
+function diffFields(a, b) {
+  if (!a || !b) return '';
+  const d = Object.keys(a).filter((k) => canonicalJson(a[k]) !== canonicalJson(b[k]));
+  return d.length ? `; abweichend: ${d.join(', ')}` : '';
 }
 
 /**
@@ -131,7 +206,7 @@ export function verifyConfirmation(id, rv, evidenceReader) {
  * Eine weiterhin bestehende Pflichtklassifizierung des Nachfolgers gilt nicht als Nachweis gleichwertiger Abdeckung.
  * Jede behauptete Bestätigung (auch bei Verschärfungen) muss belegbar sein.
  */
-export function checkChangeRegistry({ base, cur, registry, decisionLog, evidenceReader, refLabel }) {
+export function checkChangeRegistry({ base, cur, registry, decisionLog, evidenceReader, refLabel, baseRef = BINDING_MANIFEST_REF, historical = new Map() }) {
   const violations = [];
   const table = [];
   const d = diffManifests(base, cur);
@@ -177,13 +252,16 @@ export function checkChangeRegistry({ base, cur, registry, decisionLog, evidence
     if (ch?.type === 'scope' && after && before && after.title !== before.title) errs.push('scope: Titel muss gleich bleiben');
     // QS-INT-001: betrifft eine Pflichtprüfung der Referenz → belegte Bestätigung erforderlich
     const affectsMandatory = !!(before && MANDATORY.has(bCat) && (ch?.type !== 'scope' || (scopeOf(before) === 'alle Browser' && scopeOf(after) === 'chromium-only')));
-    const confErrs = rv.status === 'bestätigt' ? verifyConfirmation(id, rv, evidenceReader) : [];
+    const record = canonicalRecord(ch, { baseManifest: base, stateManifest: cur, baseRef });
+    const recordHash = recordSha256(record);
+    const confErrs = rv.status === 'bestätigt' ? verifyConfirmation(id, rv, evidenceReader, { record, recordHash, historical }) : [];
     if (rv.status === 'bestätigt' && confErrs.length) errs.push(`behauptete Bestätigung nicht belegt: ${confErrs.join('; ')}`);
     if (affectsMandatory && rv.status !== 'bestätigt') errs.push(`Entfernung/Ersetzung/Einschränkung der Pflichtprüfung "${before.title}" erfordert eine belegte bestätigte inhaltliche Prüfung (auch wenn der Nachfolger ${aCat ? `Kategorie ${aCat} hat` : 'fehlt'})`);
     for (const e of errs) violations.push(`${id}: ${e}`);
     table.push({ id, type: ch?.type, before: before ? `${before.title} [${bCat}, ${scopeOf(before)}]` : '–', after: after ? `${after.title} [${aCat}, ${scopeOf(after)}]` : '–',
       decision: ch?.decision || '–', authorization: ch?.authorization || '–', mandatory: affectsMandatory ? 'ja' : 'nein',
       review: `${rv.status || '–'}${rv.by ? ` (${rv.by})` : ''}${rv.status === 'bestätigt' && !confErrs.length ? ` · Beleg ${rv.evidence.path}@${rv.evidence.commit.slice(0, 7)}, ${rv.evidence.decision}` : ''}`,
+      recordSha256: recordHash, bound: rv.status === 'bestätigt' && !confErrs.length ? (isHistoricalEvidence(rv.evidence) ? `historisch ${CONFIRMED_RECORDS_REF}` : 'Hash im Beleg') : '–',
       formal: errs.length ? 'Verstoß' : 'vollständig' });
   }
   for (const t of d.removed) { const n = coveredRemoved.get(t.title) || 0; if (n !== 1) violations.push(`Entfernung gegenüber ${refLabel} ${n ? 'mehrfach' : 'nicht'} im Änderungsregister dokumentiert: "${t.title}" [${catOf(t.title)}]`); }
@@ -194,9 +272,10 @@ export function checkChangeRegistry({ base, cur, registry, decisionLog, evidence
 
 /**
  * Pflichtprüfungen einer weiteren Referenz (z. B. Integrationsstand 76575b0, vorheriger Push, PR-Basis) dürfen nur entfallen
- * oder eingeschränkt werden, wenn ein Registereintrag mit diesem before-Titel eine belegte Bestätigung hat.
+ * oder eingeschränkt werden, wenn ein Registereintrag mit diesem before-Titel eine belegte, an genau diesen Datensatz
+ * gebundene Bestätigung hat (QS-NP-B01). bindBase = Manifest am Referenzstand BINDING_MANIFEST_REF (Vorher-Seite).
  */
-export function checkMandatoryKept({ ref, refLabel, cur, registry, evidenceReader }) {
+export function checkMandatoryKept({ ref, refLabel, cur, registry, evidenceReader, bindBase, baseRef = BINDING_MANIFEST_REF, historical = new Map() }) {
   const violations = []; let kept = 0; let total = 0;
   for (const t of ref.tests || []) {
     if (!MANDATORY.has(catOf(t.title))) continue;
@@ -204,9 +283,16 @@ export function checkMandatoryKept({ ref, refLabel, cur, registry, evidenceReade
     const now = (cur.tests || []).find((c) => c.title === t.title);
     const reduced = !now || (now.projects === 'chromium-only' && t.projects !== 'chromium-only');
     if (!reduced) { kept++; continue; }
-    const entry = (registry?.changes || []).find((c) => c?.before?.title === t.title);
-    const conf = entry ? verifyConfirmation(entry.id, entry.review, evidenceReader) : ['kein Registereintrag'];
-    if (conf.length) violations.push(`Pflichtprüfung gegenüber ${refLabel} entfernt/eingeschränkt ohne belegte Bestätigung: "${t.title}" (${conf[0]})`);
+    const entries = (Array.isArray(registry?.changes) ? registry.changes : []).filter((c) => c?.before?.title === t.title);
+    let firstErr = entries.length ? null : 'kein Registereintrag';
+    let ok = false;
+    for (const entry of entries) {
+      const record = canonicalRecord(entry, { baseManifest: bindBase || ref, stateManifest: cur, baseRef });
+      const conf = verifyConfirmation(String(entry.id), entry.review, evidenceReader, { record, recordHash: recordSha256(record), historical });
+      if (!conf.length) { ok = true; break; }
+      firstErr = firstErr || `${entry.id}: ${conf[0]}`;
+    }
+    if (!ok) violations.push(`Pflichtprüfung gegenüber ${refLabel} entfernt/eingeschränkt ohne belegte, an den Datensatz gebundene Bestätigung: "${t.title}" (${firstErr})`);
   }
   return { violations, kept, total };
 }

@@ -1,20 +1,40 @@
-// Strukturelle und semantische Validierung von Playwright-JSON-Berichten (QS-WO003-005, nachgebessert QS-INT-003/D-047).
-// Grundlage: tatsächliches Format des JSON-Reporters von Playwright 1.63, geprüft an gültigen Originalberichten.
-//   Pflicht (immer vorhanden): Wurzel {config, suites, errors, stats}; config.version, config.projects[].{name, retries};
-//     stats.{startTime, duration, expected, unexpected, flaky, skipped}; suite.title; spec.{title, ok, tests};
-//     test.{projectName, expectedStatus, status, annotations, results}; result.{workerIndex, status, duration, errors,
-//     retry, startTime, annotations, attachments, stdout, stderr}; annotation.type.
-//   Optional: suite.{file, line, column, specs, suites}; spec.{id, file, line, column, tags}; test.{projectId, timeout};
-//     result.{parallelIndex, error, errorLocation}; annotation.{description, location}; error.{message, stack, location,
-//     snippet, value, cause}.
+// Strukturelle und semantische Validierung von Playwright-JSON-Berichten (QS-WO003-005, nachgebessert QS-INT-003/D-047,
+// QS-NP-B02/D-048/D-049).
+// Formatgrundlage (Klarstellung D-049): Playwright-Version laut qa/package-lock.json = PLAYWRIGHT_VERSION (1.63.0);
+// offizielle Typdefinitionen node_modules/playwright/types/testReporter.d.ts (JSONReport, JSONReportSuite,
+// JSONReportSpec, JSONReportTest, JSONReportError, JSONReportTestResult, JSONReportTestStep, JSONReportSTDIOEntry,
+// TestError) und test.d.ts (Location, TestAnnotation, TestStatus); abgeglichen mit realen CI-Berichten aller drei Browser.
+//   Pflicht laut Typdefinition (fehlend oder falscher Typ → Bericht ungültig):
+//     JSONReport {config, suites, errors: TestError[], stats{startTime, duration, expected, unexpected, flaky, skipped}};
+//     config.version (FullConfig.version); config.projects[] {name, retries} (für die Auswertung erforderlich);
+//       Bewusste Grenze: Die laut Typdefinition ebenfalls vorhandenen Konfigurationsangaben der Projekte (outputDir,
+//       repeatEach, metadata, id, testDir, testIgnore, testMatch, timeout) beeinflussen die Auswertung nicht; sie werden
+//       typgeprüft, wenn vorhanden (id muss dem Namen entsprechen), ihr Fehlen allein führt nicht zur Ablehnung.
+//       Übrige config-Felder (FullConfig) werden nicht ausgewertet;
+//     JSONReportSuite {title, file, column, line, specs}, optional suites;
+//     JSONReportSpec {tags: string[], title, ok, tests, id, file, line, column};
+//     JSONReportTest {timeout, annotations, expectedStatus, projectName, projectId, results, status};
+//     JSONReportTestResult {workerIndex, parallelIndex, status, duration, errors: JSONReportError[], stdout, stderr, retry,
+//       startTime, attachments, annotations}, optional shardIndex, error: TestError, errorLocation: Location,
+//       steps: JSONReportTestStep[];
+//     JSONReportError {message: string, location?: Location};
+//     TestError {message?, stack?, value?, snippet?: string, location?: Location, cause?: TestError} (mind. eines von
+//       message/stack/value; cause rekursiv, Tiefe begrenzt);
+//     Location {file: string, line: Ganzzahl ≥ 0, column: Ganzzahl ≥ 0};
+//     JSONReportSTDIOEntry {text: string} | {buffer: string} (genau eine Variante);
+//     Attachment {name: string, contentType: string, path?: string, body?: string};
+//     TestAnnotation {type: string, description?: string, location?: Location};
+//     JSONReportTestStep {title: string, duration: endliche Zahl, subtitle?: string, error?: TestError, steps?: Schritte}.
+//   Zusätzliche, in den Typdefinitionen nicht vorgesehene Felder werden nicht abgelehnt (keine pauschale Ablehnung).
 // Semantik:
 //   - test.status ∈ expected|unexpected|flaky|skipped und aus den Ergebnissen ableitbar; stats zählt je Kategorie.
 //   - result.status/expectedStatus ∈ passed|failed|timedOut|skipped|interrupted; result.retry = Index.
 //   - passed: keine Fehler; failed/timedOut: mindestens eine Fehlerangabe; skipped: keine Fehler.
 //   - Übersprungene Ergebnisse nur bei expectedStatus "skipped" (Laufzeit-Skip) – sonst widersprüchlich;
 //     expectedStatus "skipped" erfordert eine Annotation "skip" oder "fixme" und ausschließlich übersprungene Ergebnisse.
-//   - spec.ok = kein Test "unexpected". Projekt-ID (falls vorhanden) = Projektname.
+//   - spec.ok = kein Test "unexpected". Projekt-ID = Projektname.
 //   - Bekannte Annotationen: "info" (Text), "a11y-capture" (JSON {browser = Projekt, state, findings[]}).
+export const PLAYWRIGHT_VERSION = '1.63.0';
 export const RESULT_STATUSES = new Set(['passed', 'failed', 'timedOut', 'skipped', 'interrupted']);
 export const TEST_STATUSES = new Set(['expected', 'unexpected', 'flaky', 'skipped']);
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -33,20 +53,58 @@ export function derivedTestStatus(t) {
   return 'unexpected';
 }
 
-/** Fehlerobjekt (TestError): Objekt mit message/stack als Text, optional location/snippet/value. */
-function checkError(e, where, E) {
+const MAX_CAUSE_DEPTH = 20;
+/** Location {file, line, column}. */
+function checkLocation(l, where, E) {
+  if (!isObj(l)) { E(`${where}: Location ist kein Objekt (${safe(l)})`); return; }
+  if (!isStr(l.file) || !l.file) E(`${where}: Location.file fehlt oder ist kein Text (${safe(l.file)})`);
+  if (!isNonNegInt(l.line)) E(`${where}: Location.line fehlt oder ist keine nichtnegative Ganzzahl (${safe(l.line)})`);
+  if (!isNonNegInt(l.column)) E(`${where}: Location.column fehlt oder ist keine nichtnegative Ganzzahl (${safe(l.column)})`);
+}
+/** TestError (Wurzel-errors, result.error, step.error, cause). */
+function checkError(e, where, E, depth = 0) {
   if (!isObj(e)) { E(`${where}: Fehlerobjekt ist kein Objekt (${safe(e)})`); return; }
   if (!('message' in e) && !('stack' in e) && !('value' in e)) E(`${where}: Fehlerobjekt ohne message/stack/value`);
   for (const k of ['message', 'stack', 'snippet', 'value']) if (k in e && !isStr(e[k])) E(`${where}: ${k} ist kein Text (${safe(e[k])})`);
-  if ('location' in e && !isObj(e.location)) E(`${where}: location ist kein Objekt`);
+  if ('location' in e) checkLocation(e.location, `${where} location`, E);
+  if ('cause' in e) { if (depth >= MAX_CAUSE_DEPTH) E(`${where}: cause-Kette tiefer als ${MAX_CAUSE_DEPTH}`); else checkError(e.cause, `${where} cause`, E, depth + 1); }
 }
-
-/** Annotation: {type: Text, description?: Text, location?: Objekt}; bekannte Typen inhaltlich geprüft. */
+/** JSONReportError (Elemente von result.errors): {message: string, location?: Location}. */
+function checkReportError(e, where, E) {
+  if (!isObj(e)) { E(`${where}: Fehlerobjekt ist kein Objekt (${safe(e)})`); return; }
+  if (!isStr(e.message)) E(`${where}: message fehlt oder ist kein Text (${safe(e.message)})`);
+  if ('location' in e) checkLocation(e.location, `${where} location`, E);
+}
+/** JSONReportSTDIOEntry: genau eines von {text: string} | {buffer: string}. */
+function checkStdio(x, where, E) {
+  if (!isObj(x)) { E(`${where}: Ausgabeeintrag ist kein Objekt (${safe(x)})`); return; }
+  const hasText = 'text' in x; const hasBuf = 'buffer' in x;
+  if (hasText === hasBuf) E(`${where}: Ausgabeeintrag muss genau eines von text/buffer enthalten`);
+  else if (hasText && !isStr(x.text)) E(`${where}: text ist kein Text (${safe(x.text)})`);
+  else if (hasBuf && !isStr(x.buffer)) E(`${where}: buffer ist kein Text (${safe(x.buffer)})`);
+}
+/** Anhang {name, contentType, path?, body?}. */
+function checkAttachment(a, where, E) {
+  if (!isObj(a)) { E(`${where}: Anhang ist kein Objekt (${safe(a)})`); return; }
+  if (!isStr(a.name)) E(`${where}: Anhang-name fehlt oder ist kein Text (${safe(a.name)})`);
+  if (!isStr(a.contentType)) E(`${where}: Anhang-contentType fehlt oder ist kein Text (${safe(a.contentType)})`);
+  for (const k of ['path', 'body']) if (k in a && !isStr(a[k])) E(`${where}: Anhang-${k} ist kein Text (${safe(a[k])})`);
+}
+/** JSONReportTestStep (rekursiv). */
+function checkStep(st, where, E, depth = 0) {
+  if (!isObj(st)) { E(`${where}: Schritt ist kein Objekt (${safe(st)})`); return; }
+  if (!isStr(st.title)) E(`${where}: Schritt-title fehlt oder ist kein Text`);
+  if (typeof st.duration !== 'number' || !Number.isFinite(st.duration)) E(`${where}: Schritt-duration fehlt oder ist keine endliche Zahl (${safe(st.duration)})`);
+  if ('subtitle' in st && !isStr(st.subtitle)) E(`${where}: Schritt-subtitle ist kein Text`);
+  if ('error' in st) checkError(st.error, `${where} error`, E);
+  if ('steps' in st) { if (!Array.isArray(st.steps)) E(`${where}: steps ist kein Array`); else if (depth >= 50) E(`${where}: Schrittverschachtelung zu tief`); else st.steps.forEach((c, i) => checkStep(c, `${where} steps[${i}]`, E, depth + 1)); }
+}
+/** TestAnnotation {type, description?, location?}; bekannte Typen inhaltlich geprüft. */
 function checkAnnotation(a, where, project, E) {
   if (!isObj(a)) { E(`${where}: Annotation ist kein Objekt (${safe(a)})`); return; }
   if (!isStr(a.type) || !a.type) E(`${where}: Annotation ohne type`);
   if ('description' in a && !isStr(a.description)) E(`${where}: Annotation-description ist kein Text (${safe(a.description)})`);
-  if ('location' in a && !isObj(a.location)) E(`${where}: Annotation-location ist kein Objekt`);
+  if ('location' in a) checkLocation(a.location, `${where} Annotation-location`, E);
   if (a.type === 'info' && !isStr(a.description)) E(`${where}: info-Annotation ohne Text`);
   if (a.type === 'a11y-capture') {
     let c = null;
@@ -75,6 +133,13 @@ export function validateReport(j, label, { expectedRetries = 0 } = {}) {
     else for (const [i, p] of j.config.projects.entries()) {
       if (!isObj(p) || !isStr(p.name) || !p.name) { E(`config.projects[${i}] ohne name`); continue; }
       if (p.retries !== expectedRetries) E(`Projekt ${p.name}: retries=${safe(p.retries)} (erwartet ${expectedRetries})`);
+      // Konfigurationsangaben ohne Einfluss auf die Auswertung: Typprüfung, wenn vorhanden (siehe Kopfkommentar)
+      for (const k of ['outputDir', 'id', 'testDir']) if (k in p && !isStr(p[k])) E(`Projekt ${p.name}: ${k} ist kein Text`);
+      if ('id' in p && p.id !== p.name) E(`Projekt ${p.name}: id ${safe(p.id)} ≠ name`);
+      if ('repeatEach' in p && (!isInt(p.repeatEach) || p.repeatEach < 1)) E(`Projekt ${p.name}: repeatEach ist keine positive Ganzzahl`);
+      if ('timeout' in p && !isNonNegNum(p.timeout)) E(`Projekt ${p.name}: timeout ist keine nichtnegative Zahl`);
+      if ('metadata' in p && !isObj(p.metadata)) E(`Projekt ${p.name}: metadata ist kein Objekt`);
+      for (const k of ['testIgnore', 'testMatch']) if (k in p && (!Array.isArray(p[k]) || !p[k].every(isStr))) E(`Projekt ${p.name}: ${k} ist keine Textliste`);
     }
     // stats
     if (!isDate(j.stats.startTime)) E(`stats.startTime fehlt oder ist kein Zeitstempel (${safe(j.stats.startTime)})`);
@@ -85,26 +150,27 @@ export function validateReport(j, label, { expectedRetries = 0 } = {}) {
     const walk = (s, where) => {
       if (!isObj(s)) { E(`${where}: Suite ist kein Objekt`); return; }
       if (!isStr(s.title)) E(`${where}: Suite ohne title`);
-      if ('file' in s && !isStr(s.file)) E(`${where}: file ist kein Text`);
-      for (const k of ['line', 'column']) if (k in s && !isNonNegInt(s[k])) E(`${where}: ${k} ist keine Ganzzahl`);
+      if (!isStr(s.file)) E(`${where}: file fehlt oder ist kein Text`);
+      for (const k of ['line', 'column']) if (!isNonNegInt(s[k])) E(`${where}: ${k} fehlt oder ist keine Ganzzahl`);
       if ('suites' in s && !Array.isArray(s.suites)) E(`${where}: suites ist kein Array`);
-      if ('specs' in s && !Array.isArray(s.specs)) E(`${where}: specs ist kein Array`);
+      if (!Array.isArray(s.specs)) E(`${where}: specs fehlt oder ist kein Array`);
       (Array.isArray(s.suites) ? s.suites : []).forEach((c, i) => walk(c, `${where}/suites[${i}]`));
       for (const [si, sp] of (Array.isArray(s.specs) ? s.specs : []).entries()) {
         const w = `${where}/specs[${si}]`;
         if (!isObj(sp)) { E(`${w}: Spec ist kein Objekt`); continue; }
         if (!isStr(sp.title) || !sp.title) { E(`${w}: Spec ohne title`); continue; }
         if (typeof sp.ok !== 'boolean') E(`${w} "${sp.title}": ok fehlt oder ist kein Boolean`);
-        if ('tags' in sp && (!Array.isArray(sp.tags) || !sp.tags.every(isStr))) E(`${w} "${sp.title}": tags ungültig`);
-        for (const k of ['id', 'file']) if (k in sp && !isStr(sp[k])) E(`${w} "${sp.title}": ${k} ist kein Text`);
+        if (!Array.isArray(sp.tags) || !sp.tags.every(isStr)) E(`${w} "${sp.title}": tags ungültig oder fehlend`);
+        for (const k of ['id', 'file']) if (!isStr(sp[k])) E(`${w} "${sp.title}": ${k} fehlt oder ist kein Text`);
+        for (const k of ['line', 'column']) if (!isNonNegInt(sp[k])) E(`${w} "${sp.title}": ${k} fehlt oder ist keine Ganzzahl`);
         if (!Array.isArray(sp.tests) || sp.tests.length === 0) { E(`${w} "${sp.title}": tests fehlt oder ist leer`); continue; }
         let anyUnexpected = false;
         for (const [ti, t] of sp.tests.entries()) {
           const tw = `"${sp.title}" tests[${ti}]`;
           if (!isObj(t)) { E(`${tw}: Test ist kein Objekt`); continue; }
           if (!isStr(t.projectName) || !t.projectName) { E(`${tw}: projectName fehlt`); continue; }
-          if ('projectId' in t && t.projectId !== t.projectName) E(`${tw}: projectId ${safe(t.projectId)} ≠ projectName ${t.projectName}`);
-          if ('timeout' in t && !isNonNegNum(t.timeout)) E(`${tw}: timeout ungültig`);
+          if (t.projectId !== t.projectName) E(`${tw}: projectId ${safe(t.projectId)} ≠ projectName ${t.projectName}`);
+          if (!isNonNegNum(t.timeout)) E(`${tw}: timeout fehlt oder ist ungültig`);
           if (!RESULT_STATUSES.has(t.expectedStatus)) E(`${tw}: ungültiger expectedStatus ${safe(t.expectedStatus)}`);
           if (!TEST_STATUSES.has(t.status)) E(`${tw}: ungültiger Teststatus ${safe(t.status)}`);
           if (!Array.isArray(t.annotations)) E(`${tw}: annotations fehlt oder ist kein Array`);
@@ -119,10 +185,15 @@ export function validateReport(j, label, { expectedRetries = 0 } = {}) {
             if (!isNonNegNum(r.duration)) E(`${rw}: duration fehlt oder ist keine nichtnegative Zahl (${safe(r.duration)})`);
             if (!isDate(r.startTime)) E(`${rw}: startTime fehlt oder ist kein Zeitstempel`);
             if (!isInt(r.workerIndex) || r.workerIndex < -1) E(`${rw}: workerIndex ungültig (${safe(r.workerIndex)})`);
-            if ('parallelIndex' in r && (!isInt(r.parallelIndex) || r.parallelIndex < -1)) E(`${rw}: parallelIndex ungültig`);
+            if (!isInt(r.parallelIndex) || r.parallelIndex < -1) E(`${rw}: parallelIndex fehlt oder ist ungültig`);
+            if ('shardIndex' in r && !isNonNegInt(r.shardIndex)) E(`${rw}: shardIndex ist keine nichtnegative Ganzzahl`);
             for (const k of ['errors', 'annotations', 'attachments', 'stdout', 'stderr']) if (!Array.isArray(r[k])) E(`${rw}: ${k} fehlt oder ist kein Array`);
-            if (Array.isArray(r.errors)) r.errors.forEach((e, ei) => checkError(e, `${rw} errors[${ei}]`, E));
+            if (Array.isArray(r.errors)) r.errors.forEach((e, ei) => checkReportError(e, `${rw} errors[${ei}]`, E));
             if ('error' in r) checkError(r.error, `${rw} error`, E);
+            if ('errorLocation' in r) checkLocation(r.errorLocation, `${rw} errorLocation`, E);
+            for (const k of ['stdout', 'stderr']) if (Array.isArray(r[k])) r[k].forEach((x, xi) => checkStdio(x, `${rw} ${k}[${xi}]`, E));
+            if (Array.isArray(r.attachments)) r.attachments.forEach((a, ai) => checkAttachment(a, `${rw} attachments[${ai}]`, E));
+            if ('steps' in r) { if (!Array.isArray(r.steps)) E(`${rw}: steps ist kein Array`); else r.steps.forEach((st, si2) => checkStep(st, `${rw} steps[${si2}]`, E)); }
             if (Array.isArray(r.annotations)) r.annotations.forEach((a, ai) => checkAnnotation(a, `${rw} annotations[${ai}]`, t.projectName, E));
             const nErr = (Array.isArray(r.errors) ? r.errors.length : 0) + ('error' in r ? 1 : 0);
             if (r.status === 'passed' && nErr) E(`${rw}: Ergebnis "passed" enthält Fehlerangaben (widersprüchlich)`);
@@ -157,5 +228,8 @@ export function validateReport(j, label, { expectedRetries = 0 } = {}) {
 
 /** Kennzahlen eines gültigen Berichts für die Konsistenzprüfung des CI-Gates. */
 export function reportFigures(j) {
-  return { expected: j.stats.expected, unexpected: j.stats.unexpected, flaky: j.stats.flaky, skipped: j.stats.skipped, globalErrors: j.errors.length, startTime: j.stats.startTime };
+  const results = [];
+  const walk = (s) => { (s.suites || []).forEach(walk); for (const sp of s.specs || []) for (const t of sp.tests || []) for (const r of t.results || []) results.push({ title: sp.title, startTime: r.startTime, duration: r.duration }); };
+  (j.suites || []).forEach(walk);
+  return { expected: j.stats.expected, unexpected: j.stats.unexpected, flaky: j.stats.flaky, skipped: j.stats.skipped, globalErrors: j.errors.length, startTime: j.stats.startTime, duration: j.stats.duration, results };
 }

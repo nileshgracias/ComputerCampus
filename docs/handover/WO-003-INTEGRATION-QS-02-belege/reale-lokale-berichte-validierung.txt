@@ -1,0 +1,3 @@
+Lokale reale Playwright-Berichte (qa/reports, nicht versioniert), Validierung mit report-lib (PLAYWRIGHT_VERSION 1.63.0):
+results-chromium.json sha256 d13bdd2f5f8b8fd26943700f43ec7efdcc52531c91f12fdbe8ac7edb4337ed14 version 1.63.0 Tests 16 Befunde 0
+results-formatprobe.json sha256 84d811efa55a8be5776633bc10c418e7d59dd25ae71e7fdbba892d3b8a23189b version 1.63.0 Tests 4 Befunde 0

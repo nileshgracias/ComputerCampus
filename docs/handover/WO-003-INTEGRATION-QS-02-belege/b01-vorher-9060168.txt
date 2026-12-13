@@ -1,0 +1,69 @@
+=== Teil 1: isolierte Funktionen (synthetisch) ===
+B01-T03 isoliert (bestätigter Datensatz F-02 → F-09, unverändert) → violations: []
+B01-T03 isoliert verifyConfirmation(MC-001): []
+B01-T01a isoliert (after nachträglich F-08 statt F-09) → violations: []
+B01-T01b isoliert (before nachträglich F-03 statt F-02) → violations: []
+B01-T01 isoliert: Signatur verifyConfirmation (Parameteranzahl): 3
+B01-T02 Ausgangslage isoliert (MC-001–003 Ergänzungen, bestätigt) → violations: []
+B01-T02 isoliert (MC-003-Bestätigung deckt nun Wegfall der Pflichtprüfung F-02) → violations: []
+B01-T02 isoliert checkMandatoryKept: {"violations":[],"kept":2,"total":3}
+
+=== Teil 2: check-manifest.mjs im temporären Klon (Prüfstand 9060168) ===
+HEAD: "9060168564171837e5781b3db96fe7ee4e7a3b1e"
+origin/main: "1dfd1054cc978d27a1c145c379d39944b0c1ae5e"
+Argumente (wie CI bei Push): ["--base=9060168564171837e5781b3db96fe7ee4e7a3b1e","--base=a230e79ad8d6ad92a15d00afd78ba2ffded12ef5"]
+--- B01-T03 integriert: unveränderter Stand
+$ (cd /tmp/qs02-before/qa && node tools/check-manifest.mjs --base=9060168564171837e5781b3db96fe7ee4e7a3b1e --base=a230e79ad8d6ad92a15d00afd78ba2ffded12ef5)
+Exit 0
+# Manifestprüfung: ✅ formal gültig
+- Verbindliche Referenz 0d288bf: 98 Einträge (80 Pflicht) → aktuell 114 (98 Pflicht); entfernt 2, ergänzt 18, Geltungsbereich geändert 0.
+- Pflichtprüfungen der Referenz 0d288bf unverändert vorhanden: 80 von 80.
+- Pflichtprüfungen der Integrationsreferenz 76575b0 unverändert vorhanden: 98 von 98.
+- Referenz 906016856417: 0 entfallene/eingeschränkte Pflichtprüfungen, davon unbelegt 0.
+- Referenz a230e79ad8d6 enthält kein Manifest.
+- Altbestand AB-001: Referenz 76575b0:qa/a11y-baseline.json, SHA-256 cef461e351d5…, 96 Befundkennungen.
+- Aktueller Altbestand gegenüber Referenz: 96 Kennungen, 0 zusätzlich, 0 entfallen (behoben/entfernt).
+- Anker-Konstanten: main enthält noch keine Prüfwerkzeuge – Vergleich erst nach Integration möglich (Grenze, siehe QS-INT-006).
+| MC-001 | reclassified | I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | vollständig |
+| MC-002 | reclassified | I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | vollständig |
+| MC-003 | added | – | F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | vollständig |
+B01-T01 manipuliert MC-001: {"before":"I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)","after":"R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029)"}
+B01-T01 manipuliert MC-002: {"before":"I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)","after":"R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029)"}
+--- B01-T01 integriert: MC-001/MC-002 Nachfolger vertauscht, Bestätigung unverändert
+$ (cd /tmp/qs02-before/qa && node tools/check-manifest.mjs --base=9060168564171837e5781b3db96fe7ee4e7a3b1e --base=a230e79ad8d6ad92a15d00afd78ba2ffded12ef5)
+Exit 0
+# Manifestprüfung: ✅ formal gültig
+- Verbindliche Referenz 0d288bf: 98 Einträge (80 Pflicht) → aktuell 114 (98 Pflicht); entfernt 2, ergänzt 18, Geltungsbereich geändert 0.
+- Pflichtprüfungen der Referenz 0d288bf unverändert vorhanden: 80 von 80.
+- Pflichtprüfungen der Integrationsreferenz 76575b0 unverändert vorhanden: 98 von 98.
+- Referenz 906016856417: 0 entfallene/eingeschränkte Pflichtprüfungen, davon unbelegt 0.
+- Referenz a230e79ad8d6 enthält kein Manifest.
+- Altbestand AB-001: Referenz 76575b0:qa/a11y-baseline.json, SHA-256 cef461e351d5…, 96 Befundkennungen.
+- Aktueller Altbestand gegenüber Referenz: 96 Kennungen, 0 zusätzlich, 0 entfallen (behoben/entfernt).
+- Anker-Konstanten: main enthält noch keine Prüfwerkzeuge – Vergleich erst nach Integration möglich (Grenze, siehe QS-INT-006).
+| MC-001 | reclassified | I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | vollständig |
+| MC-002 | reclassified | I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | vollständig |
+| MC-003 | added | – | F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | vollständig |
+B01-T02 MC-003 vorher: {"type":"added","before":null,"after":"F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand","review":"bestätigt"}
+B01-T02 MC-003 nachher: {"type":"reclassified","before":"F-13 maus: Nicht-Bestehen bei 11/15 in einem Bereich, Fortschritt bleibt unverändert","after":"F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand","review":"bestätigt","evidence":"D-046"}
+--- B01-T02 integriert: Pflichtprüfung F-13 maus entfernt (Manifest + Testdefinition), Bestätigung von MC-003 wiederverwendet
+$ (cd /tmp/qs02-before/qa && node tools/check-manifest.mjs --base=9060168564171837e5781b3db96fe7ee4e7a3b1e --base=a230e79ad8d6ad92a15d00afd78ba2ffded12ef5)
+Exit 0
+# Manifestprüfung: ✅ formal gültig
+- Verbindliche Referenz 0d288bf: 98 Einträge (80 Pflicht) → aktuell 113 (97 Pflicht); entfernt 3, ergänzt 18, Geltungsbereich geändert 0.
+- Pflichtprüfungen der Referenz 0d288bf unverändert vorhanden: 79 von 80.
+- Pflichtprüfungen der Integrationsreferenz 76575b0 unverändert vorhanden: 97 von 98.
+- Referenz 906016856417: 1 entfallene/eingeschränkte Pflichtprüfungen, davon unbelegt 0.
+- Referenz a230e79ad8d6 enthält kein Manifest.
+- Altbestand AB-001: Referenz 76575b0:qa/a11y-baseline.json, SHA-256 cef461e351d5…, 96 Befundkennungen.
+- Aktueller Altbestand gegenüber Referenz: 96 Kennungen, 0 zusätzlich, 0 entfallen (behoben/entfernt).
+- Anker-Konstanten: main enthält noch keine Prüfwerkzeuge – Vergleich erst nach Integration möglich (Grenze, siehe QS-INT-006).
+| MC-001 | reclassified | I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | vollständig |
+| MC-002 | reclassified | I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | vollständig |
+| MC-003 | reclassified | F-13 maus: Nicht-Bestehen bei 11/15 in einem Bereich, Fortschritt bleibt unverändert [F, alle Browser] | F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | ja | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | vollständig |
+Klon nach Rücksetzung sauber (git status --short, ohne node_modules-Link): []
+
+=== Zusammenfassung (Annahme = keine Verstöße bzw. Exit 0) ===
+B01-T01 isoliert a/b: ANGENOMMEN (erwartet: Ablehnung) / ANGENOMMEN (erwartet: Ablehnung) · integriert: Exit 0 → ANGENOMMEN (erwartet: Ablehnung)
+B01-T02 isoliert: ANGENOMMEN (erwartet: Ablehnung) (Ausgangslage gültig) · integriert: Exit 0 → ANGENOMMEN (erwartet: Ablehnung)
+B01-T03 isoliert: angenommen (erwartet) · integriert: Exit 0 → angenommen (erwartet)

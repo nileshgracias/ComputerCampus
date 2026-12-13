@@ -1,0 +1,134 @@
+=== Teil 1: validateReport isoliert ===
+Ausgangsbericht (chromium):
+{"config":{"version":"1.63.0","projects":[{"name":"chromium","retries":0}]},"suites":[{"title":"x.spec.mjs","file":"x.spec.mjs","column":0,"line":0,"specs":[{"title":"F-01 Fiktive Funktion","ok":true,"tags":[],"tests":[{"timeout":30000,"annotations":[],"expectedStatus":"passed","projectId":"chromium","projectName":"chromium","results":[{"workerIndex":0,"parallelIndex":0,"status":"passed","duration":12,"errors":[],"stdout":[{"text":"Fiktive Ausgabe\n"}],"stderr":[],"retry":0,"startTime":"2026-12-12T10:00:30.000Z","annotations":[],"attachments":[{"name":"fiktiver-anhang","contentType":"text/plain","body":"ZmlrdGl2"}]}],"status":"expected"}],"id":"a1","file":"x.spec.mjs","line":5,"column":1},{"title":"F-02 Fiktive Funktion","ok":false,"tags":[],"tests":[{"timeout":30000,"annotations":[],"expectedStatus":"passed","projectId":"chromium","projectName":"chromium","results":[{"workerIndex":0,"parallelIndex":0,"status":"failed","duration":20,"error":{"message":"Error: Fiktiver Fehler","stack":"Error: Fiktiver Fehler\n    at /fiktiv/x.spec.mjs:12:5","location":{"file":"/fiktiv/x.spec.mjs","line":12,"column":5},"snippet":"> 12 | expect(1).toBe(2);"},"errors":[{"message":"Error: Fiktiver Fehler","location":{"file":"/fiktiv/x.spec.mjs","line":12,"column":5}}],"stdout":[],"stderr":[],"retry":0,"startTime":"2026-12-12T10:00:30.000Z","annotations":[],"attachments":[],"errorLocation":{"file":"/fiktiv/x.spec.mjs","line":12,"column":5}}],"status":"unexpected"}],"id":"a2","file":"x.spec.mjs","line":10,"column":1}]}],"errors":[],"stats":{"startTime":"2026-12-12T10:00:30.000Z","duration":40,"expected":1,"unexpected":1,"flaky":0,"skipped":0}}
+--- B02-T01 stdout enthält null als Arrayelement
+veränderter Teil: [null]
+validateReport.errors (1): ["results-chromium.json: \"F-01 Fiktive Funktion\" tests[0] results[0] stdout[0]: Ausgabeeintrag ist kein Objekt (null)"] · tests erkannt: 2
+--- B02-T02 Ungültiges Objekt innerhalb von attachments
+veränderter Teil: [{"name":5,"contentType":null,"path":{}}]
+validateReport.errors (3): ["results-chromium.json: \"F-01 Fiktive Funktion\" tests[0] results[0] attachments[0]: Anhang-name fehlt oder ist kein Text (5)","results-chromium.json: \"F-01 Fiktive Funktion\" tests[0] results[0] attachments[0]: Anhang-contentType fehlt oder ist kein Text (null)","results-chromium.json: \"F-01 Fiktive Funktion\" tests[0] results[0] attachments[0]: Anhang-path ist kein Text ({})"] · tests erkannt: 2
+--- B02-T03a Fehlerposition error.location mit ungültigen Datentypen
+veränderter Teil: {"file":5,"line":"zwölf","column":null}
+validateReport.errors (3): ["results-chromium.json: \"F-02 Fiktive Funktion\" tests[0] results[0] error location: Location.file fehlt oder ist kein Text (5)","results-chromium.json: \"F-02 Fiktive Funktion\" tests[0] results[0] error location: Location.line fehlt oder ist keine nichtnegative Ganzzahl (\"zwölf\")","results-chromium.json: \"F-02 Fiktive Funktion\" tests[0] results[0] error location: Location.column fehlt oder ist keine nichtnegative Ganzzahl (null)"] · tests erkannt: 2
+--- B02-T03b Fehlerposition result.errorLocation mit ungültigen Datentypen
+veränderter Teil: {"file":5,"line":"zwölf","column":null}
+validateReport.errors (3): ["results-chromium.json: \"F-02 Fiktive Funktion\" tests[0] results[0] errorLocation: Location.file fehlt oder ist kein Text (5)","results-chromium.json: \"F-02 Fiktive Funktion\" tests[0] results[0] errorLocation: Location.line fehlt oder ist keine nichtnegative Ganzzahl (\"zwölf\")","results-chromium.json: \"F-02 Fiktive Funktion\" tests[0] results[0] errorLocation: Location.column fehlt oder ist keine nichtnegative Ganzzahl (null)"] · tests erkannt: 2
+--- B02-T04 Gültiger vollständiger Bericht (unverändert)
+veränderter Teil: "(keiner)"
+validateReport.errors (0): [] · tests erkannt: 2
+
+=== Teil 2: Auswirkung auf qa-summary.mjs und ci-gate.mjs ===
+Werkzeugkopien in /tmp/qsnp-b02-kutBeE (qa-summary, report-lib, manifest-lib, ci-gate aus 9060168), fiktives Manifest mit F-01/F-02.
+--- B02-T01 stdout enthält null als Arrayelement
+$ node tools/qa-summary.mjs <3 Berichte> → Exit 1
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+Lauf: **verbindlicher Freigabelauf** (chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json, results-firefox.json, results-webkit.json
+- Bericht abgelehnt (1 Strukturfehler): results-chromium.json
+-   results-chromium.json: "F-01 Fiktive Funktion" tests[0] results[0] stdout[0]: Ausgabeeintrag ist kein Objekt (null)
+- Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt.
+| F | chromium | F-01 Fiktive Funktion | ROT – nicht ausgeführt |  |
+| F | chromium | F-02 Fiktive Funktion | ROT – nicht ausgeführt |  |
+$ node tools/qa-summary.mjs --partial=chromium <chromium> → Exit 1
+# QA-Gesamtstatus: ❌ TEILPRÜFUNG NICHT BESTANDEN
+Lauf: **Teilprüfung** (chromium) – zählt nicht als verbindlicher Freigabelauf (verbindlich: chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json
+- Bericht abgelehnt (1 Strukturfehler): results-chromium.json
+-   results-chromium.json: "F-01 Fiktive Funktion" tests[0] results[0] stdout[0]: Ausgabeeintrag ist kein Objekt (null)
+- Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt.
+| F | chromium | F-01 Fiktive Funktion | ROT – nicht ausgeführt |  |
+| F | chromium | F-02 Fiktive Funktion | ROT – nicht ausgeführt |  |
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser chromium | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser chromium: Bericht ungültig (1 Befunde, z. B. results-chromium.json: "F-01 Fiktive Funktion" tests[0] results[0] stdout[0]: Ausgabeeintrag ist kein Objekt (null))
+--- B02-T02 Ungültiges Objekt innerhalb von attachments
+$ node tools/qa-summary.mjs <3 Berichte> → Exit 1
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+Lauf: **verbindlicher Freigabelauf** (chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json, results-firefox.json, results-webkit.json
+- Bericht abgelehnt (3 Strukturfehler): results-chromium.json
+-   results-chromium.json: "F-01 Fiktive Funktion" tests[0] results[0] attachments[0]: Anhang-name fehlt oder ist kein Text (5)
+-   results-chromium.json: "F-01 Fiktive Funktion" tests[0] results[0] attachments[0]: Anhang-contentType fehlt oder ist kein Text (null)
+-   results-chromium.json: "F-01 Fiktive Funktion" tests[0] results[0] attachments[0]: Anhang-path ist kein Text ({})
+- Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt.
+$ node tools/qa-summary.mjs --partial=chromium <chromium> → Exit 1
+# QA-Gesamtstatus: ❌ TEILPRÜFUNG NICHT BESTANDEN
+Lauf: **Teilprüfung** (chromium) – zählt nicht als verbindlicher Freigabelauf (verbindlich: chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json
+- Bericht abgelehnt (3 Strukturfehler): results-chromium.json
+-   results-chromium.json: "F-01 Fiktive Funktion" tests[0] results[0] attachments[0]: Anhang-name fehlt oder ist kein Text (5)
+-   results-chromium.json: "F-01 Fiktive Funktion" tests[0] results[0] attachments[0]: Anhang-contentType fehlt oder ist kein Text (null)
+-   results-chromium.json: "F-01 Fiktive Funktion" tests[0] results[0] attachments[0]: Anhang-path ist kein Text ({})
+- Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt.
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser chromium | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser chromium: Bericht ungültig (3 Befunde, z. B. results-chromium.json: "F-01 Fiktive Funktion" tests[0] results[0] attachments[0]: Anhang-name fehlt oder ist kein Text (5))
+--- B02-T03a Fehlerposition error.location mit ungültigen Datentypen
+$ node tools/qa-summary.mjs <3 Berichte> → Exit 1
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+Lauf: **verbindlicher Freigabelauf** (chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json, results-firefox.json, results-webkit.json
+- Bericht abgelehnt (3 Strukturfehler): results-chromium.json
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] error location: Location.file fehlt oder ist kein Text (5)
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] error location: Location.line fehlt oder ist keine nichtnegative Ganzzahl ("zwölf")
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] error location: Location.column fehlt oder ist keine nichtnegative Ganzzahl (null)
+- Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt.
+$ node tools/qa-summary.mjs --partial=chromium <chromium> → Exit 1
+# QA-Gesamtstatus: ❌ TEILPRÜFUNG NICHT BESTANDEN
+Lauf: **Teilprüfung** (chromium) – zählt nicht als verbindlicher Freigabelauf (verbindlich: chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json
+- Bericht abgelehnt (3 Strukturfehler): results-chromium.json
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] error location: Location.file fehlt oder ist kein Text (5)
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] error location: Location.line fehlt oder ist keine nichtnegative Ganzzahl ("zwölf")
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] error location: Location.column fehlt oder ist keine nichtnegative Ganzzahl (null)
+- Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt.
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser chromium | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser chromium: Bericht ungültig (3 Befunde, z. B. results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] error location: Location.file fehlt oder ist kein Text (5))
+--- B02-T03b Fehlerposition result.errorLocation mit ungültigen Datentypen
+$ node tools/qa-summary.mjs <3 Berichte> → Exit 1
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+Lauf: **verbindlicher Freigabelauf** (chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json, results-firefox.json, results-webkit.json
+- Bericht abgelehnt (3 Strukturfehler): results-chromium.json
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] errorLocation: Location.file fehlt oder ist kein Text (5)
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] errorLocation: Location.line fehlt oder ist keine nichtnegative Ganzzahl ("zwölf")
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] errorLocation: Location.column fehlt oder ist keine nichtnegative Ganzzahl (null)
+- Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt.
+$ node tools/qa-summary.mjs --partial=chromium <chromium> → Exit 1
+# QA-Gesamtstatus: ❌ TEILPRÜFUNG NICHT BESTANDEN
+Lauf: **Teilprüfung** (chromium) – zählt nicht als verbindlicher Freigabelauf (verbindlich: chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json
+- Bericht abgelehnt (3 Strukturfehler): results-chromium.json
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] errorLocation: Location.file fehlt oder ist kein Text (5)
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] errorLocation: Location.line fehlt oder ist keine nichtnegative Ganzzahl ("zwölf")
+-   results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] errorLocation: Location.column fehlt oder ist keine nichtnegative Ganzzahl (null)
+- Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt.
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser chromium | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser chromium: Bericht ungültig (3 Befunde, z. B. results-chromium.json: "F-02 Fiktive Funktion" tests[0] results[0] errorLocation: Location.file fehlt oder ist kein Text (5))
+--- B02-T04 Gültiger vollständiger Bericht (unverändert)
+$ node tools/qa-summary.mjs <3 Berichte> → Exit 1
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+Lauf: **verbindlicher Freigabelauf** (chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json, results-firefox.json, results-webkit.json
+| F | chromium | F-02 Fiktive Funktion | ROT – failed | Error: Fiktiver Fehler |
+$ node tools/qa-summary.mjs --partial=chromium <chromium> → Exit 1
+# QA-Gesamtstatus: ❌ TEILPRÜFUNG NICHT BESTANDEN
+Lauf: **Teilprüfung** (chromium) – zählt nicht als verbindlicher Freigabelauf (verbindlich: chromium, firefox, webkit).
+Berichtsdateien: results-chromium.json
+| F | chromium | F-02 Fiktive Funktion | ROT – failed | Error: Fiktiver Fehler |
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 0
+# CI-Gate: ✅ GRÜN
+| Browser chromium | gültig, Exitcode 1: regulärer Testfehler (1 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 30.000 s nach Jobbeginn, Ende 269.960 s vor Metadaten |
+
+=== Zusammenfassung ===
+B02-T01: validateReport abgelehnt (erwartet: Ablehnung) · qa-summary voll Exit 1 (1 = nicht bestanden, 2 = Konfiguration/Bericht), partiell Exit 1 (1 = nicht bestanden; 3 wäre Teilprüfung bestanden), ci-gate Exit 1 (0 = grün) · Stacktrace: nein
+B02-T02: validateReport abgelehnt (erwartet: Ablehnung) · qa-summary voll Exit 1 (1 = nicht bestanden, 2 = Konfiguration/Bericht), partiell Exit 1 (1 = nicht bestanden; 3 wäre Teilprüfung bestanden), ci-gate Exit 1 (0 = grün) · Stacktrace: nein
+B02-T03a: validateReport abgelehnt (erwartet: Ablehnung) · qa-summary voll Exit 1 (1 = nicht bestanden, 2 = Konfiguration/Bericht), partiell Exit 1 (1 = nicht bestanden; 3 wäre Teilprüfung bestanden), ci-gate Exit 1 (0 = grün) · Stacktrace: nein
+B02-T03b: validateReport abgelehnt (erwartet: Ablehnung) · qa-summary voll Exit 1 (1 = nicht bestanden, 2 = Konfiguration/Bericht), partiell Exit 1 (1 = nicht bestanden; 3 wäre Teilprüfung bestanden), ci-gate Exit 1 (0 = grün) · Stacktrace: nein
+B02-T04: validateReport ANGENOMMEN (erwartet: Annahme) · qa-summary voll Exit 1 (1 = nicht bestanden, 2 = Konfiguration/Bericht), partiell Exit 1 (1 = nicht bestanden; 3 wäre Teilprüfung bestanden), ci-gate Exit 0 (0 = grün) · Stacktrace: nein

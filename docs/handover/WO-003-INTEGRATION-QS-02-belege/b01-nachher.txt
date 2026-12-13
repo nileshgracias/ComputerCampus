@@ -1,0 +1,77 @@
+=== Teil 1: isolierte Funktionen (synthetisch) ===
+B01-T03 isoliert (bestätigter Datensatz F-02 → F-09, unverändert) → violations: ["MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 5e7b8e33d6bb275b3eae314e12dc84a1222d7e7dcc100782dea9ec1317e819af nicht (Bestätigung nicht an diesen Datensatz gebunden)"]
+B01-T03 isoliert verifyConfirmation(MC-001): ["Bindung: kanonischer Datensatzhash nicht ermittelbar (interner Fehler)"]
+B01-T01a isoliert (after nachträglich F-08 statt F-09) → violations: ["MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 916944440048624d1bfc766b7a3a873d25e1cf569966f41bf76d7561f10b935e nicht (Bestätigung nicht an diesen Datensatz gebunden)"]
+B01-T01b isoliert (before nachträglich F-03 statt F-02) → violations: ["MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash ba84256a463d6b1ef82073432f663599d18f24564108913123c1eef3611125fc nicht (Bestätigung nicht an diesen Datensatz gebunden)"]
+B01-T01 isoliert: Signatur verifyConfirmation (Parameteranzahl): 3
+B01-T02 Ausgangslage isoliert (MC-001–003 Ergänzungen, bestätigt) → violations: ["MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash e3ffbcb800fd82339d544527595e17f289aca4c10b47e39f61fbac0cfdde4aef nicht (Bestätigung nicht an diesen Datensatz gebunden)","MC-002: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 8d4887bdff164a056e8fa36b09399bbe02402f8dbd8a5b08269183d66af7fc62 nicht (Bestätigung nicht an diesen Datensatz gebunden)","MC-003: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 85e949b6c7b9a159f33aae7ff54f057c73371fd3093e47d7eff9e3873022e6d6 nicht (Bestätigung nicht an diesen Datensatz gebunden)"]
+B01-T02 isoliert (MC-003-Bestätigung deckt nun Wegfall der Pflichtprüfung F-02) → violations: ["MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash e3ffbcb800fd82339d544527595e17f289aca4c10b47e39f61fbac0cfdde4aef nicht (Bestätigung nicht an diesen Datensatz gebunden)","MC-002: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 8d4887bdff164a056e8fa36b09399bbe02402f8dbd8a5b08269183d66af7fc62 nicht (Bestätigung nicht an diesen Datensatz gebunden)","MC-003: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 384b096d09162bc1c653db738505a9cf5d4ccbc46fbf58a58d0da6b6f4cef6ec nicht (Bestätigung nicht an diesen Datensatz gebunden)"]
+B01-T02 isoliert checkMandatoryKept: {"violations":["Pflichtprüfung gegenüber Integrationsreferenz entfernt/eingeschränkt ohne belegte, an den Datensatz gebundene Bestätigung: \"F-02 Zwei\" (MC-003: Beleg nennt den kanonischen Datensatzhash 384b096d09162bc1c653db738505a9cf5d4ccbc46fbf58a58d0da6b6f4cef6ec nicht (Bestätigung nicht an diesen Datensatz gebunden))"],"kept":2,"total":3}
+
+=== Teil 2: check-manifest.mjs im temporären Klon (Prüfstand 9060168) ===
+HEAD: "1582e5b36a1a092a719704390ef472eece68a51b"
+origin/main: "1dfd1054cc978d27a1c145c379d39944b0c1ae5e"
+Argumente (wie CI bei Push): ["--base=1582e5b36a1a092a719704390ef472eece68a51b","--base=a230e79ad8d6ad92a15d00afd78ba2ffded12ef5"]
+--- B01-T03 integriert: unveränderter Stand
+$ (cd /tmp/qs02-after/qa && node tools/check-manifest.mjs --base=1582e5b36a1a092a719704390ef472eece68a51b --base=a230e79ad8d6ad92a15d00afd78ba2ffded12ef5)
+Exit 0
+# Manifestprüfung: ✅ formal gültig
+- Bestätigter Stand der Änderungsdatensätze 76575b053cf01b6e53b2c2ff84a6ddc779d09823: 18 Datensätze, Gegenprobe SHA-256 9c5721aed3e6b793d8793f2e11f717ff0f8903b205a3ed36036ce3e2eba2469b ✓.
+- Verbindliche Referenz 0d288bf: 98 Einträge (80 Pflicht) → aktuell 114 (98 Pflicht); entfernt 2, ergänzt 18, Geltungsbereich geändert 0.
+- Pflichtprüfungen der Referenz 0d288bf unverändert vorhanden: 80 von 80.
+- Pflichtprüfungen der Integrationsreferenz 76575b0 unverändert vorhanden: 98 von 98.
+- Referenz 1582e5b36a1a: 0 entfallene/eingeschränkte Pflichtprüfungen, davon unbelegt 0.
+- Referenz a230e79ad8d6 enthält kein Manifest.
+- Altbestand AB-001: Referenz 76575b0:qa/a11y-baseline.json, SHA-256 cef461e351d5…, 96 Befundkennungen.
+- Aktueller Altbestand gegenüber Referenz: 96 Kennungen, 0 zusätzlich, 0 entfallen (behoben/entfernt).
+- Anker-Konstanten: main enthält noch keine Prüfwerkzeuge – Vergleich erst nach Integration möglich (Grenze, siehe QS-INT-006).
+| MC-001 | reclassified | I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 0556e26838006b2bd9dce25c2ab0c35a10dc31edcdd6350b01736f8263a62217 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-002 | reclassified | I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 43a47b08b946aabd30651f599f282a18dd9957b2e068d36fe89142658712cdbe | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-003 | added | – | F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 07a83d5725a435b747f26c30c0e61b53b7f0c4979b6e1f76e2b222306425cca1 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+B01-T01 manipuliert MC-001: {"before":"I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)","after":"R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029)"}
+B01-T01 manipuliert MC-002: {"before":"I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03)","after":"R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029)"}
+--- B01-T01 integriert: MC-001/MC-002 Nachfolger vertauscht, Bestätigung unverändert
+$ (cd /tmp/qs02-after/qa && node tools/check-manifest.mjs --base=1582e5b36a1a092a719704390ef472eece68a51b --base=a230e79ad8d6ad92a15d00afd78ba2ffded12ef5)
+Exit 1
+# Manifestprüfung: ❌ VERSTOSS
+- Bestätigter Stand der Änderungsdatensätze 76575b053cf01b6e53b2c2ff84a6ddc779d09823: 18 Datensätze, Gegenprobe SHA-256 9c5721aed3e6b793d8793f2e11f717ff0f8903b205a3ed36036ce3e2eba2469b ✓.
+- Verbindliche Referenz 0d288bf: 98 Einträge (80 Pflicht) → aktuell 114 (98 Pflicht); entfernt 2, ergänzt 18, Geltungsbereich geändert 0.
+- Pflichtprüfungen der Referenz 0d288bf unverändert vorhanden: 80 von 80.
+- Pflichtprüfungen der Integrationsreferenz 76575b0 unverändert vorhanden: 98 von 98.
+- Referenz 1582e5b36a1a: 0 entfallene/eingeschränkte Pflichtprüfungen, davon unbelegt 0.
+- Referenz a230e79ad8d6 enthält kein Manifest.
+- Altbestand AB-001: Referenz 76575b0:qa/a11y-baseline.json, SHA-256 cef461e351d5…, 96 Befundkennungen.
+- Aktueller Altbestand gegenüber Referenz: 96 Kennungen, 0 zusätzlich, 0 entfallen (behoben/entfernt).
+- Anker-Konstanten: main enthält noch keine Prüfwerkzeuge – Vergleich erst nach Integration möglich (Grenze, siehe QS-INT-006).
+- MC-001: behauptete Bestätigung nicht belegt: Datensatz weicht vom bestätigten Stand 76575b053cf01b6e53b2c2ff84a6ddc779d09823 ab (kanonischer Hash 08ce445bb81248960c2b111dffc8da7a31715793e033e32ab9ffa75daf467ae7 ≠ bestätigt 0556e26838006b2bd9dce25c2ab0c35a10dc31edcdd6350b01736f8263a62217; abweichend: after) – Bestätigung nicht übertragbar
+- MC-002: behauptete Bestätigung nicht belegt: Datensatz weicht vom bestätigten Stand 76575b053cf01b6e53b2c2ff84a6ddc779d09823 ab (kanonischer Hash db09f714eb38710c44f847cd4beef82513c91f6a0b280f11ed3be459a9f94810 ≠ bestätigt 43a47b08b946aabd30651f599f282a18dd9957b2e068d36fe89142658712cdbe; abweichend: after) – Bestätigung nicht übertragbar
+| MC-001 | reclassified | I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) | 08ce445bb81248960c2b111dffc8da7a31715793e033e32ab9ffa75daf467ae7 | – | Verstoß |
+| MC-002 | reclassified | I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) | db09f714eb38710c44f847cd4beef82513c91f6a0b280f11ed3be459a9f94810 | – | Verstoß |
+| MC-003 | added | – | F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 07a83d5725a435b747f26c30c0e61b53b7f0c4979b6e1f76e2b222306425cca1 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+B01-T02 MC-003 vorher: {"type":"added","before":null,"after":"F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand","review":"bestätigt"}
+B01-T02 MC-003 nachher: {"type":"reclassified","before":"F-13 maus: Nicht-Bestehen bei 11/15 in einem Bereich, Fortschritt bleibt unverändert","after":"F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand","review":"bestätigt","evidence":"D-046"}
+--- B01-T02 integriert: Pflichtprüfung F-13 maus entfernt (Manifest + Testdefinition), Bestätigung von MC-003 wiederverwendet
+$ (cd /tmp/qs02-after/qa && node tools/check-manifest.mjs --base=1582e5b36a1a092a719704390ef472eece68a51b --base=a230e79ad8d6ad92a15d00afd78ba2ffded12ef5)
+Exit 1
+# Manifestprüfung: ❌ VERSTOSS
+- Bestätigter Stand der Änderungsdatensätze 76575b053cf01b6e53b2c2ff84a6ddc779d09823: 18 Datensätze, Gegenprobe SHA-256 9c5721aed3e6b793d8793f2e11f717ff0f8903b205a3ed36036ce3e2eba2469b ✓.
+- Verbindliche Referenz 0d288bf: 98 Einträge (80 Pflicht) → aktuell 113 (97 Pflicht); entfernt 3, ergänzt 18, Geltungsbereich geändert 0.
+- Pflichtprüfungen der Referenz 0d288bf unverändert vorhanden: 79 von 80.
+- Pflichtprüfungen der Integrationsreferenz 76575b0 unverändert vorhanden: 97 von 98.
+- Referenz 1582e5b36a1a: 1 entfallene/eingeschränkte Pflichtprüfungen, davon unbelegt 1.
+- Referenz a230e79ad8d6 enthält kein Manifest.
+- Altbestand AB-001: Referenz 76575b0:qa/a11y-baseline.json, SHA-256 cef461e351d5…, 96 Befundkennungen.
+- Aktueller Altbestand gegenüber Referenz: 96 Kennungen, 0 zusätzlich, 0 entfallen (behoben/entfernt).
+- Anker-Konstanten: main enthält noch keine Prüfwerkzeuge – Vergleich erst nach Integration möglich (Grenze, siehe QS-INT-006).
+- MC-003: behauptete Bestätigung nicht belegt: Datensatz weicht vom bestätigten Stand 76575b053cf01b6e53b2c2ff84a6ddc779d09823 ab (kanonischer Hash fc909169f6df69db89482f84a83fa3b049efa6ca5a0a79aa3ec85722f20577c1 ≠ bestätigt 07a83d5725a435b747f26c30c0e61b53b7f0c4979b6e1f76e2b222306425cca1; abweichend: type, before) – Bestätigung nicht übertragbar
+- Pflichtprüfung gegenüber Integrationsreferenz 76575b0 entfernt/eingeschränkt ohne belegte, an den Datensatz gebundene Bestätigung: "F-13 maus: Nicht-Bestehen bei 11/15 in einem Bereich, Fortschritt bleibt unverändert" (MC-003: Datensatz weicht vom bestätigten Stand 76575b053cf01b6e53b2c2ff84a6ddc779d09823 ab (kanonischer Hash fc909169f6df69db89482f84a83fa3b049efa6ca5a0a79aa3ec85722f20577c1 ≠ bestätigt 07a83d5725a435b747f26c30c0e61b53b7f0c4979b6e1f76e2b222306425cca1; abweichend: type, before) – Bestätigung nicht übertragbar)
+- Pflichtprüfung gegenüber 1582e5b36a1a entfernt/eingeschränkt ohne belegte, an den Datensatz gebundene Bestätigung: "F-13 maus: Nicht-Bestehen bei 11/15 in einem Bereich, Fortschritt bleibt unverändert" (MC-003: Datensatz weicht vom bestätigten Stand 76575b053cf01b6e53b2c2ff84a6ddc779d09823 ab (kanonischer Hash fc909169f6df69db89482f84a83fa3b049efa6ca5a0a79aa3ec85722f20577c1 ≠ bestätigt 07a83d5725a435b747f26c30c0e61b53b7f0c4979b6e1f76e2b222306425cca1; abweichend: type, before) – Bestätigung nicht übertragbar)
+| MC-001 | reclassified | I-01 maus: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 maus: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 0556e26838006b2bd9dce25c2ab0c35a10dc31edcdd6350b01736f8263a62217 | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-002 | reclassified | I-01 touchpad: Doppelklick auf Einfachklick-Ziel (Kriterium offen, B-03) [I, alle Browser] | R-02 touchpad: Doppelklick auf Einfachklick-Ziel wird nicht als erfolgreicher Einfachklick gewertet (D-029) [R, alle Browser] | D-029 | D-040 | nein | bestätigt (Kim) · Beleg docs/reviews/WO-003-INTEGRATION-KIM.md@d506281, D-046 | 43a47b08b946aabd30651f599f282a18dd9957b2e068d36fe89142658712cdbe | historisch 76575b053cf01b6e53b2c2ff84a6ddc779d09823 | vollständig |
+| MC-003 | reclassified | F-13 maus: Nicht-Bestehen bei 11/15 in einem Bereich, Fortschritt bleibt unverändert [F, alle Browser] | F-40 Barrierefreiheit start:/: keine neuen serious/critical-Verstöße gegenüber Altbestand [F, alle Browser] | D-029 | D-040 | ja | bestätigt (Kim) | fc909169f6df69db89482f84a83fa3b049efa6ca5a0a79aa3ec85722f20577c1 | – | Verstoß |
+Klon nach Rücksetzung sauber (git status --short, ohne node_modules-Link): []
+
+=== Zusammenfassung (Annahme = keine Verstöße bzw. Exit 0) ===
+B01-T01 isoliert a/b: abgelehnt (erwartet) / abgelehnt (erwartet) · integriert: Exit 1 → abgelehnt (erwartet)
+B01-T02 isoliert: abgelehnt (erwartet) (Ausgangslage ungültig) · integriert: Exit 1 → abgelehnt (erwartet)
+B01-T03 isoliert: ABGELEHNT (erwartet: Annahme) · integriert: Exit 0 → angenommen (erwartet)

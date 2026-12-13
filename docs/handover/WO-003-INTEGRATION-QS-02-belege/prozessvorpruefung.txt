@@ -1,0 +1,24 @@
+Zeit: 2026-12-13T00:04:38Z
+Remote: https://github.com/nileshgracias/computercampus
+Toplevel: /home/claude/wt-int
+Branch: integration/wo-002-wo-003
+HEAD: 9060168564171837e5781b3db96fe7ee4e7a3b1e
+9060168564171837e5781b3db96fe7ee4e7a3b1e	refs/heads/integration/wo-002-wo-003
+1dfd1054cc978d27a1c145c379d39944b0c1ae5e	refs/heads/main
+Status:
+Ignoriert:
+!! qa/node_modules/
+!! qa/reports/
+!! qa/test-results/
+Stash: 0
+9060168564171837e5781b3db96fe7ee4e7a3b1e → 9060168564171837e5781b3db96fe7ee4e7a3b1e commit
+76575b053cf01b6e53b2c2ff84a6ddc779d09823 → 76575b053cf01b6e53b2c2ff84a6ddc779d09823 commit
+0d288bf13346e39e41b8c8e2efce62c54100c4ed → 0d288bf13346e39e41b8c8e2efce62c54100c4ed commit
+d5062817480c4ffa94b25e251f9f18e27d00b3c2 → d5062817480c4ffa94b25e251f9f18e27d00b3c2 commit
+1dfd1054cc978d27a1c145c379d39944b0c1ae5e → 1dfd1054cc978d27a1c145c379d39944b0c1ae5e commit
+d506281 auf main
+Anker Vorfahren von HEAD
+node_modules/@playwright/test 1.63.0 sha512-oxMK4vllB9RK5NQ2l1pq1IfOf2AvnEuj/vYGDj0H2nMtmtZpKtCwt/l00GEO6xjGfpBNAvjovvYdCm50dRQkpQ==
+node_modules/playwright 1.63.0 sha512-+7ziBLidS4NaNCdt57SUDT+wYmmd5fmiQejUic/kb+YsYSCPyOOE9sebzMjNmQrsnNpDJqd4WHvV/8lfKfUDUg==
+node_modules/playwright-core 1.63.0 sha512-rYCsBF/M5HjUch52bbtVONEFjv6Xu8sm8h72dNlR5bzIE1fvC/bxgspzkjSfU+MweEMmPM8KJebG6nnyxo5mCg==
+  "version": "1.63.0",

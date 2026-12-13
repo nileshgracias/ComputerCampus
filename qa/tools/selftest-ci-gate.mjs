@@ -17,12 +17,15 @@ const okNeeds = { selftest: { result: 'success' }, 'browser-tests': { result: 's
 // Fiktiver, formal gültiger Playwright-Bericht: zwei Tests je Projekt; failed=true → ein regulärer Testfehler (F-01).
 const T0 = '2026-12-12T10:00:30.000Z';
 const mkRes = (status) => ({ workerIndex: 0, parallelIndex: 0, status, duration: 5, errors: status === 'failed' ? [{ message: 'Fiktiver Fehler' }] : [], stdout: [], stderr: [], retry: 0, startTime: T0, annotations: [], attachments: [], ...(status === 'failed' ? { error: { message: 'Fiktiver Fehler' } } : {}) });
-function mkReport(p, { failed = true, globalErrors = [], otherProject = false } = {}) {
-  const spec = (title, status, proj = p) => ({ title, ok: status === 'passed', tags: [], tests: [{ projectName: proj, projectId: proj, expectedStatus: 'passed', timeout: 1000, annotations: [], results: [mkRes(status)], status: status === 'passed' ? 'expected' : 'unexpected' }] });
+function mkReport(p, { failed = true, globalErrors = [], otherProject = false, statsStart = T0, statsDuration = 10, mutate = null } = {}) {
+  const spec = (title, status, proj = p) => ({ title, ok: status === 'passed', tags: [], id: `id-${title.slice(0, 4)}`, file: 'x.spec.mjs', line: 1, column: 1, tests: [{ projectName: proj, projectId: proj, expectedStatus: 'passed', timeout: 1000, annotations: [], results: [mkRes(status)], status: status === 'passed' ? 'expected' : 'unexpected' }] });
   const specs = [spec('F-01 Fiktive Funktion', failed ? 'failed' : 'passed'), spec('F-02 Fiktive Funktion', 'passed', otherProject ? (p === 'chromium' ? 'firefox' : 'chromium') : p)];
-  const projects = [{ name: p, retries: 0 }]; if (otherProject) projects.push({ name: p === 'chromium' ? 'firefox' : 'chromium', retries: 0 });
-  return JSON.stringify({ config: { version: '1.63.0', projects }, suites: [{ title: 'x.spec.mjs', file: 'x.spec.mjs', specs }], errors: globalErrors,
-    stats: { startTime: T0, duration: 10, expected: failed ? 1 : 2, unexpected: failed ? 1 : 0, flaky: 0, skipped: 0 } });
+  const mkProject = (name) => ({ outputDir: '/fiktiv/test-results', repeatEach: 1, retries: 0, metadata: {}, id: name, name, testDir: '/fiktiv/tests', testIgnore: [], testMatch: ['**/*.spec.mjs'], timeout: 30000 });
+  const projects = [mkProject(p)]; if (otherProject) projects.push(mkProject(p === 'chromium' ? 'firefox' : 'chromium'));
+  const rep = { config: { version: '1.63.0', projects }, suites: [{ title: 'x.spec.mjs', file: 'x.spec.mjs', line: 0, column: 0, specs }], errors: globalErrors,
+    stats: { startTime: statsStart, duration: statsDuration, expected: failed ? 1 : 2, unexpected: failed ? 1 : 0, flaky: 0, skipped: 0 } };
+  if (mutate) mutate(rep);
+  return JSON.stringify(rep);
 }
 const START = '2026-12-12T10:00:00.000Z'; const WRITTEN = '2026-12-12T10:05:00.000Z';
 let n = 0; const res = [];
@@ -82,12 +85,35 @@ run('INT-004 N4 Fehlgeschlagener Browser-Job trotz vollständiger Berichte', 1, 
 run('INT-004 N5 Metadaten mit altem Schema v1', 1, { metaOver: { chromium: { schema: 'cc.run-meta/1' } }, msg: 'schema "cc.run-meta/1" ≠ cc.run-meta/2' });
 run('INT-004 N5b Zeitstempel fehlen', 1, { metaOver: { firefox: { jobStartedAt: null } }, msg: 'jobStartedAt/metaWrittenAt fehlen' });
 run('INT-004 N5c Widersprüchliche Zeitstempel', 1, { metaOver: { firefox: { jobStartedAt: '2026-12-12T11:00:00.000Z' } }, msg: 'jobStartedAt liegt nach metaWrittenAt' });
-run('INT-004 N5d Bericht außerhalb des Job-Zeitfensters (aus anderem Lauf)', 1, { metaOver: { webkit: { jobStartedAt: '2026-12-13T09:00:00.000Z', metaWrittenAt: '2026-12-13T09:05:00.000Z' } }, msg: 'außerhalb des Job-Zeitfensters' });
+run('INT-004 N5d Bericht außerhalb des Job-Zeitfensters (aus anderem Lauf)', 1, { metaOver: { webkit: { jobStartedAt: '2026-12-13T09:00:00.000Z', metaWrittenAt: '2026-12-13T09:05:00.000Z' } }, msg: 'vor dem Jobbeginn' });
 run('INT-004 N5e Bericht enthält Ergebnisse anderer Projekte', 1, { reportOpts: { chromium: { otherProject: true } }, msg: 'Bericht enthält Ergebnisse anderer Projekte' });
 run('INT-004 N5f Bericht formal ungültig (passende Prüfsumme)', 1, { reportOver: { firefox: '{"config":{},"suites":[]}' }, metaOver: { firefox: { hashActual: true } }, msg: 'Bericht ungültig' });
 run('INT-004 N5g Bericht beschädigt (passende Prüfsumme)', 1, { reportOver: { firefox: '{"config":' }, metaOver: { firefox: { hashActual: true } }, msg: 'Bericht beschädigt' });
 run('INT-004 N6 Fehlender Browserbericht und Metadaten', 1, { skip: ['firefox'], msg: 'Laufmetadaten für firefox fehlen' });
 run('INT-004 Metadaten sind ein Array (kontrolliert, kein Absturz)', 1, { skip: ['webkit'], extra: [['qa-report-webkit/run-meta-webkit.json', '[1,2]']], msg: 'Laufmetadaten webkit sind kein Objekt' });
+// --- QS-NP-B03 (D-048/D-049): Zeitkonsistenz Berichtsbeginn + Dauer im Metadaten-Zeitfenster, feste Toleranz 2000 ms
+// Zeitfenster der Fixtures: Jobbeginn 10:00:00.000, Berichtsbeginn 10:00:30.000, Metadaten 10:05:00.000 (Abstand 270 000 ms).
+const r0 = (rep) => rep.suites[0].specs[0].tests[0].results[0];
+run('B03 Kontrollbericht gültig (Beginn 30 s nach Jobbeginn, Ende vor Metadaten) → grün', 0, { msg: 'Zeitfenster: Beginn 30.000 s nach Jobbeginn' });
+run('B03 Reproduktion: Dauer 60 min, Metadaten nach 5 min → rot', 1, { reportOpts: { firefox: { statsDuration: 3600000 } }, msg: 'Browser firefox: Berichtsende (Beginn + Dauer 3600000 ms' });
+run('B03 Grenzwert: Berichtsende genau Metadaten + 2000 ms → grün', 0, { reportOpts: { firefox: { statsDuration: 272000 } } });
+run('B03 Grenzwert: Berichtsende Metadaten + 2001 ms → rot', 1, { reportOpts: { firefox: { statsDuration: 272001 } }, msg: 'liegt 2.001 s nach dem Schreiben der Metadaten' });
+run('B03 Grenzwert: Berichtsbeginn genau 2000 ms vor Jobbeginn → grün', 0, { metaOver: { webkit: { jobStartedAt: '2026-12-12T10:00:32.000Z' } } });
+run('B03 Grenzwert: Berichtsbeginn 2001 ms vor Jobbeginn → rot', 1, { metaOver: { webkit: { jobStartedAt: '2026-12-12T10:00:32.001Z' } }, msg: 'liegt 2.001 s vor dem Jobbeginn' });
+run('B03 Berichtsbeginn nach dem Schreiben der Metadaten → rot', 1, { reportOpts: { chromium: { statsStart: '2026-12-12T10:06:00.000Z', mutate: (rep) => { for (const sp of rep.suites[0].specs) sp.tests[0].results[0].startTime = '2026-12-12T10:06:00.000Z'; } } }, msg: 'liegt nach dem Schreiben der Metadaten' });
+run('B03 Ungültige Dauer: negativ → rot (Bericht ungültig)', 1, { reportOpts: { chromium: { statsDuration: -1 } }, msg: 'stats.duration fehlt oder ist keine nichtnegative Zahl' });
+run('B03 Ungültige Dauer: nicht endlich (JSON null) → rot', 1, { reportOpts: { chromium: { statsDuration: Infinity } }, msg: 'stats.duration fehlt oder ist keine nichtnegative Zahl' });
+run('B03 Ungültige Dauer: Text → rot', 1, { reportOpts: { chromium: { statsDuration: '10' } }, msg: 'stats.duration fehlt oder ist keine nichtnegative Zahl' });
+run('B03 Ergebnis endet nach den Metadaten (Ergebnisdauer 60 min) → rot', 1, { reportOpts: { firefox: { mutate: (rep) => { r0(rep).duration = 3600000; } } }, msg: 'Ergebnis(se) außerhalb des Zeitfensters von Bericht und Job' });
+run('B03 Ergebnis beginnt vor dem Jobbeginn → rot', 1, { reportOpts: { firefox: { mutate: (rep) => { r0(rep).startTime = '2026-12-12T09:00:00.000Z'; } } }, msg: 'beginnt vor Job-/Berichtsbeginn' });
+run('B03 Ergebnis endet nach dem Berichtsende (Start-/Endzeitwiderspruch) → rot', 1, { reportOpts: { firefox: { mutate: (rep) => { r0(rep).duration = 60000; } } }, msg: 'endet nach Berichtsende bzw. Metadaten' });
+run('B03 Metadaten-Zeitstempel ohne Zeitzone → rot', 1, { metaOver: { chromium: { jobStartedAt: '2026-12-12T10:00:00' } }, msg: 'ISO 8601 mit Zeitzone' });
+run('B03 Berichtsbeginn ohne Zeitzone → rot', 1, { reportOpts: { chromium: { statsStart: '2026-12-12T10:00:30' } }, msg: 'ist kein Zeitstempel mit Zeitzone' });
+run('B03 Toleranz nicht durch den Bericht erweiterbar (Angabe im Bericht wird ignoriert) → rot', 1, { reportOpts: { firefox: { statsDuration: 3600000, mutate: (rep) => { rep.config.projects[0].metadata = { timeToleranceMs: 7200000 }; rep.timeToleranceMs = 7200000; } } }, msg: 'Toleranz 2.000 s' });
+// --- QS-NP-B02: ungültiger Bericht mit passender Prüfsumme wird vom Gate nie als gültig gewertet
+run('B02 stdout enthält null (Prüfsumme passt) → rot', 1, { reportOpts: { firefox: { mutate: (rep) => { r0(rep).stdout = [null]; } } }, msg: 'Browser firefox: Bericht ungültig' });
+run('B02 Ungültiger Anhang (Prüfsumme passt) → rot', 1, { reportOpts: { firefox: { mutate: (rep) => { r0(rep).attachments = [{ name: 5, contentType: null, path: {} }]; } } }, msg: 'Anhang-name fehlt oder ist kein Text' });
+run('B02 Ungültige errorLocation (Prüfsumme passt) → rot', 1, { reportOpts: { firefox: { mutate: (rep) => { r0(rep).errorLocation = { file: 5, line: 'zwölf', column: null }; } } }, msg: 'errorLocation: Location.file' });
 run('NEEDS_JSON fehlt', 2, { needs: 'FEHLT', msg: 'Umgebung unvollständig' });
 run('NEEDS_JSON beschädigt', 2, { needs: '{"selftest":', msg: 'nicht lesbar' });
 run('EXPECTED_SHA fehlt', 2, { env: { EXPECTED_SHA: undefined }, msg: 'EXPECTED_SHA' });

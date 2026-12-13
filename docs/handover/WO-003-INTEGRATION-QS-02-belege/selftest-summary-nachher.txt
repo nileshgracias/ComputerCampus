@@ -1,0 +1,137 @@
+[PASS]  1 Freigabelauf: alle Pflichtprüfungen in allen drei Browsern bestanden: Exit 0 (erwartet 0) · Meldung ✓
+[PASS]  2 Info-Prüfung fehlgeschlagen (ohne Einfluss): Exit 0 (erwartet 0)
+[PASS]  3 Funktionsprüfung fehlgeschlagen (firefox): Exit 1 (erwartet 1)
+[PASS]  4 Bekannter Fehler reproduziert: Exit 1 (erwartet 1)
+[PASS]  5 Nicht erfüllte Anforderung: Exit 1 (erwartet 1)
+[PASS]  6 Repository-Prüfung fehlgeschlagen: Exit 1 (erwartet 1)
+[PASS]  7 Pflichtprüfung fehlt im Bericht (nicht ausgeführt): Exit 1 (erwartet 1)
+[PASS]  8 Pflichtprüfung ohne Ergebnis (results leer): Exit 1 (erwartet 1)
+[PASS]  9 Pflichtprüfung übersprungen: Exit 1 (erwartet 1)
+[PASS] 10 Repository-Prüfung in chromium übersprungen: Exit 1 (erwartet 1)
+[PASS] 11 Zeitüberschreitung: Exit 1 (erwartet 1)
+[PASS] 12 Abgebrochen (interrupted): Exit 1 (erwartet 1)
+[PASS] 13 Erst im Wiederholungsversuch bestanden (flaky): Exit 1 (erwartet 1)
+[PASS] 14 test.fail()-Markierung: Exit 1 (erwartet 1)
+[PASS] 15 Doppeltes Ergebnis (gleicher Status) im selben Bericht: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 16 Widersprüchliche Ergebnisse (failed, danach passed) – früher falsch-grün: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 17 Zweite Berichtsdatei für chromium (Zusammenführungsfehler): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 18 Doppeltes Info-Ergebnis: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 19 Bericht für webkit fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 20 Übergebene Berichtsdatei existiert nicht: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 21 Berichtsdatei beschädigt (kein JSON): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 22 Bericht unvollständig: Statistik passt nicht zur Anzahl der Ergebnisse: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 23 Bericht unvollständig: stats fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 24 Bericht unvollständig: suites fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 25 Bericht ohne Testergebnisse: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 26 Globaler Fehler im Bericht (z. B. Ladefehler einer Testdatei): Exit 1 (erwartet 1)
+[PASS] 27 Zusammenführungsfehler: results-firefox.json enthält chromium-Ergebnisse: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 28 Unzulässiges Browserprojekt (results-mobile.json): Exit 1 (erwartet 1)
+[PASS] 29 Unzulässiger Dateiname: Exit 1 (erwartet 1)
+[PASS] 30 Nicht registrierter Test: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 31 Positiv: übersprungene Repository-Prüfungen in firefox/webkit sind gültig: Exit 0 (erwartet 0)
+[PASS] 32 Verschachtelt: Suite ist kein Objekt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 33 Verschachtelt: suites einer Suite ist kein Array: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 34 Verschachtelt: Spec ohne tests: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 35 Verschachtelt: Test ohne projectName: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 36 Verschachtelt: results ist kein Array: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 37 Verschachtelt: Ergebnis ist kein Objekt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 38 Pflichtfeld fehlt: config: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 39 Pflichtfeld fehlt: stats.unexpected: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 40 Ungültiger Datentyp: stats.expected als Text: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 41 Ungültiger Datentyp: spec.ok als Text: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 42 Ungültiger Datentyp: errors ist kein Array: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 43 Unbekannter Ergebniszustand: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 44 Unbekannter Teststatus: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 45 Ungültiger expectedStatus: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 46 Teststatus widerspricht Ergebnissen (expected, aber failed): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 47 Statistik je Kategorie widersprüchlich bei gleicher Summe: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 48 spec.ok widerspricht Teststatus: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 49 retry-Index passt nicht zur Reihenfolge: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 50 Wiederholungsversuche in der Konfiguration (retries=2): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 51 Mehrere Ergebnisse trotz retries=0 (flaky, strukturell gültig): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 52 errors-Eintrag ohne message: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 53 Abgelehnter Bericht liefert keine Ergebnisse (Pflichtprüfungen fehlen): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 54 INT-003 Positiv: info- und a11y-capture-Annotationen gültig: Exit 0 (erwartet 0)
+[PASS] 55 INT-003 Annotation ist eine Zahl: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 56 INT-003 Bericht mit einem ungültigen Test fließt nicht teilweise ein: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 57 INT-003 Annotation ohne type: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 58 INT-003 Annotation-description als Zahl: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 59 INT-003 info-Annotation ohne Text: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 60 INT-003 a11y-capture kein JSON: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 61 INT-003 a11y-capture anderem Projekt zugeordnet: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 62 INT-003 Fehlermeldung als Zahl (früher Absturz): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 63 INT-003 Fehlerobjekt ist ein Text: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 64 INT-003 Ergebnis passed mit Fehlerliste: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 65 INT-003 Ergebnis failed ohne Fehlerangabe: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 66 INT-003 Übersprungenes Ergebnis bei expectedStatus passed: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 67 INT-003 expectedStatus skipped ohne skip-Annotation: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 68 INT-003 expectedStatus skipped, aber Ergebnis passed: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 69 INT-003 duration als Text: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 70 INT-003 Ergebnis ohne startTime: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 71 INT-003 Ergebnis ohne workerIndex: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 72 INT-003 Ergebnis ohne stdout: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 73 INT-003 config.version fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 74 INT-003 stats.startTime kein Zeitstempel: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 75 INT-003 stats.duration negativ: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 76 INT-003 projectId ≠ projectName: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 77 INT-003 test.annotations fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 78 INT-003 spec.ok fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 79 INT-003 spec.tags keine Texte: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 80 INT-003 Berichtsdatei ist ein Verzeichnis (kontrolliert, kein Absturz): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 81 B02-T01 stdout enthält null: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 82 B02 stdout-Eintrag text ist eine Zahl: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 83 B02 stdout-Eintrag mit text und buffer: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 84 B02 stdout-Eintrag leer: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 85 B02 stderr-Eintrag buffer ist eine Zahl: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 86 B02 Positiv: gültige stdout-/stderr-Varianten (text, buffer): Exit 0 (erwartet 0)
+[PASS] 87 B02-T02 Ungültiges Objekt in attachments: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 88 B02 Anhang ist null: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 89 B02 Anhang ohne contentType: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 90 B02 Anhang-body ist eine Zahl: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 91 B02 Positiv: gültige Anhänge (path, body): Exit 0 (erwartet 0)
+[PASS] 92 B02-T03a error.location mit ungültigen Typen: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 93 B02-T03b errorLocation mit ungültigen Typen: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 94 B02 errors[0].location.line negativ: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 95 B02 errorLocation ist ein Text: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 96 B02 result.errors[0] ohne message (JSONReportError): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 97 B02 error.cause mit ungültigem Typ: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 98 B02 error.cause-Kette zu tief: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 99 B02 Positiv: gültige Fehlerposition, errorLocation und cause werden als regulärer Testfehler ausgewertet: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 100 B02 Annotation-location mit ungültigen Typen: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 101 B02 Schritt (steps) mit ungültigen Typen: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 102 B02 Positiv: gültige verschachtelte Schritte: Exit 0 (erwartet 0)
+[PASS] 103 B02 shardIndex negativ: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 104 B02 Pflichtfeld spec.id fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 105 B02 Pflichtfeld spec.line fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 106 B02 Pflichtfeld suite.file fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 107 B02 Pflichtfeld test.projectId fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 108 B02 Pflichtfeld test.timeout fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 109 B02 Pflichtfeld result.parallelIndex fehlt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 110 B02 config.projects[].outputDir mit falschem Typ: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 111 B02 Positiv: Konfigurationsangaben der Projekte ohne Auswertungseinfluss dürfen fehlen (nur name/retries erforderlich): Exit 0 (erwartet 0)
+[PASS] 112 B02 config.projects[].id ≠ name: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 113 B02 config.projects[].testMatch keine Textliste: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 114 B02 config.projects[].repeatEach 0: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 115 B02 Positiv: zusätzliche, nicht typisierte Felder werden nicht pauschal abgelehnt: Exit 0 (erwartet 0)
+[PASS] 116 QA_REQUIRED_PROJECTS=chromium wird abgelehnt (früher falsch-grün): Exit 2 (erwartet 2) · Meldung ✓
+[PASS] 117 QA_REQUIRED_PROJECTS="," wird abgelehnt (früher grün trotz Fehler): Exit 2 (erwartet 2)
+[PASS] 118 QA_REQUIRED_PROJECTS leer gesetzt wird abgelehnt: Exit 2 (erwartet 2)
+[PASS] 119 Nur chromium-Bericht ohne --partial (Freigabelauf) → nicht bestanden: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 120 --partial=chromium ohne Befund → Teilprüfung, kein Freigabelauf (Exit 3): Exit 3 (erwartet 3) · Meldung ✓
+[PASS] 121 --partial mit allen drei Projekten bleibt Teilprüfung (Exit 3): Exit 3 (erwartet 3)
+[PASS] 122 --partial=chromium mit Fehlschlag: Exit 1 (erwartet 1)
+[PASS] 123 --partial=chromium, aber zusätzlich firefox-Bericht übergeben: Exit 1 (erwartet 1)
+[PASS] 124 --partial= (leer): Exit 2 (erwartet 2)
+[PASS] 125 --partial=edge (unbekannt): Exit 2 (erwartet 2)
+[PASS] 126 --partial=chromium,chromium (doppelt): Exit 2 (erwartet 2)
+[PASS] 127 Unbekannte Option: Exit 2 (erwartet 2)
+[PASS] 128 Keine Berichtsdatei angegeben: Exit 2 (erwartet 2)
+[PASS] 129 Manifest: Browsermatrix auf chromium verkürzt: Exit 2 (erwartet 2) · Meldung ✓
+[PASS] 130 Manifest: doppelter Titel: Exit 2 (erwartet 2)
+[PASS] 131 Manifest: Funktionsprüfung als chromium-only eingeschränkt: Exit 2 (erwartet 2)
+[PASS] 132 Manifest: Repository-Prüfung nicht chromium-only: Exit 2 (erwartet 2)
+[PASS] 133 Manifest: ungültiger Titel ohne Präfix: Exit 2 (erwartet 2)
+[PASS] 134 Manifest: leere Testliste: Exit 2 (erwartet 2)
+[PASS] 135 Manifest: beschädigt: Exit 2 (erwartet 2)
+[PASS] 136 Manifest: unbekanntes Feld (z. B. optional:true): Exit 2 (erwartet 2)
+SELBSTTEST AUSWERTUNG BESTANDEN (136 Fälle)

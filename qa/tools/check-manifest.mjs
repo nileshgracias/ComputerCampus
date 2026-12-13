@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // WO-003 – Integrität des verbindlichen Prüfmanifests und des Barrierefreiheits-Altbestands
-// (Nachprüfung D-031, Integration D-039/D-040, Nachbesserung QS-INT-001/-002 gemäß D-047).
-// Aufruf: node tools/check-manifest.mjs [--base=<git-ref> …] [--no-list] [--main-ref=<ref>]
+// (Nachprüfung D-031, Integration D-039/D-040, Nachbesserung QS-INT-001/-002 gemäß D-047, QS-NP-B01 gemäß D-048/D-049).
+// Aufruf: node tools/check-manifest.mjs [--base=<vollständige 40-stellige Commit-SHA> …] [--no-list] [--main-ref=<ref>]
+//  0. Historische Referenz- und Belegcommits nur als vollständige 40-stellige SHA, die exakt aufgelöst wird (Klarstellung
+//     D-049); sonst Exit 2 (Anker, --base) bzw. Bestätigung nicht belegt (Beleg-Commits).
 //  1. Schema (manifest-lib.mjs).
 //  2. Exakter Abgleich mit `playwright test --list` in allen drei Projekten (außer --no-list, nur Selbsttests).
 //  3. Feste Anker (unabhängig von Push-Folgen):
@@ -12,6 +14,10 @@
 //     Fehlende oder unlesbare Anker → Exit 2 (kein Freigabelauf).
 //  4. Belege für Bestätigungen werden nur aus Commits akzeptiert, die zu main gehören (--main-ref, Standard origin/main).
 //     Ist main nicht verfügbar, gelten Bestätigungen als nicht belegbar.
+//     QS-NP-B01: Jede Bestätigung ist an den kanonischen Datensatz gebunden (manifest-lib canonicalRecord). MC-001–018
+//     mit historischem Beleg (D-046) nur, wenn der Datensatz exakt dem Stand CONFIRMED_RECORDS_REF 76575b0 entspricht;
+//     jeder andere Beleg muss den kanonischen Datensatzhash nennen. Fehlt der historische Stand oder weicht seine
+//     Gegenprobe ab → Exit 2.
 //  5. Weitere Referenzen (--base): Wegfall/Einschränkung dort vorhandener Pflichtprüfungen nur mit belegter Bestätigung.
 //  6. Barrierefreiheits-Altbestand: aktuelle Datei gegen die feste Referenzdatei an A11Y_BASELINE_REF (AB-001) –
 //     zusätzliche oder umgeordnete Befundkennungen (Browser, Zustand, Regel, Schweregrad, Selektor) nur mit belegter
@@ -27,12 +33,15 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { BINDING_PROJECTS, BINDING_MANIFEST_REF, BINDING_INTEGRATION_REF, A11Y_BASELINE_REF, A11Y_BASELINE_REF_SHA256, A11Y_BASELINE_SHA256,
-  MANDATORY, catOf, sha256, validateManifest, checkChangeRegistry, checkMandatoryKept, decisionText, verifyConfirmation, norm } from './manifest-lib.mjs';
+  MANDATORY, catOf, sha256, validateManifest, checkChangeRegistry, checkMandatoryKept, decisionText, verifyConfirmation, norm,
+  SHA40_RE, CONFIRMED_RECORDS_REF, CONFIRMED_RECORDS_SET_SHA256, historicalRecords, canonicalJson } from './manifest-lib.mjs';
 import { validateBaseline, fingerprintsOf } from './a11y-lib.mjs';
 
 const QA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); // fest, nicht per Umgebung änderbar
 const ROOT = path.resolve(QA, '..');
-const ANCHOR_NAMES = ['BINDING_MANIFEST_REF', 'BINDING_INTEGRATION_REF', 'A11Y_BASELINE_REF', 'A11Y_BASELINE_REF_SHA256'];
+const ANCHOR_NAMES = ['BINDING_MANIFEST_REF', 'BINDING_INTEGRATION_REF', 'A11Y_BASELINE_REF', 'A11Y_BASELINE_REF_SHA256', 'CONFIRMED_RECORDS_SET_SHA256'];
+/** Bindung für Register-Einträge außerhalb der MC-Änderungen (AB, Anker): kanonischer Datensatz ohne review/rationale/hinweis. */
+const genericBinding = (kind, e) => { const { review, rationale, hinweis, ...rest } = e || {}; const record = { v: 'cc.register-record/1', kind, ...rest }; return { record, recordHash: sha256(Buffer.from(canonicalJson(record), 'utf8')) }; };
 
 function fatal(msg) {
   const out = `# Manifestprüfung: ⛔ ${msg}`;
@@ -45,7 +54,7 @@ function main() {
   const args = process.argv.slice(2);
   const bases = []; let noList = false; let mainRef = 'refs/remotes/origin/main';
   for (const a of args) {
-    if (a.startsWith('--base=') && a.length > 7) bases.push(a.slice(7));
+    if (a.startsWith('--base=') && a.length > 7) { const b = a.slice(7); if (!SHA40_RE.test(b)) fatal(`--base erfordert eine vollständige 40-stellige Commit-SHA (angegeben: ${b})`); bases.push(b); }
     else if (a === '--no-list') noList = true;
     else if (a.startsWith('--main-ref=') && a.length > 11) mainRef = a.slice(11);
     else fatal(`Unbekannte oder unvollständige Option ${a}`);
@@ -53,14 +62,16 @@ function main() {
   const violations = []; const notes = [];
   const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64e6 });
   const hasCommit = (ref) => { try { git('cat-file', '-e', `${ref}^{commit}`); return true; } catch { return false; } };
+  // exakt auflösbar: vollständige SHA, die als Commit vorhanden ist und auf sich selbst auflöst
+  const resolvesExactly = (sha) => { if (!SHA40_RE.test(sha || '')) return false; try { return git('rev-parse', '--verify', '--quiet', `${sha}^{commit}`).trim() === sha; } catch { return false; } };
   const gitShow = (ref, file) => { if (!hasCommit(ref)) return { missingRef: true }; try { return { text: git('show', `${ref}:${file}`) }; } catch { return { missingFile: true }; } };
   const mainAvailable = hasCommit(mainRef);
   if (!mainAvailable) notes.push(`main-Referenz ${mainRef} nicht verfügbar – Bestätigungen gelten als nicht belegbar.`);
   // Belege: nur aus Commits, die zu main gehören
   const evidenceReader = ({ commit, path: file }) => {
     if (!mainAvailable) return { ok: false, reason: `main-Referenz ${mainRef} nicht verfügbar` };
-    if (!hasCommit(commit)) return { ok: false, reason: `Commit ${commit} nicht vorhanden` };
-    try { git('merge-base', '--is-ancestor', commit, mainRef); } catch { return { ok: false, reason: `Commit ${commit.slice(0, 7)} gehört nicht zu main` }; }
+    if (!resolvesExactly(commit)) return { ok: false, reason: `Beleg-Commit ${commit} nicht als vollständige SHA eindeutig auflösbar` };
+    try { git('merge-base', '--is-ancestor', commit, mainRef); } catch { return { ok: false, reason: `Commit ${commit} gehört nicht zu main` }; }
     const r = gitShow(commit, file);
     return r.text !== undefined ? { ok: true, text: r.text } : { ok: false, reason: `${file} an ${commit.slice(0, 7)} nicht vorhanden` };
   };
@@ -97,16 +108,24 @@ function main() {
   }
 
   // 3a) Ursprüngliche Referenz
-  const loadAnchor = (ref, label) => {
-    const r = gitShow(ref, 'qa/qa-manifest.json');
+  const loadAnchor = (ref, label, file = 'qa/qa-manifest.json') => {
+    if (!SHA40_RE.test(ref)) fatal(`${label} ist keine vollständige 40-stellige Commit-SHA (${ref}).`);
+    if (hasCommit(ref) && !resolvesExactly(ref)) fatal(`${label} ${ref} nicht eindeutig auflösbar.`);
+    const r = gitShow(ref, file);
     if (r.missingRef) fatal(`${label} ${ref} nicht verfügbar (flacher Klon? fetch-depth: 0 erforderlich). Kein Freigabelauf möglich.`);
-    if (r.missingFile) fatal(`${label} ${ref} enthält kein qa/qa-manifest.json.`);
+    if (r.missingFile) fatal(`${label} ${ref} enthält kein ${file}.`);
     let m; try { m = JSON.parse(r.text); } catch (e) { fatal(`${label} nicht lesbar: ${e.message}`); }
-    const errs = validateManifest(m); if (errs.length) fatal(`${label} ungültig: ${errs[0]}`);
+    if (file === 'qa/qa-manifest.json') { const errs = validateManifest(m); if (errs.length) fatal(`${label} ungültig: ${errs[0]}`); }
     return m;
   };
   const bindManifest = loadAnchor(BINDING_MANIFEST_REF, 'Verbindliche Manifestreferenz');
-  const reg = checkChangeRegistry({ base: bindManifest, cur: manifest, registry, decisionLog, evidenceReader, refLabel: `Referenz ${BINDING_MANIFEST_REF.slice(0, 7)}` });
+  // QS-NP-B01: historischer bestätigter Stand der Änderungsdatensätze
+  const confRegistry = loadAnchor(CONFIRMED_RECORDS_REF, 'Bestätigter Stand der Änderungsdatensätze', 'qa/manifest-changes.json');
+  const confManifest = loadAnchor(CONFIRMED_RECORDS_REF, 'Bestätigter Stand der Änderungsdatensätze (Manifest)');
+  const hist = historicalRecords({ registry: confRegistry, baseManifest: bindManifest, stateManifest: confManifest, baseRef: BINDING_MANIFEST_REF });
+  if (hist.setHash !== CONFIRMED_RECORDS_SET_SHA256) fatal(`Gegenprobe des bestätigten Stands ${CONFIRMED_RECORDS_REF} fehlgeschlagen (SHA-256 ${hist.setHash} ≠ ${CONFIRMED_RECORDS_SET_SHA256}).`);
+  notes.push(`Bestätigter Stand der Änderungsdatensätze ${CONFIRMED_RECORDS_REF}: ${hist.map.size} Datensätze, Gegenprobe SHA-256 ${hist.setHash} ✓.`);
+  const reg = checkChangeRegistry({ base: bindManifest, cur: manifest, registry, decisionLog, evidenceReader, refLabel: `Referenz ${BINDING_MANIFEST_REF.slice(0, 7)}`, baseRef: BINDING_MANIFEST_REF, historical: hist.map });
   violations.push(...reg.violations);
   const isMand = (t) => MANDATORY.has(catOf(t.title));
   const bindMandatory = bindManifest.tests.filter(isMand).length;
@@ -116,7 +135,7 @@ function main() {
   notes.push(`Pflichtprüfungen der Referenz ${BINDING_MANIFEST_REF.slice(0, 7)} unverändert vorhanden: ${unchangedOrig} von ${bindMandatory}.`);
   // 3b) Integrationsreferenz
   const intManifest = loadAnchor(BINDING_INTEGRATION_REF, 'Verbindliche Integrationsreferenz');
-  const intChk = checkMandatoryKept({ ref: intManifest, refLabel: `Integrationsreferenz ${BINDING_INTEGRATION_REF.slice(0, 7)}`, cur: manifest, registry, evidenceReader });
+  const intChk = checkMandatoryKept({ ref: intManifest, refLabel: `Integrationsreferenz ${BINDING_INTEGRATION_REF.slice(0, 7)}`, cur: manifest, registry, evidenceReader, bindBase: bindManifest, baseRef: BINDING_MANIFEST_REF, historical: hist.map });
   violations.push(...intChk.violations);
   notes.push(`Pflichtprüfungen der Integrationsreferenz ${BINDING_INTEGRATION_REF.slice(0, 7)} unverändert vorhanden: ${intChk.kept} von ${intChk.total}.`);
 
@@ -124,9 +143,10 @@ function main() {
   for (const b of bases) {
     const r = gitShow(b, 'qa/qa-manifest.json');
     if (r.missingRef) fatal(`Referenz ${b} nicht verfügbar`);
+    if (!resolvesExactly(b)) fatal(`Referenz ${b} nicht eindeutig auflösbar`);
     if (r.missingFile) { notes.push(`Referenz ${b.slice(0, 12)} enthält kein Manifest.`); continue; }
     let bm; try { bm = JSON.parse(r.text); } catch (e) { violations.push(`Manifest der Referenz ${b} nicht lesbar: ${e.message}`); continue; }
-    const k = checkMandatoryKept({ ref: bm, refLabel: b.slice(0, 12), cur: manifest, registry, evidenceReader });
+    const k = checkMandatoryKept({ ref: bm, refLabel: b.slice(0, 12), cur: manifest, registry, evidenceReader, bindBase: bindManifest, baseRef: BINDING_MANIFEST_REF, historical: hist.map });
     violations.push(...k.violations);
     notes.push(`Referenz ${b.slice(0, 12)}: ${k.total - k.kept} entfallene/eingeschränkte Pflichtprüfungen, davon unbelegt ${k.violations.length}.`);
   }
@@ -151,7 +171,7 @@ function main() {
     if (norm(e?.rationale).length < 20) errs.push('rationale fehlt');
     if (!['offen', 'bestätigt', 'abgelehnt'].includes(e?.review?.status)) errs.push('review.status fehlt');
     if (e?.review?.status === 'abgelehnt') errs.push('abgelehnt');
-    if (e?.review?.status === 'bestätigt') { const c = verifyConfirmation(e.id, e.review, evidenceReader); if (c.length) errs.push(`behauptete Bestätigung nicht belegt: ${c.join('; ')}`); }
+    if (e?.review?.status === 'bestätigt') { const c = verifyConfirmation(e.id, e.review, evidenceReader, genericBinding('a11yBaseline', e)); if (c.length) errs.push(`behauptete Bestätigung nicht belegt: ${c.join('; ')}`); }
     return errs; };
   for (const e of abEntries) for (const er of abFormal(e)) violations.push(`${e?.id || 'AB-?'}: ${er}`);
   const created = abEntries.find((e) => e?.type === 'created');
@@ -186,7 +206,7 @@ function main() {
       const a = val(mainLib.text, n); const b = val(curLib, n);
       if (a && a !== b) {
         const e = (registry.anchorChanges || []).find((x) => x?.constant === n && x?.before === a && x?.after === b);
-        const c = e ? verifyConfirmation(e.id, e.review, evidenceReader) : ['kein Registereintrag (anchorChanges)'];
+        const c = e ? verifyConfirmation(e.id, e.review, evidenceReader, genericBinding('anchorChanges', e)) : ['kein Registereintrag (anchorChanges)'];
         if (c.length) violations.push(`Anker ${n} weicht von main ab (${a} → ${b}) ohne belegte Bestätigung: ${c[0]}`);
       }
     }
@@ -198,10 +218,10 @@ function main() {
   lines.push(...notes.map((n) => `- ${n}`), '');
   if (violations.length) lines.push('## Verstöße', ...violations.map((v) => `- ${v}`), '');
   lines.push('## Änderungsprotokoll gegenüber der verbindlichen Referenz (zur inhaltlichen Prüfung durch Kim)', '',
-    '> Automatisch geprüft: exakte Vorher-Nachher-Zuordnung zu den tatsächlichen Unterschieden, wörtliche Entscheidungsauszüge, Begründung, Prüfstatus und – bei behaupteter Bestätigung – Beleg in einem Prüfbericht auf main, der die Änderungs-ID nennt. Nicht automatisch prüfbar: inhaltliche Gleichwertigkeit einer Ersetzung und ob die Entscheidung die Änderung trägt.', '');
+    '> Automatisch geprüft: exakte Vorher-Nachher-Zuordnung zu den tatsächlichen Unterschieden, wörtliche Entscheidungsauszüge, Begründung, Prüfstatus und – bei behaupteter Bestätigung – Beleg in einem Prüfbericht auf main, der die Änderungs-ID nennt, sowie die Bindung an den kanonischen Datensatz (historischer Stand 76575b0 oder im Beleg genannter Hash). Nicht automatisch prüfbar: inhaltliche Gleichwertigkeit einer Ersetzung und ob die Entscheidung die Änderung trägt.', '');
   if (reg.table.length) {
-    lines.push('| ID | Art | vorher | nachher | Entscheidung | Freigabe | betrifft Pflichtprüfung | Prüfstatus | formal |', '|---|---|---|---|---|---|---|---|---|');
-    for (const r of reg.table) lines.push(`| ${r.id} | ${r.type} | ${r.before} | ${r.after} | ${r.decision} | ${r.authorization} | ${r.mandatory} | ${r.review} | ${r.formal} |`);
+    lines.push('| ID | Art | vorher | nachher | Entscheidung | Freigabe | betrifft Pflichtprüfung | Prüfstatus | Datensatz-SHA-256 (cc.mc-record/1) | Bindung | formal |', '|---|---|---|---|---|---|---|---|---|---|---|');
+    for (const r of reg.table) lines.push(`| ${r.id} | ${r.type} | ${r.before} | ${r.after} | ${r.decision} | ${r.authorization} | ${r.mandatory} | ${r.review} | ${r.recordSha256} | ${r.bound} | ${r.formal} |`);
   } else lines.push('Keine Änderungen gegenüber der Referenz.');
   if (abEntries.length) {
     lines.push('', '| ID | Barrierefreiheits-Altbestand | Referenz | Entscheidung | Prüfstatus |', '|---|---|---|---|---|');

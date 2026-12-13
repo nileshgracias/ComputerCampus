@@ -22,17 +22,19 @@ const derive = (exp, rs) => (!rs.length || rs.every((r) => r.status === 'skipped
 // Ergebnis im vollständigen Playwright-1.63-Format (wie gültige Originalberichte); fehlgeschlagene Ergebnisse mit Fehlerobjekt.
 const mkResult = (status, i = 0) => ({ workerIndex: status === 'skipped' ? -1 : 0, parallelIndex: 0, status, duration: 5, errors: ['failed', 'timedOut'].includes(status) ? [{ message: 'Fiktiver Fehler' }] : [],
   stdout: [], stderr: [], retry: i, startTime: '2026-12-12T10:00:01.000Z', annotations: [], attachments: [], ...(['failed', 'timedOut'].includes(status) ? { error: { message: 'Fiktiver Fehler', stack: 'Fiktiver Fehler' } } : {}) });
+// Projekt im vollständigen Format laut Typdefinition (JSONReport.config.projects[], Playwright 1.63; QS-NP-B02).
+const mkProject = (name, retries = 0) => ({ outputDir: '/fiktiv/test-results', repeatEach: 1, retries, metadata: {}, id: name, name, testDir: '/fiktiv/tests', testIgnore: [], testMatch: ['**/*.spec.mjs'], timeout: 30000 });
 function report(project, entries, { stats, errors = [], omit = [], retries = 0, mutate } = {}) {
   const specs = entries.map(([title, status, opts = {}]) => {
     const expectedStatus = opts.expected || (status === 'skipped' ? 'skipped' : 'passed');
     const results = (opts.results ? opts.results : status === 'nicht ausgeführt' ? [] : [status]).map((s, i) => mkResult(s, i));
     const t = { projectName: opts.project || project, projectId: opts.project || project, expectedStatus, timeout: 1000,
       annotations: expectedStatus === 'skipped' ? [{ type: 'skip', description: 'Fiktiv übersprungen' }] : [], results, status: opts.testStatus || derive(expectedStatus, results) };
-    return { title, ok: t.status !== 'unexpected', tags: [], tests: [t] };
+    return { title, ok: t.status !== 'unexpected', tags: [], tests: [t], id: `id-${title.slice(0, 8)}`, file: 'x.spec.mjs', line: 1, column: 1 };
   });
   const st = { expected: 0, unexpected: 0, flaky: 0, skipped: 0 };
   for (const sp of specs) st[sp.tests[0].status]++;
-  const rep = { config: { version: '1.63.0', projects: [{ name: project, retries }] }, suites: [{ title: 'x.spec.mjs', file: 'x.spec.mjs', specs }], stats: stats || { startTime: '2026-12-12T10:00:00.000Z', duration: 1, ...st }, errors };
+  const rep = { config: { version: '1.63.0', projects: [mkProject(project, retries)] }, suites: [{ title: 'x.spec.mjs', file: 'x.spec.mjs', line: 0, column: 0, specs }], stats: stats || { startTime: '2026-12-12T10:00:00.000Z', duration: 1, ...st }, errors };
   for (const k of omit) delete rep[k];
   if (mutate) mutate(rep);
   return rep;
@@ -84,7 +86,7 @@ t('Abgebrochen (interrupted)', 1, { reports: all({ 'F-01 Funktion|chromium': ['F
 t('Erst im Wiederholungsversuch bestanden (flaky)', 1, { reports: all({ 'F-01 Funktion|chromium': ['F-01 Funktion', 'passed', { results: ['failed', 'passed'] }] }) });
 t('test.fail()-Markierung', 1, { reports: all({ 'B-01 Bekannter Fehler|chromium': ['B-01 Bekannter Fehler', 'passed', { expected: 'failed' }] }) });
 // --- Doppelte und widersprüchliche Ergebnisse (Befund Kim)
-const extraSpec = (title, project, status) => ({ title: 'y.spec.mjs', specs: [{ title, ok: status === 'passed', tests: [{ projectName: project, expectedStatus: 'passed', annotations: [], status: status === 'passed' ? 'expected' : 'unexpected', results: [mkResult(status)] }] }] });
+const extraSpec = (title, project, status) => ({ title: 'y.spec.mjs', file: 'y.spec.mjs', line: 0, column: 0, specs: [{ title, ok: status === 'passed', tags: [], id: 'id-extra', file: 'y.spec.mjs', line: 1, column: 1, tests: [{ projectName: project, projectId: project, timeout: 1000, expectedStatus: 'passed', annotations: [], status: status === 'passed' ? 'expected' : 'unexpected', results: [mkResult(status)] }] }] });
 { const r = all(); r['results-chromium.json'].suites.push(extraSpec('B-01 Bekannter Fehler', 'chromium', 'passed')); r['results-chromium.json'].stats.expected++;
   t('Doppeltes Ergebnis (gleicher Status) im selben Bericht', 1, { reports: r, msg: 'Doppeltes Ergebnis für "B-01' }); }
 { const r = all({ 'B-01 Bekannter Fehler|chromium': ['B-01 Bekannter Fehler', 'failed'] }); r['results-chromium.json'].suites.push(extraSpec('B-01 Bekannter Fehler', 'chromium', 'passed')); r['results-chromium.json'].stats.expected++;
@@ -162,6 +164,44 @@ t('INT-003 test.annotations fehlt', 1, { msg: 'annotations fehlt oder ist kein A
 t('INT-003 spec.ok fehlt', 1, { msg: 'ok fehlt oder ist kein Boolean', reports: mut('firefox', (r) => { delete r.suites[0].specs[0].ok; }) });
 t('INT-003 spec.tags keine Texte', 1, { msg: 'tags ungültig', reports: mut('firefox', (r) => { r.suites[0].specs[0].tags = [1]; }) });
 t('INT-003 Berichtsdatei ist ein Verzeichnis (kontrolliert, kein Absturz)', 1, { msg: 'beschädigt', reports: (() => { const r = all(); delete r['results-webkit.json']; return r; })(), extraFiles: [(() => { const d = path.join(tmp, 'verz', 'results-webkit.json'); fs.mkdirSync(d, { recursive: true }); return d; })()] });
+
+// --- QS-NP-B02 (D-048/D-049): verschachtelte Typprüfung laut Typdefinitionen Playwright 1.63 (JSONReport*)
+const deepCause = (n) => { let e = { message: 'Fiktive Ursache' }; for (let k = 0; k < n; k++) e = { message: `Fiktive Ebene ${k}`, cause: e }; return e; };
+t('B02-T01 stdout enthält null', 1, { msg: 'stdout[0]: Ausgabeeintrag ist kein Objekt', reports: mut('firefox', (r) => { fr(r).stdout = [null]; }) });
+t('B02 stdout-Eintrag text ist eine Zahl', 1, { msg: 'stdout[0]: text ist kein Text', reports: mut('firefox', (r) => { fr(r).stdout = [{ text: 5 }]; }) });
+t('B02 stdout-Eintrag mit text und buffer', 1, { msg: 'stdout[0]: Ausgabeeintrag muss genau eines von text/buffer enthalten', reports: mut('firefox', (r) => { fr(r).stdout = [{ text: 'a', buffer: 'YQ==' }]; }) });
+t('B02 stdout-Eintrag leer', 1, { msg: 'stdout[0]: Ausgabeeintrag muss genau eines von text/buffer enthalten', reports: mut('firefox', (r) => { fr(r).stdout = [{}]; }) });
+t('B02 stderr-Eintrag buffer ist eine Zahl', 1, { msg: 'stderr[0]: buffer ist kein Text', reports: mut('firefox', (r) => { fr(r).stderr = [{ buffer: 1 }]; }) });
+t('B02 Positiv: gültige stdout-/stderr-Varianten (text, buffer)', 0, { reports: mut('firefox', (r) => { fr(r).stdout = [{ text: 'Fiktive Ausgabe' }]; fr(r).stderr = [{ buffer: 'ZmlrdGl2' }]; }) });
+t('B02-T02 Ungültiges Objekt in attachments', 1, { msg: 'attachments[0]: Anhang-name fehlt oder ist kein Text', reports: mut('firefox', (r) => { fr(r).attachments = [{ name: 5, contentType: null, path: {} }]; }) });
+t('B02 Anhang ist null', 1, { msg: 'attachments[0]: Anhang ist kein Objekt', reports: mut('firefox', (r) => { fr(r).attachments = [null]; }) });
+t('B02 Anhang ohne contentType', 1, { msg: 'Anhang-contentType fehlt oder ist kein Text', reports: mut('firefox', (r) => { fr(r).attachments = [{ name: 'x', path: '/fiktiv/x.png' }]; }) });
+t('B02 Anhang-body ist eine Zahl', 1, { msg: 'Anhang-body ist kein Text', reports: mut('firefox', (r) => { fr(r).attachments = [{ name: 'x', contentType: 'text/plain', body: 7 }]; }) });
+t('B02 Positiv: gültige Anhänge (path, body)', 0, { reports: mut('firefox', (r) => { fr(r).attachments = [{ name: 'bild', contentType: 'image/png', path: '/fiktiv/bild.png' }, { name: 'text', contentType: 'text/plain', body: 'ZmlrdGl2' }]; }) });
+t('B02-T03a error.location mit ungültigen Typen', 1, { msg: 'error location: Location.file fehlt oder ist kein Text', reports: mut('firefox', (r) => { failFirst(r); fr(r).error.location = { file: 5, line: 'zwölf', column: null }; }) });
+t('B02-T03b errorLocation mit ungültigen Typen', 1, { msg: 'errorLocation: Location.file fehlt oder ist kein Text', reports: mut('firefox', (r) => { failFirst(r); fr(r).errorLocation = { file: 5, line: 'zwölf', column: null }; }) });
+t('B02 errors[0].location.line negativ', 1, { msg: 'errors[0] location: Location.line', reports: mut('firefox', (r) => { failFirst(r); fr(r).errors[0].location = { file: '/fiktiv/x.spec.mjs', line: -1, column: 1 }; }) });
+t('B02 errorLocation ist ein Text', 1, { msg: 'errorLocation: Location ist kein Objekt', reports: mut('firefox', (r) => { failFirst(r); fr(r).errorLocation = 'x.spec.mjs:1:1'; }) });
+t('B02 result.errors[0] ohne message (JSONReportError)', 1, { msg: 'errors[0]: message fehlt oder ist kein Text', reports: mut('firefox', (r) => { failFirst(r); fr(r).errors = [{ stack: 'nur Stack' }]; }) });
+t('B02 error.cause mit ungültigem Typ', 1, { msg: 'error cause: message ist kein Text', reports: mut('firefox', (r) => { failFirst(r); fr(r).error.cause = { message: 5 }; }) });
+t('B02 error.cause-Kette zu tief', 1, { msg: 'cause-Kette tiefer als 20', reports: mut('firefox', (r) => { failFirst(r); fr(r).error.cause = deepCause(25); }) });
+t('B02 Positiv: gültige Fehlerposition, errorLocation und cause werden als regulärer Testfehler ausgewertet', 1, { msg: 'ROT – failed', reports: mut('firefox', (r) => { failFirst(r); const loc = { file: '/fiktiv/x.spec.mjs', line: 12, column: 5 }; fr(r).error.location = loc; fr(r).errors[0].location = loc; fr(r).errorLocation = loc; fr(r).error.cause = deepCause(3); }) });
+t('B02 Annotation-location mit ungültigen Typen', 1, { msg: 'Annotation-location: Location.line', reports: mut('firefox', (r) => { ft(r).annotations = [{ type: 'issue', description: 'fiktiv', location: { file: '/fiktiv/x', line: '3', column: 1 } }]; }) });
+t('B02 Schritt (steps) mit ungültigen Typen', 1, { msg: 'steps[0]: Schritt-title fehlt oder ist kein Text', reports: mut('firefox', (r) => { fr(r).steps = [{ title: 5, duration: 'x' }]; }) });
+t('B02 Positiv: gültige verschachtelte Schritte', 0, { reports: mut('firefox', (r) => { fr(r).steps = [{ title: 'Fiktiver Schritt', duration: 3, steps: [{ title: 'Unterschritt', subtitle: 'fiktiv', duration: 1 }] }]; }) });
+t('B02 shardIndex negativ', 1, { msg: 'shardIndex ist keine nichtnegative Ganzzahl', reports: mut('firefox', (r) => { fr(r).shardIndex = -1; }) });
+t('B02 Pflichtfeld spec.id fehlt', 1, { msg: 'id fehlt oder ist kein Text', reports: mut('firefox', (r) => { delete r.suites[0].specs[0].id; }) });
+t('B02 Pflichtfeld spec.line fehlt', 1, { msg: 'line fehlt oder ist keine Ganzzahl', reports: mut('firefox', (r) => { delete r.suites[0].specs[0].line; }) });
+t('B02 Pflichtfeld suite.file fehlt', 1, { msg: 'suites[0]: file fehlt oder ist kein Text', reports: mut('firefox', (r) => { delete r.suites[0].file; }) });
+t('B02 Pflichtfeld test.projectId fehlt', 1, { msg: 'projectId undefined ≠ projectName firefox', reports: mut('firefox', (r) => { delete ft(r).projectId; }) });
+t('B02 Pflichtfeld test.timeout fehlt', 1, { msg: 'timeout fehlt oder ist ungültig', reports: mut('firefox', (r) => { delete ft(r).timeout; }) });
+t('B02 Pflichtfeld result.parallelIndex fehlt', 1, { msg: 'parallelIndex fehlt oder ist ungültig', reports: mut('firefox', (r) => { delete fr(r).parallelIndex; }) });
+t('B02 config.projects[].outputDir mit falschem Typ', 1, { msg: 'Projekt firefox: outputDir ist kein Text', reports: mut('firefox', (r) => { r.config.projects[0].outputDir = 5; }) });
+t('B02 Positiv: Konfigurationsangaben der Projekte ohne Auswertungseinfluss dürfen fehlen (nur name/retries erforderlich)', 0, { reports: mut('firefox', (r) => { r.config.projects[0] = { name: 'firefox', retries: 0 }; }) });
+t('B02 config.projects[].id ≠ name', 1, { msg: 'Projekt firefox: id "webkit" ≠ name', reports: mut('firefox', (r) => { r.config.projects[0].id = 'webkit'; }) });
+t('B02 config.projects[].testMatch keine Textliste', 1, { msg: 'Projekt firefox: testMatch ist keine Textliste', reports: mut('firefox', (r) => { r.config.projects[0].testMatch = [{}]; }) });
+t('B02 config.projects[].repeatEach 0', 1, { msg: 'Projekt firefox: repeatEach ist keine positive Ganzzahl', reports: mut('firefox', (r) => { r.config.projects[0].repeatEach = 0; }) });
+t('B02 Positiv: zusätzliche, nicht typisierte Felder werden nicht pauschal abgelehnt', 0, { reports: mut('firefox', (r) => { fr(r).fiktivesZusatzfeld = { a: 1 }; r.config.fiktiv = true; ft(r).zusatz = 'x'; }) });
 // --- Verbindliche Browsermatrix (Befund Kim)
 t('QA_REQUIRED_PROJECTS=chromium wird abgelehnt (früher falsch-grün)', 2, { msg: 'QA_REQUIRED_PROJECTS wird nicht mehr unterstützt', reports: { 'results-chromium.json': report('chromium', fullEntries('chromium')) }, env: { QA_REQUIRED_PROJECTS: 'chromium' } });
 t('QA_REQUIRED_PROJECTS="," wird abgelehnt (früher grün trotz Fehler)', 2, { reports: all({ 'F-01 Funktion|chromium': ['F-01 Funktion', 'failed'] }), env: { QA_REQUIRED_PROJECTS: ',' } });
