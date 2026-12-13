@@ -169,3 +169,15 @@ Nilesh erteilt ausdrücklich die technische Arbeitsfreigabe gemäß D-051 und do
 
 ## D-053 – Fachliche Freigabe Campus-Editor (13.12.2026)
 Nilesh erteilt die fachliche Freigabe CE-001–058 gemäß docs/concepts/CAMPUS-EDITOR.md einschließlich Campus-5-Gestaltungsentscheidungen. Variante C, halbautomatische Wegeanpassung als Standard, automatische geländeabhängige Erreichbarkeitsprüfung, Planetarium auf höchster Erhebung, Gebäude 10 niedriger und vom Eingang sichtbar, Wasserfall mit Flussabgang. Architekturberatung WO-CAMPUS-EDITOR-001 vorbereiten; keine Implementierung, Repository-Erstellung, Merge oder Produktivsetzung freigegeben. AK-03 insgesamt offen. Unabhängige QS-03 laut Nilesh an Work übermittelt; D-046 und alle bisherigen Freigabegrenzen bleiben erhalten.
+
+## D-054 – Fachliche Freigabe RE-01–08 (13.12.2026)
+Nilesh bestätigt Variante C: getrennte Playwright-Formatvalidierung, ComputerCampus-Regelprüfung und Ergebnisvalidierung.
+- RE-01: Formatvalidierung und projektspezifische Validierung unterscheiden.
+- RE-02: repeatEach muss für verbindliche ComputerCampus-Prüfläufe eine positive Ganzzahl sein.
+- RE-03: Standardwert für reguläre Pflichtprüfungen ist 1.
+- RE-04: Gezielte Wiederholungs- und Stabilitätsprüfungen dürfen höhere Werte verwenden.
+- RE-05: Wiederholungen dürfen fehlende Pflichtprüfungen nicht verschleiern.
+- RE-06: Wiederholungen dürfen die Anzahl unterschiedlicher bestandener Pflichtprüfungen nicht künstlich erhöhen.
+- RE-07: Formatfehler und Verstöße gegen Projektregeln müssen unterscheidbar gemeldet werden.
+- RE-08: Alle bisherigen Prüfkriterien und Schutzmechanismen bleiben erhalten.
+Work meldet QS-03 abgeschlossen: 8/8 Pflichtfelder korrigiert, 344/344 Selbsttests, 41/41 Reproduktionen, T04 und B01/B03 positiv; 232/274 Pflichtprüfungen, 42 bekannte offene Fälle. NK-03, acht ungenaue Testbeschreibungen, historische Fehlzuordnung und Prozessnachweislücke weiter zu bewerten. Kim konnte bislang nur Zusammenfassung und Berichtseinleitung lesen, vollständiger Bericht und Nachweisarchiv noch nicht geprüft. D-046 bleibt erhalten; Gesamtabnahme offen. Gezielten Korrekturumfang erst nach Nachweisprüfung festlegen. Keine technische Arbeitsfreigabe, kein Merge, keine Produktivsetzung. Projektkoordination Claude als zukünftige Entwicklungsstrategie vorgemerkt, nicht aktiviert.
