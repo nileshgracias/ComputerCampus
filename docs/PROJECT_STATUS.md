@@ -1,9 +1,9 @@
 # Projektstatus – 13.12.2026
 
 ## Aktueller verbindlicher Stand (13.12.2026)
-Phase M-00; AK-01/02 fachlich abgeschlossen (2/20), AK-03 in Konzeption. WO-003-INTEGRATION-QS-03: technische Bearbeitung laut Claude abgeschlossen; prüfrelevanter Stand ba0258b5af91a03316c17a38cd4a5f7af82082ee, Übergabestand 642ab1a59cf8544fdc1a479d8614897d69a7094c auf integration/wo-002-wo-003. Laut Übergabe 344/344 Selbsttests, 41/41 B02-Reproduktionsfälle, 232/274 Pflichtprüfungen, CI 49157983054 und 49159238520. Unabhängige QS durch Work ausstehend; fachliche Bewertung Kim und Abnahme Nilesh ausstehend. D-046 bleibt erhalten. D-045/D-050/D-051/D-052 und NK-01–12 gelten. Keine Wiederaufnahme technischer Arbeiten ohne neue Freigabe; keine Anwendungsänderung, WO-004, R-01/R-02, QS-INT-005/006, Repository-Einstellungsänderung, Merge oder Produktivsetzung freigegeben. D-008 gilt.
+Phase M-00; AK-01/02 fachlich abgeschlossen (2/20), AK-03 in Konzeption. WO-003-INTEGRATION-QS-03: technische Bearbeitung abgeschlossen laut Claude; Prüfstand ba0258b5af91a03316c17a38cd4a5f7af82082ee, Übergabe 642ab1a59cf8544fdc1a479d8614897d69a7094c auf integration/wo-002-wo-003. Work meldet unabhängige QS abgeschlossen (344/344 Selbsttests, 41/41 B02-Fälle, 232/274 Pflichtprüfungen; CI 49157983054 und 49159238520); uneingeschränkte Abnahme nicht empfohlen. D-054: Variante C und RE-01–08 fachlich freigegeben. Vollständige Nachweisprüfung durch Kim und Abnahme Nilesh offen; gezielter Korrekturauftrag noch vorzubereiten. D-046 bleibt erhalten. D-045/D-050/D-051/D-052 und NK-01–12 gelten. Keine neue technische Arbeitsfreigabe, keine Anwendungsänderung, WO-004, R-01/R-02, QS-INT-005/006, Repository-Einstellungsänderung, Merge oder Produktivsetzung freigegeben. D-008 gilt.
 
-AK-03: D-053, CE-001–058 fachlich freigegeben (docs/concepts/CAMPUS-EDITOR.md); Architekturberatung vorbereitet, keine Implementierung. QS-03 laut Nilesh an Work übermittelt, Ergebnis offen.
+AK-03: D-053, CE-001–058 fachlich freigegeben (docs/concepts/CAMPUS-EDITOR.md); Architekturberatung vorbereitet, keine Implementierung. Projektkoordination Claude als zukünftige Entwicklungsstrategie vorgemerkt, nicht aktiviert.
 
 ## Historische Statusmeldungen (nicht als aktueller Stand interpretieren)
 Phase: M-00 / Anforderungsdefinition und Vorbereitung Stabilisierung.
