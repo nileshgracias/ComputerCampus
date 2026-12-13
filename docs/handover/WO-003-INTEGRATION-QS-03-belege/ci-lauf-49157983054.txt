@@ -1,0 +1,91 @@
+Lauf 49157983054 · Commit ba0258b5af91a03316c17a38cd4a5f7af82082ee · push · Versuch 1 · Ergebnis failure · 2026-12-13T20:11:36Z
+Job 151219904435 Selbsttests und Manifestprüfung: success
+Job 151219904575 Tests (chromium): success
+Job 151219904653 Tests (webkit): success
+Job 151219904824 Vorschau-Paket (Artefakt, keine Veröffentlichung): success
+Job 151219904899 Tests (firefox): success
+Job 151223007475 Gesamtstatus: failure
+
+## Gesamtstatus (Job 151223007475), Auszug
+- qa-report-firefox (ID: 16695420050, Size: 63602017, Expected Digest: sha256:0586f98f75bb5bef7f7ba4262566338d5fd9b05675bd633436865bf10997c26b)
+- qa-report-webkit (ID: 16694838006, Size: 19091763, Expected Digest: sha256:cacf76d401f7cc866f34e59bfdf48945d5e069e29e0c01d2ef524da2306e739d)
+- qa-report-chromium (ID: 16694618100, Size: 28018598, Expected Digest: sha256:9de64cc8304f2cffb367324a4bc0963af45aef2fcdcdd29f93986d0ae83b4026)
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+| Kategorie | bestanden | rot / nicht ausgeführt | davon nicht ausgeführt |
+| F – Funktionsprüfung (Pflicht) | 222 | 0 | 0 |
+| B – Bekannter Anwendungsfehler (Pflicht) | 0 | 30 | 0 |
+| R – Nicht erfüllte Anforderung (Pflicht) | 0 | 12 | 0 |
+| L – Repository-Prüfung (Pflicht) | 10 | 0 | 0 |
+| I – Informativ | 48 | 0 | 0 |
+| Browser | Prüfung | Status | Ergebnis |
+# CI-Gate: ✅ GRÜN
+| Job selftest | success |
+| Job browser-tests | success |
+| Browser chromium | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 25.729 s nach Jobbeginn, Ende 0.295 s vor Metadaten |
+| Browser firefox | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 23.748 s nach Jobbeginn, Ende 0.376 s vor Metadaten |
+| Browser webkit | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 46.617 s nach Jobbeginn, Ende 0.292 s vor Metadaten |
+qa-summary Exit 1 · ci-gate Exit 0
+
+## Selbsttests und Manifestprüfung (Job 151219904435), Auszug
+SELBSTTEST AUSWERTUNG BESTANDEN (176 Fälle)
+SELBSTTEST MANIFEST BESTANDEN (86 Fälle)
+SELBSTTEST CI-GATE BESTANDEN (68 Fälle)
+SELBSTTEST BARRIEREFREIHEIT BESTANDEN (14 Fälle)
+# Manifestprüfung: ✅ formal gültig
+- Bestätigter Stand der Änderungsdatensätze 76575b053cf01b6e53b2c2ff84a6ddc779d09823: 18 Datensätze, Gegenprobe SHA-256 9c5721aed3e6b793d8793f2e11f717ff0f8903b205a3ed36036ce3e2eba2469b ✓.
+- Verbindliche Referenz 0d288bf: 98 Einträge (80 Pflicht) → aktuell 114 (98 Pflicht); entfernt 2, ergänzt 18, Geltungsbereich geändert 0.
+- Pflichtprüfungen der Referenz 0d288bf unverändert vorhanden: 80 von 80.
+- Pflichtprüfungen der Integrationsreferenz 76575b0 unverändert vorhanden: 98 von 98.
+- Referenz 3aa2cf01e1de: 0 entfallene/eingeschränkte Pflichtprüfungen, davon unbelegt 0.
+- Referenz a230e79ad8d6 enthält kein Manifest.
+- Altbestand AB-001: Referenz 76575b0:qa/a11y-baseline.json, SHA-256 cef461e351d5…, 96 Befundkennungen.
+- Aktueller Altbestand gegenüber Referenz: 96 Kennungen, 0 zusätzlich, 0 entfallen (behoben/entfernt).
+- Anker-Konstanten: main enthält noch keine Prüfwerkzeuge – Vergleich erst nach Integration möglich (Grenze, siehe QS-INT-006).
+
+## Browser-Job 151219904575, Laufmetadaten
+Running 114 tests using 2 workers
+Playwright-Exitcode: 1
+  schema: 'cc.run-meta/2',
+  project: 'chromium',
+  sha: 'ba0258b5af91a03316c17a38cd4a5f7af82082ee',
+  runId: '49157983054',
+  runAttempt: '1',
+  playwrightExitCode: 1,
+  processSignal: null,
+  processCompleted: true,
+  jobStartedAt: '2026-12-13T20:11:42.851Z',
+  metaWrittenAt: '2026-12-13T20:18:06.983Z',
+  reportFile: 'results-chromium.json',
+  reportSha256: '022baf3ca93db4385bfe475b388213a2331b3a83b6374a273f2e771f838a9ad6'
+
+## Browser-Job 151219904899, Laufmetadaten
+Running 114 tests using 2 workers
+Playwright-Exitcode: 1
+  schema: 'cc.run-meta/2',
+  project: 'firefox',
+  sha: 'ba0258b5af91a03316c17a38cd4a5f7af82082ee',
+  runId: '49157983054',
+  runAttempt: '1',
+  playwrightExitCode: 1,
+  processSignal: null,
+  processCompleted: true,
+  jobStartedAt: '2026-12-13T20:11:42.814Z',
+  metaWrittenAt: '2026-12-13T20:18:30.043Z',
+  reportFile: 'results-firefox.json',
+  reportSha256: '3942eb776ed3e9531e55368ee4415d5f1ec69aa34c788a3e01c374739e5fedc0'
+
+## Browser-Job 151219904653, Laufmetadaten
+Running 114 tests using 2 workers
+Playwright-Exitcode: 1
+  schema: 'cc.run-meta/2',
+  project: 'webkit',
+  sha: 'ba0258b5af91a03316c17a38cd4a5f7af82082ee',
+  runId: '49157983054',
+  runAttempt: '1',
+  playwrightExitCode: 1,
+  processSignal: null,
+  processCompleted: true,
+  jobStartedAt: '2026-12-13T20:11:43.531Z',
+  metaWrittenAt: '2026-12-13T20:20:26.221Z',
+  reportFile: 'results-webkit.json',
+  reportSha256: 'f857dc83bd8e5528a87557eebe3b8ebcdcef7a69c980d87bd4b69f42817480a9'
