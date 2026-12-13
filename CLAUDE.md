@@ -33,3 +33,16 @@ Nilesh erteilt die fachliche Freigabe PS-01 bis PS-15:
 - PS-15: Lokale Schutzmechanismen durch serverseitige GitHub-Schutzmaßnahmen ergänzen.
 Grundregeln: (1) Bei versehentlichem Branchwechsel Änderungen zunächst sichern und bewerten, kein eigenmächtiges Löschen. (2) Sauberer Arbeitsbaum grundsätzlich vor Arbeitsbeginn; reguläre ungesicherte Änderungen während der Implementierung dürfen einen zulässigen Commit nicht verhindern. (3) Lokale Schutzskripte sind keine alleinige Sicherheitsgrenze; serverseitige Absicherung gemäß D-042 ergänzen.
 Fachliche Richtlinien verbindlich; technische Umsetzung und konkrete Schutzmechanismen nicht arbeitsfreigegeben. Keine technische Arbeits-, Merge- oder Produktivfreigabe. Alle fünf konzeptionellen Themen D-041 bis D-045 abgestimmt; unabhängige Integrationsprüfung weiterhin ausstehend.
+
+## D-050 – Abhängigkeitsorientierte Arbeits- und Prüfprozesse (13.12.2026)
+Von Nilesh ausdrücklich bestätigt; verbindlich für Kim und Claude bei allen ComputerCampus-Arbeitspaketen:
+- AP-R01: Vor Arbeitsbeginn fachliche und technische Abhängigkeiten, Voraussetzungen und Prüfreihenfolge bestimmen.
+- AP-R02: Abhängige Aufgaben und Prüfungen sequenziell bearbeiten; erst nach erfolgreicher Prüfung ihrer jeweiligen Voraussetzungen fortfahren.
+- AP-R03: Parallelisierung ausschließlich bei nachweislich unabhängigen Aufgaben ohne gegenseitige Beeinflussung, einschließlich gemeinsamer Dateien, Zustände und Prüfumgebungen.
+- AP-R04: Fehler isolieren; bei Negativtests möglichst nur einen Prüfparameter je Testfall verändern und reproduzierbare Ausgangszustände verwenden.
+- AP-R05: Bei unerwarteten Fehlern abhängige Schritte stoppen, Ursache klären und betroffene Voraussetzungen erneut prüfen. Unabhängige Schritte dürfen bei nachgewiesener Unabhängigkeit fortgesetzt werden.
+- AP-R06: Prüfgrundlage, Reihenfolge, Abhängigkeiten, tatsächliche Ergebnisse, Abweichungen und blockierte/nicht ausgeführte Schritte nachvollziehbar dokumentieren.
+- AP-R07: Zusammengehörige unabhängige Prüfungen bündeln, belastbare Nachweise wiederverwenden und Befunde konsolidieren; keine Prüfkriterien aus Effizienzgründen abschwächen.
+- AP-R08: Zuständigkeiten, D-045, bestehende Arbeitsaufträge und Freigabegrenzen unverändert erhalten.
+Grundsatz: So viel Parallelisierung wie sinnvoll, so viel sequenzielle Bearbeitung wie notwendig.
+Organisatorische Prozessvorgabe, keine zusätzliche technische Arbeits-, Implementierungs-, Merge- oder Produktivfreigabe.
