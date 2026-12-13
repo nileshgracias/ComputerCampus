@@ -67,3 +67,21 @@ Planetarium auf höchster Erhebung; Wasserfall am Planetarium mündet in Bach/Fl
 
 ## Verhalten und Architektur
 Variante C: gezeichnete Wege intelligent nachbilden; halbautomatische Anpassung als Standard, Vorschau und Bestätigung, automatische Erreichbarkeitsprüfung einschließlich Gelände. Gesperrte Objekte und Gelände nicht eigenmächtig verändern; Konflikte melden. Gelände anheben, absenken, glätten, ebnen; Fließrichtung, Quelle, Breite, Tiefe, Flussbett und Ufer berücksichtigen. Keine aufwendige physikalische Wassersimulation vorausgesetzt. Gemeinsames versioniertes Datenmodell mit drei Raumkoordinaten, stabile IDs, Weggraph, Schnittstellen. Zunächst eigenständig nutzbarer Editor, später vollständige Studio-Integration. Architekturprüfung aller 58 Anforderungen vor Implementierung; Phasen und Technologie noch offen. D-008, D-045, D-050 verbindlich.
+
+## AR-01 – Mehrere unabhängige Geländekörper (D-056, 13.12.2026)
+Variante C fachlich freigegeben: frei positionierbare dreidimensionale Geländekörper für Festland, Inseln und schwebende Campuslandschaften.
+
+- GK-01: Beliebig mehrere Geländekörper innerhalb einer Campuswelt unterstützen, innerhalb definierter technischer Leistungsgrenzen.
+- GK-02: Jeden Geländekörper eindeutig identifizieren und individuell benennen.
+- GK-03: Geländekörper unabhängig auf der X-, Y- und Z-Achse positionieren.
+- GK-04: Individuelle Geländeformen, Größen und Höhenprofile unterstützen.
+- GK-05: Gebäude, Vegetation, Wege und Gewässer einem Geländekörper zuordnen.
+- GK-06: Zugeordnete Objekte beim Verschieben eines Geländekörpers automatisch mitbewegen.
+- GK-07: Einzelne Geländekörper sperren und entsperren können.
+- GK-08: Vertikale Überlagerungen mehrerer Geländekörper ermöglichen.
+- GK-09: Unzulässige räumliche Überschneidungen und Konflikte erkennen.
+- GK-10: Verbindungen zwischen unterschiedlichen Geländekörpern ermöglichen.
+- GK-11: Bestehende Verbindungen nach Geländeänderungen automatisch überprüfen.
+- GK-12: Sämtliche Geländekörper und ihre Beziehungen versioniert speichern.
+
+D-056: AR-01 Variante C und GK-01–12 fachlich freigegeben; frei positionierbare dreidimensionale Geländekörper im gemeinsamen Datenmodell vorsehen. Technische Machbarkeit, Leistungsgrenzen und konkrete Phasenzuordnung offen; keine technische Freigabe für den Editor. AR-02–08 offen.
