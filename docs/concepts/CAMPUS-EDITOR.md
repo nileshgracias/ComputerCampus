@@ -85,3 +85,25 @@ Variante C fachlich freigegeben: frei positionierbare dreidimensionale Geländek
 - GK-12: Sämtliche Geländekörper und ihre Beziehungen versioniert speichern.
 
 D-056: AR-01 Variante C und GK-01–12 fachlich freigegeben; frei positionierbare dreidimensionale Geländekörper im gemeinsamen Datenmodell vorsehen. Technische Machbarkeit, Leistungsgrenzen und konkrete Phasenzuordnung offen; keine technische Freigabe für den Editor. AR-02–08 offen.
+
+## AR-02 – Auswahl der Grafiktechnologie (D-057)
+D-057: AR-02 und GT-01–16 fachlich freigegeben. Ergebnisoffener Vergleich A (PixiJS/three.js), B (PixiJS/Babylon.js), C (gemeinsame 3D-Technologie three.js oder Babylon.js) durch Messprototypen; endgültige Technologieentscheidung gesondert nach Messung. Performance-Grenzwerte in AR-08. Keine technische Arbeitsfreigabe für Messprototypen oder Editor. AR-03–08 offen.
+
+- GT-01: Grafikengine-unabhängiges Campus-Datenmodell.
+- GT-02: Gemeinsame technische Grundlage für alle sechs Campusse.
+- GT-03: Unterstützung unterschiedlicher grafischer Stilrichtungen.
+- GT-04: Vergleich der drei Architekturvarianten durch Messprototypen.
+- GT-05: Identische Referenzlandschaften und vergleichbare Messbedingungen.
+- GT-06: Unterstützung unabhängiger dreidimensionaler Geländekörper gemäß D-056.
+- GT-07: Unterstützung orthografischer und perspektivischer Kameras.
+- GT-08: Unterstützung dynamischer Beleuchtung, Schatten und Tag-Nacht-Wechsel.
+- GT-09: Unterstützung von Charakteranimationen und interaktiven Spielobjekten.
+- GT-10: Wiederverwendbarkeit der 3D-Modelle zwischen Editor und Spielwelt.
+- GT-11: Verwendung standardisierter, möglichst technologieunabhängiger Modellformate wie glTF/GLB.
+- GT-12: Einstellbare Grafikqualitätsstufen für unterschiedliche Endgeräte.
+- GT-13: Berücksichtigung gewöhnlicher Schulcomputer als Zielhardware.
+- GT-14: Prüfung der vier vorgesehenen Browser.
+- GT-15: Vollständige Lizenzprüfung der eingesetzten Bibliotheken.
+- GT-16: Endgültige Technologieentscheidung erst nach dokumentiertem Vergleich und gesonderter Freigabe.
+
+Referenzlandschaft: drei Gebäude, Brunnen, Vegetation, unterschiedliche Geländehöhen, Gewässer, bewegliche Spielfigur, zusätzlicher schwebender Geländekörper. Vergleich: Grafik, Bildrate, Ladezeit, Speicherverbrauch, Objektbearbeitung, Gelände, Kameras, Bewegung/Animation/Kollision, Tag-Nacht-Wechsel, Skalierbarkeit, Chrome/Edge/Firefox/Safari, Wartbarkeit, Aufwand, Erweiterbarkeit und Lizenzen. Grafikqualitätsstufen dürfen Lerninhalte, Aufgaben, erreichbare Bereiche und Bewertungen nicht verändern. Stilreferenzen sind Inspiration, keine verbindlichen Qualitätsmaßstäbe. Konkrete Messbedingungen und Grenzwerte noch festzulegen.
