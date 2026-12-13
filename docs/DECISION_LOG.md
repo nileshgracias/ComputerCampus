@@ -187,3 +187,6 @@ Nilesh erteilt die Zustimmung zur fachlichen Bewertung und ausdrücklich zur tec
 
 ## D-056 – Fachliche Freigabe AR-01 (13.12.2026)
 Nilesh bestätigt Variante C und alle zwölf Anforderungen GK-01–12 gemäß docs/concepts/CAMPUS-EDITOR.md. D-056: AR-01 Variante C und GK-01–12 fachlich freigegeben; frei positionierbare dreidimensionale Geländekörper im gemeinsamen Datenmodell vorsehen. Technische Machbarkeit, Leistungsgrenzen und konkrete Phasenzuordnung offen; keine technische Freigabe für den Editor. AR-02–08 offen. D-055 und bisherige Freigabegrenzen unverändert.
+
+## D-057 – Fachliche Freigabe AR-02
+Nilesh bestätigt GT-01–16 und den ergebnisoffenen Technologievergleich gemäß docs/concepts/CAMPUS-EDITOR.md. D-057: AR-02 und GT-01–16 fachlich freigegeben. Ergebnisoffener Vergleich A (PixiJS/three.js), B (PixiJS/Babylon.js), C (gemeinsame 3D-Technologie three.js oder Babylon.js) durch Messprototypen; endgültige Technologieentscheidung gesondert nach Messung. Performance-Grenzwerte in AR-08. Keine technische Arbeitsfreigabe für Messprototypen oder Editor. AR-03–08 offen. D-055/D-056 und bisherige Freigabegrenzen bleiben erhalten.
