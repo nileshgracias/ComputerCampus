@@ -25,7 +25,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/tmp/qs04-runner-W3kjse/fehler-r1/webkit",
+        "outputDir": "/tmp/qs04-runner-zIjlNa/fehler-r1/webkit",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -41,7 +41,7 @@
         "timeout": 10000
       },
       {
-        "outputDir": "/tmp/qs04-runner-W3kjse/fehler-r1/webkit",
+        "outputDir": "/tmp/qs04-runner-zIjlNa/fehler-r1/webkit",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -57,7 +57,7 @@
         "timeout": 10000
       },
       {
-        "outputDir": "/tmp/qs04-runner-W3kjse/fehler-r1/webkit",
+        "outputDir": "/tmp/qs04-runner-zIjlNa/fehler-r1/webkit",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -117,7 +117,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 11,
+                  "duration": 7,
                   "error": {
                     "message": "Error: Synthetischer Fehler\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                     "stack": "Error: Synthetischer Fehler\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/wt-int/qa/tools/fixtures/runner/tests/synthetisch.spec.mjs:16:40",
@@ -141,13 +141,13 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:48.220Z",
+                  "startTime": "2026-12-13T22:42:26.037Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "error-context",
                       "contentType": "text/markdown",
-                      "path": "/tmp/qs04-runner-W3kjse/fehler-r1/webkit/synthetisch-F-01-Funktion-webkit/error-context.md"
+                      "path": "/tmp/qs04-runner-zIjlNa/fehler-r1/webkit/synthetisch-F-01-Funktion-webkit/error-context.md"
                     }
                   ],
                   "errorLocation": {
@@ -181,12 +181,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7,
+                  "duration": 5,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:48.706Z",
+                  "startTime": "2026-12-13T22:42:26.428Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -215,12 +215,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9,
+                  "duration": 1,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:48.755Z",
+                  "startTime": "2026-12-13T22:42:26.471Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -249,12 +249,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2,
+                  "duration": 1,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:48.793Z",
+                  "startTime": "2026-12-13T22:42:26.495Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -283,12 +283,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2,
+                  "duration": 1,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:48.812Z",
+                  "startTime": "2026-12-13T22:42:26.510Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -322,12 +322,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1,
+                  "duration": 0,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:48.831Z",
+                  "startTime": "2026-12-13T22:42:26.517Z",
                   "annotations": [
                     {
                       "type": "info",
@@ -376,7 +376,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:48.841Z",
+                  "startTime": "2026-12-13T22:42:26.532Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -428,7 +428,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T22:29:48.777Z",
+                      "startTime": "2026-12-13T22:42:26.479Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -448,8 +448,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-13T22:29:47.891Z",
-    "duration": 982.9429999999999,
+    "startTime": "2026-12-13T22:42:25.698Z",
+    "duration": 869.54,
     "expected": 6,
     "skipped": 1,
     "unexpected": 1,

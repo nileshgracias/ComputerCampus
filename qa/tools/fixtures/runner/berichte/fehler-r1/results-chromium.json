@@ -25,7 +25,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/tmp/qs04-runner-W3kjse/fehler-r1/chromium",
+        "outputDir": "/tmp/qs04-runner-zIjlNa/fehler-r1/chromium",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -41,7 +41,7 @@
         "timeout": 10000
       },
       {
-        "outputDir": "/tmp/qs04-runner-W3kjse/fehler-r1/chromium",
+        "outputDir": "/tmp/qs04-runner-zIjlNa/fehler-r1/chromium",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -57,7 +57,7 @@
         "timeout": 10000
       },
       {
-        "outputDir": "/tmp/qs04-runner-W3kjse/fehler-r1/chromium",
+        "outputDir": "/tmp/qs04-runner-zIjlNa/fehler-r1/chromium",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -117,7 +117,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 8,
+                  "duration": 6,
                   "error": {
                     "message": "Error: Synthetischer Fehler\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                     "stack": "Error: Synthetischer Fehler\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/wt-int/qa/tools/fixtures/runner/tests/synthetisch.spec.mjs:16:40",
@@ -141,13 +141,13 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:45.107Z",
+                  "startTime": "2026-12-13T22:42:23.620Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "error-context",
                       "contentType": "text/markdown",
-                      "path": "/tmp/qs04-runner-W3kjse/fehler-r1/chromium/synthetisch-F-01-Funktion-chromium/error-context.md"
+                      "path": "/tmp/qs04-runner-zIjlNa/fehler-r1/chromium/synthetisch-F-01-Funktion-chromium/error-context.md"
                     }
                   ],
                   "errorLocation": {
@@ -181,12 +181,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6,
+                  "duration": 4,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:45.624Z",
+                  "startTime": "2026-12-13T22:42:23.990Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -215,12 +215,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9,
+                  "duration": 1,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:45.673Z",
+                  "startTime": "2026-12-13T22:42:24.019Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -254,7 +254,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:45.710Z",
+                  "startTime": "2026-12-13T22:42:24.046Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -283,12 +283,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3,
+                  "duration": 0,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:45.726Z",
+                  "startTime": "2026-12-13T22:42:24.058Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -322,12 +322,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1,
+                  "duration": 0,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:45.750Z",
+                  "startTime": "2026-12-13T22:42:24.071Z",
                   "annotations": [
                     {
                       "type": "info",
@@ -366,7 +366,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:29:45.757Z",
+                  "startTime": "2026-12-13T22:42:24.076Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -403,12 +403,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5,
+                      "duration": 1,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T22:29:45.692Z",
+                      "startTime": "2026-12-13T22:42:24.034Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -428,8 +428,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-13T22:29:44.663Z",
-    "duration": 1128.013,
+    "startTime": "2026-12-13T22:42:23.314Z",
+    "duration": 801.8290000000001,
     "expected": 7,
     "skipped": 0,
     "unexpected": 1,

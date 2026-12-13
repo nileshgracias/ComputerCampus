@@ -1,6 +1,7 @@
 {
- "start": "2026-12-13T22:30:06.983Z",
- "end": "2026-12-13T22:30:07.410Z",
+ "start": "2026-12-13T22:42:41.297Z",
+ "end": "2026-12-13T22:42:41.753Z",
+ "attempt": 1,
  "cwd": ".",
  "command": "node node_modules/playwright/cli.js test -c tools/fixtures/runner/playwright.synthetic.config.mjs --project=chromium",
  "env": {

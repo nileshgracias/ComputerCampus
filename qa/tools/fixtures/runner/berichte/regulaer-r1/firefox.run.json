@@ -1,6 +1,7 @@
 {
- "start": "2026-12-13T22:29:42.111Z",
- "end": "2026-12-13T22:29:43.075Z",
+ "start": "2026-12-13T22:42:20.689Z",
+ "end": "2026-12-13T22:42:21.875Z",
+ "attempt": 1,
  "cwd": ".",
  "command": "node node_modules/playwright/cli.js test -c tools/fixtures/runner/playwright.synthetic.config.mjs --project=firefox",
  "env": {
@@ -12,7 +13,7 @@
  },
  "exitCode": 0,
  "signal": null,
- "stdout": "\nRunning 8 tests using 1 worker\n\n[1/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:13:1 › F-01 Funktion\n[2/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:18:1 › F-02 Ähnlich\n[3/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:19:1 › F-02a Ähnlich\n[4/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:21:3 › Synthetische Gruppe › F-03 Verschachtelt\n[5/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:23:1 › B-01 Bekannter Fehler\n[6/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:24:1 › R-01 Anforderung\n[7/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:25:1 › I-01 Info\n[8/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:26:1 › L-01 Repo\n  1 skipped\n  7 passed (466ms)\n",
+ "stdout": "\nRunning 8 tests using 1 worker\n\n[1/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:13:1 › F-01 Funktion\n[2/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:18:1 › F-02 Ähnlich\n[3/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:19:1 › F-02a Ähnlich\n[4/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:21:3 › Synthetische Gruppe › F-03 Verschachtelt\n[5/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:23:1 › B-01 Bekannter Fehler\n[6/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:24:1 › R-01 Anforderung\n[7/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:25:1 › I-01 Info\n[8/8] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:26:1 › L-01 Repo\n  1 skipped\n  7 passed (645ms)\n",
  "stderr": "",
  "reportWritten": true
 }

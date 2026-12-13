@@ -25,7 +25,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/tmp/qs04-runner-W3kjse/flaky-retry1/chromium",
+        "outputDir": "/tmp/qs04-runner-zIjlNa/flaky-retry1/chromium",
         "repeatEach": 1,
         "retries": 1,
         "metadata": {
@@ -41,7 +41,7 @@
         "timeout": 10000
       },
       {
-        "outputDir": "/tmp/qs04-runner-W3kjse/flaky-retry1/chromium",
+        "outputDir": "/tmp/qs04-runner-zIjlNa/flaky-retry1/chromium",
         "repeatEach": 1,
         "retries": 1,
         "metadata": {
@@ -57,7 +57,7 @@
         "timeout": 10000
       },
       {
-        "outputDir": "/tmp/qs04-runner-W3kjse/flaky-retry1/chromium",
+        "outputDir": "/tmp/qs04-runner-zIjlNa/flaky-retry1/chromium",
         "repeatEach": 1,
         "retries": 1,
         "metadata": {
@@ -117,7 +117,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 9,
+                  "duration": 7,
                   "error": {
                     "message": "Error: Synthetischer Fehler\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                     "stack": "Error: Synthetischer Fehler\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/wt-int/qa/tools/fixtures/runner/tests/synthetisch.spec.mjs:16:40",
@@ -141,13 +141,13 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:30:01.331Z",
+                  "startTime": "2026-12-13T22:42:36.482Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "error-context",
                       "contentType": "text/markdown",
-                      "path": "/tmp/qs04-runner-W3kjse/flaky-retry1/chromium/synthetisch-F-01-Funktion-chromium/error-context.md"
+                      "path": "/tmp/qs04-runner-zIjlNa/flaky-retry1/chromium/synthetisch-F-01-Funktion-chromium/error-context.md"
                     }
                   ],
                   "errorLocation": {
@@ -160,12 +160,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7,
+                  "duration": 8,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-12-13T22:30:01.765Z",
+                  "startTime": "2026-12-13T22:42:36.928Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -199,7 +199,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:30:01.812Z",
+                  "startTime": "2026-12-13T22:42:36.977Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -228,12 +228,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2,
+                  "duration": 3,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:30:01.832Z",
+                  "startTime": "2026-12-13T22:42:37.003Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -262,12 +262,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4,
+                  "duration": 5,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:30:01.866Z",
+                  "startTime": "2026-12-13T22:42:37.037Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -301,7 +301,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:30:01.896Z",
+                  "startTime": "2026-12-13T22:42:37.065Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -340,7 +340,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:30:01.907Z",
+                  "startTime": "2026-12-13T22:42:37.074Z",
                   "annotations": [
                     {
                       "type": "info",
@@ -374,12 +374,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1,
+                  "duration": 2,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T22:30:01.920Z",
+                  "startTime": "2026-12-13T22:42:37.089Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -421,7 +421,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T22:30:01.855Z",
+                      "startTime": "2026-12-13T22:42:37.020Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -441,8 +441,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-13T22:30:01.006Z",
-    "duration": 941.2750000000001,
+    "startTime": "2026-12-13T22:42:36.168Z",
+    "duration": 958.4199999999998,
     "expected": 7,
     "skipped": 0,
     "unexpected": 0,

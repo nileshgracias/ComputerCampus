@@ -1,6 +1,7 @@
 {
- "start": "2026-12-13T22:29:50.922Z",
- "end": "2026-12-13T22:29:52.761Z",
+ "start": "2026-12-13T22:42:28.037Z",
+ "end": "2026-12-13T22:42:29.501Z",
+ "attempt": 1,
  "cwd": ".",
  "command": "node node_modules/playwright/cli.js test -c tools/fixtures/runner/playwright.synthetic.config.mjs --project=firefox",
  "env": {
@@ -12,7 +13,7 @@
  },
  "exitCode": 0,
  "signal": null,
- "stdout": "\nRunning 16 tests using 1 worker\n\n[1/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:13:1 › F-01 Funktion\n[2/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:18:1 › F-02 Ähnlich\n[3/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:19:1 › F-02a Ähnlich\n[4/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:21:3 › Synthetische Gruppe › F-03 Verschachtelt\n[5/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:23:1 › B-01 Bekannter Fehler\n[6/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:24:1 › R-01 Anforderung\n[7/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:25:1 › I-01 Info\n[8/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:26:1 › L-01 Repo\n[9/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:13:1 › F-01 Funktion\n[10/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:18:1 › F-02 Ähnlich\n[11/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:19:1 › F-02a Ähnlich\n[12/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:21:3 › Synthetische Gruppe › F-03 Verschachtelt\n[13/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:23:1 › B-01 Bekannter Fehler\n[14/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:24:1 › R-01 Anforderung\n[15/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:25:1 › I-01 Info\n[16/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:26:1 › L-01 Repo\n  2 skipped\n  14 passed (1.3s)\n",
+ "stdout": "\nRunning 16 tests using 1 worker\n\n[1/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:13:1 › F-01 Funktion\n[2/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:18:1 › F-02 Ähnlich\n[3/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:19:1 › F-02a Ähnlich\n[4/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:21:3 › Synthetische Gruppe › F-03 Verschachtelt\n[5/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:23:1 › B-01 Bekannter Fehler\n[6/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:24:1 › R-01 Anforderung\n[7/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:25:1 › I-01 Info\n[8/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:26:1 › L-01 Repo\n[9/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:13:1 › F-01 Funktion\n[10/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:18:1 › F-02 Ähnlich\n[11/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:19:1 › F-02a Ähnlich\n[12/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:21:3 › Synthetische Gruppe › F-03 Verschachtelt\n[13/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:23:1 › B-01 Bekannter Fehler\n[14/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:24:1 › R-01 Anforderung\n[15/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:25:1 › I-01 Info\n[16/16] [firefox] › tools/fixtures/runner/tests/synthetisch.spec.mjs:26:1 › L-01 Repo\n  2 skipped\n  14 passed (1.0s)\n",
  "stderr": "",
  "reportWritten": true
 }
