@@ -113,3 +113,7 @@ D-048 (Nilesh, ausdrücklich bestätigt): Fachliche Freigabe QS-NP-B01–B03 ein
 
 ## Aktueller Status – D-051 (13.12.2026; ersetzt ältere Statusangaben)
 WO-003-INTEGRATION-QS-02 technisch abgeschlossen; unabhängige QS durch Work berichtet abgeschlossen. B01/B03 positiv, B02 Nachbesserungsbedarf; 295/295 Selbsttests und 232/274 Pflichtausführungen laut Work. Historische Prozessnachweise und vollständige semantische Gleichwertigkeit teilweise offen. D-046 bleibt erhalten; Gesamtabnahme zurückgestellt. WO-003-INTEGRATION-QS-03 fachlich freigegeben, technisch nicht arbeitsfreigegeben. Keine Wiederaufnahme ohne ausdrückliche Freigabe Nilesh. Integrationsstand 3aa2cf01e1de53c94e71818b7efeaf6d720698dd unverändert vorgesehen. Alle bisherigen Ausschlüsse gelten.
+
+
+## D-052 – Technische Arbeitsfreigabe WO-003-INTEGRATION-QS-03 (13.12.2026)
+Nilesh erteilt ausdrücklich die technische Arbeitsfreigabe gemäß D-051 und docs/work-orders/WO-003-INTEGRATION-QS-03.md, NK-01–12. Ausschließlich B02 auf integration/wo-002-wo-003, Ausgangscommit 3aa2cf01e1de53c94e71818b7efeaf6d720698dd. D-045/D-050 einschließlich Klarstellungen verbindlich. Keine Anwendungsänderung, kein WO-004, R-01/R-02, QS-INT-005/006, Repository-Einstellungsänderung, Merge oder Produktivsetzung. D-046 bleibt erhalten; unabhängige Nachprüfung durch Work, fachliche Bewertung Kim, Abnahme ausschließlich Nilesh.
