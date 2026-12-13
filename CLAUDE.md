@@ -70,3 +70,6 @@ D-058 ergänzt D-050 verbindlich um AP-R09–12. Die bereits erteilte Arbeitsfre
 - AP-R10: Nachträgliche Dokumentationen bereits erteilter Freigaben lösen keinen erneuten Arbeitsauftrag aus.
 - AP-R11: Ergänzungen zu laufenden Arbeitsaufträgen ausschließlich als eindeutig gekennzeichnete Änderungs- oder Informationsmitteilungen formulieren.
 - AP-R12: Einen laufenden Arbeitsauftrag nur nach ausdrücklicher Entscheidung unterbrechen oder neu starten.
+
+## D-060 – KLR-01
+D-060 – KLR-01 fachlich freigegeben: hybrides Bewertungsmodell, getrennte tatsächliche Ressourcenkosten, kalkulatorische Bewertung und menschliche Vergleichskosten; Anforderungen PS-KLR-01–14 bestätigt. Finanzielle Stammdaten, konkrete Sätze, Buchungen und Dashboard ausschließlich im autorisierten privaten ComputerCampus-Controlling-Repository. Einrichtung noch offen; keine technische Dashboard-Freigabe. AR-04 bleibt bis zur KLR-Einführung zurückgestellt; QS-04 unverändert, keine neue Claude-Anweisung.
