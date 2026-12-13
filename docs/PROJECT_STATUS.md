@@ -1,7 +1,7 @@
 # Projektstatus – 13.12.2026
 
-## Aktueller verbindlicher Stand (D-049)
-Phase M-00. AK-01/02 fachlich abgeschlossen (2/20 = 10 %), AK-03 nächster fachlicher Bereich. Integration WO-002/003 teilweise abgenommen D-046; Nachprüfung D-047 mit negativer Abnahmeempfehlung abgeschlossen, Restnachweise offen. WO-003-INTEGRATION-QS-02 fachlich freigegeben D-048 und technisch arbeitsfreigegeben D-049 (ausschließlich QS-NP-B01–B03 auf integration/wo-002-wo-003, Ausgangscommit 9060168564171837e5781b3db96fe7ee4e7a3b1e). Klarstellung D-049 im Entscheidungsprotokoll und Arbeitsauftrag verbindlich; Startsignal ausstehend. WO-004, R-01/R-02, QS-INT-005/006, CI-Härtung und Prozessschutz nicht technisch arbeitsfreigegeben. Kein Merge, keine Produktivsetzung. D-008 gilt.
+## Aktueller verbindlicher Stand (D-049/D-050)
+Phase M-00. AK-01/02 fachlich abgeschlossen (2/20 = 10 %), AK-03 nächster fachlicher Bereich. Integration WO-002/003 teilweise abgenommen D-046; Nachprüfung D-047 mit negativer Abnahmeempfehlung abgeschlossen. WO-003-INTEGRATION-QS-02 gemäß D-048/D-049: technische Bearbeitung durch Claude laut Übergabe abgeschlossen; vorgelegter Integrationsstand 3aa2cf01e1de53c94e71818b7efeaf6d720698dd auf integration/wo-002-wo-003. Unabhängige QS NP-01–NP-12 durch Kim läuft; abschließende Abnahme durch Nilesh ausstehend. D-046 bleibt bestehen. Keine weiteren technischen Arbeiten freigegeben. D-050 einschließlich Klarstellung gilt. WO-004, R-01/R-02, QS-INT-005/006, CI-Härtung und Prozessschutz nicht technisch arbeitsfreigegeben. Kein Merge, keine Produktivsetzung. D-008 gilt.
 
 ## Historische Statusmeldungen (nicht als aktueller Stand interpretieren)
 Phase: M-00 / Anforderungsdefinition und Vorbereitung Stabilisierung.
