@@ -138,3 +138,16 @@ D-048 (Nilesh, ausdrücklich bestätigt): Fachliche Freigabe QS-NP-B01–B03 ein
 D-049 (13.12.2026, Nilesh): Technische Arbeitsfreigabe WO-003-INTEGRATION-QS-02 gemäß D-048, den dokumentierten Abnahmekriterien und den drei ergänzenden Vorgaben von Kim (siehe Klarstellung unten). Ausschließlich QS-NP-B01 bis QS-NP-B03 auf integration/wo-002-wo-003, verbindlicher Ausgangscommit 9060168564171837e5781b3db96fe7ee4e7a3b1e. Keine Anwendungsänderung, kein WO-004, keine Bearbeitung von R-01/R-02 oder QS-INT-005/006, keine Repository-Einstellungsänderung, kein Merge und keine Produktivsetzung. Unabhängige QS durch Kim, Abnahme ausschließlich durch Nilesh.
 
 Klarstellung zu D-049 (13.12.2026, von Nilesh bestätigt): B01: Alle historischen Referenz- und Belegcommits als vollständige 40-stellige Commit-SHAs führen; fehlende oder nicht eindeutig auflösbare Referenzen kontrolliert ablehnen. B02: Exakte Playwright-Version aus qa/package-lock.json bestimmen und dokumentieren; Formatvalidierung anhand der offiziellen Typdefinitionen genau dieser Version und realer CI-Berichte aller drei Browser. B03: Zeittoleranz vorab als feste, begründete Obergrenze im Werkzeug festlegen; keine dynamische Erweiterung anhand des zu prüfenden Berichts; Grenzwerttests genau an und knapp über der Grenze. D-048 bleibt unverändert verbindlich. Keine Erweiterung des Arbeitsumfangs.
+
+## D-050 – Abhängigkeitsorientierte Arbeits- und Prüfprozesse (13.12.2026)
+Von Nilesh ausdrücklich bestätigt; verbindlich für Kim und Claude bei allen ComputerCampus-Arbeitspaketen:
+- AP-R01: Vor Arbeitsbeginn fachliche und technische Abhängigkeiten, Voraussetzungen und Prüfreihenfolge bestimmen.
+- AP-R02: Abhängige Aufgaben und Prüfungen sequenziell bearbeiten; erst nach erfolgreicher Prüfung ihrer jeweiligen Voraussetzungen fortfahren.
+- AP-R03: Parallelisierung ausschließlich bei nachweislich unabhängigen Aufgaben ohne gegenseitige Beeinflussung, einschließlich gemeinsamer Dateien, Zustände und Prüfumgebungen.
+- AP-R04: Fehler isolieren; bei Negativtests möglichst nur einen Prüfparameter je Testfall verändern und reproduzierbare Ausgangszustände verwenden.
+- AP-R05: Bei unerwarteten Fehlern abhängige Schritte stoppen, Ursache klären und betroffene Voraussetzungen erneut prüfen. Unabhängige Schritte dürfen bei nachgewiesener Unabhängigkeit fortgesetzt werden.
+- AP-R06: Prüfgrundlage, Reihenfolge, Abhängigkeiten, tatsächliche Ergebnisse, Abweichungen und blockierte/nicht ausgeführte Schritte nachvollziehbar dokumentieren.
+- AP-R07: Zusammengehörige unabhängige Prüfungen bündeln, belastbare Nachweise wiederverwenden und Befunde konsolidieren; keine Prüfkriterien aus Effizienzgründen abschwächen.
+- AP-R08: Zuständigkeiten, D-045, bestehende Arbeitsaufträge und Freigabegrenzen unverändert erhalten.
+Grundsatz: So viel Parallelisierung wie sinnvoll, so viel sequenzielle Bearbeitung wie notwendig.
+Organisatorische Prozessvorgabe, keine zusätzliche technische Arbeits-, Implementierungs-, Merge- oder Produktivfreigabe.
