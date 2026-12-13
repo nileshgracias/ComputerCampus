@@ -201,3 +201,6 @@ D-058 ergänzt D-050 verbindlich um AP-R09–12. Die bereits erteilte Arbeitsfre
 
 ## D-059 – Fachliche Freigabe AR-03
 Nilesh bestätigt Variante C und RS-01–18 gemäß docs/concepts/CAMPUS-EDITOR.md. D-059: AR-03 Variante C und RS-01–18 fachlich freigegeben. ComputerCampus bleibt zentrale Projektsteuerung; separates ComputerCampus-Editor-Repository vorgesehen, Core nur bei nachgewiesenem Bedarf und gesonderter Freigabe. Paketverwaltung, Sichtbarkeit, große Grafikdateien und endgültige Modulstruktur offen. Keine Repository-Erstellung, Implementierung oder neue technische Arbeitsfreigabe. AR-04–08 offen; vor AR-04 projektbegleitende Kosten- und Leistungsrechnung konzipieren und einführen. Laufender QS-04-Auftrag unverändert (D-058).
+
+## D-060 – KLR-01
+D-060 – KLR-01 fachlich freigegeben: hybrides Bewertungsmodell, getrennte tatsächliche Ressourcenkosten, kalkulatorische Bewertung und menschliche Vergleichskosten; Anforderungen PS-KLR-01–14 bestätigt. Finanzielle Stammdaten, konkrete Sätze, Buchungen und Dashboard ausschließlich im autorisierten privaten ComputerCampus-Controlling-Repository. Einrichtung noch offen; keine technische Dashboard-Freigabe. AR-04 bleibt bis zur KLR-Einführung zurückgestellt; QS-04 unverändert, keine neue Claude-Anweisung.
