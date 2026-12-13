@@ -151,3 +151,10 @@ Von Nilesh ausdrücklich bestätigt; verbindlich für Kim und Claude bei allen C
 - AP-R08: Zuständigkeiten, D-045, bestehende Arbeitsaufträge und Freigabegrenzen unverändert erhalten.
 Grundsatz: So viel Parallelisierung wie sinnvoll, so viel sequenzielle Bearbeitung wie notwendig.
 Organisatorische Prozessvorgabe, keine zusätzliche technische Arbeits-, Implementierungs-, Merge- oder Produktivfreigabe.
+
+### Klarstellung zu D-050 (13.12.2026, von Nilesh bestätigt)
+- AP-R04: Kombinierte Negativtests bleiben ausdrücklich zulässig. Beteiligte Merkmale zuvor einzeln prüfen, soweit fachlich sinnvoll und technisch möglich. Kombinierte Tests gesondert kennzeichnen und begründen.
+- AP-R03/AP-R06/AP-R07: Während eines relevanten CI-Laufs keine weiteren Pushes auf denselben Branch, wenn diese den Lauf abbrechen könnten; reine Dokumentations-Pushes in diesem Fall erst nach Abschluss. Abgebrochene Läufe als abgebrochen bzw. unvollständig ausgeführt dokumentieren, nicht pauschal als nicht ausgeführt. Maßgeblich ist der zur Abnahme vorgelegte prüfrelevante Stand. Frühere CI-Nachweise bei reinen Dokumentationsänderungen nur bei nachgewiesener Unverändertheit aller prüfrelevanten Bestandteile und eindeutiger Zuordnung übernehmen.
+- AP-R01/AP-R03/AP-R05/AP-R06: Kompakte Abhängigkeitstabelle mit Aufgabe, Abhängigkeit/Voraussetzung und Bearbeitungsweise im Arbeitsplan bzw. Übergabebericht führen. Bei parallelen oder trotz eines Fehlers fortgesetzten Schritten zusätzlich begründen, warum keine gegenseitige Beeinflussung durch Dateien, Zustände, Prüfumgebungen oder benötigte Ergebnisse besteht. Blocker und tatsächliche Ausführung dokumentieren.
+- Statuspflege: Technische Bearbeitung, unabhängige QS und Abnahme eindeutig unterscheiden; aktuelle Statusangaben in CLAUDE.md und docs/PROJECT_STATUS.md konsistent halten. Keine Wiederaufnahme abgeschlossener technischer Arbeiten ohne neue Freigabe.
+Alle bestehenden Anforderungen und Freigabegrenzen bleiben unverändert.
