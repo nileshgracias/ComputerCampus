@@ -1,0 +1,24 @@
+# id: 26-commit-korrektur-l04
+# start: 2026-12-13T22:43:26Z
+# cwd: /home/claude/wt-int
+# cmd: git ls-remote origin refs/heads/integration/wo-002-wo-003; git diff --cached --name-only | grep -v "^qa/tools/fixtures/runner/"; echo "ausserhalb fixtures: $?"; git -c user.name="Claude Code" -c user.email="noreply@anthropic.com" commit -q -F - <<MSG
+WO-003-INTEGRATION-QS-04: Runner-Fixtures ohne L-04-Fehlalarm neu erzeugt
+
+CI-Lauf 49172901691 (Prüfstand 12836a1): L-04 (Repository-Prüfung, keine Telefonnummern in Prüfwerkzeugen)
+rot, ausgelöst durch die Gleitkomma-Dauer eines echten Runner-Berichts. L-04 bleibt unverändert.
+generate.mjs verwirft Läufe, deren Bericht oder Laufprotokoll ein L-04-Muster enthält, erzeugt sie neu
+(protokolliert, Wert nicht ausgegeben) und prüft abschließend alle erzeugten Dateien und die Quellen.
+Berichte werden nicht nachbearbeitet. Lokal: L-Prüfungen 10/10, Selbsttests 417/417.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TbRWeUdS3e17i4senfCdd1
+MSG
+git log --oneline -3; git ls-tree -r HEAD | grep -v "	qa/tools/" | diff /home/claude/qs04/schutz-basis-642ab1a.txt - && echo GESCHUETZT_UNVERAENDERT
+12836a13b28db7979d5e20bb5740af2dfd5823c8	refs/heads/integration/wo-002-wo-003
+ausserhalb fixtures: 1
+05b775d WO-003-INTEGRATION-QS-04: Runner-Fixtures ohne L-04-Fehlalarm neu erzeugt
+12836a1 WO-003-INTEGRATION-QS-04 (D-054/D-055): Validierungsebenen und Wiederholungsauswertung
+642ab1a WO-003-INTEGRATION-QS-03 (D-051/D-052): Übergabebericht und CI-Auszug
+GESCHUETZT_UNVERAENDERT
+# end: 2026-12-13T22:43:27Z
+# exit: 0

@@ -1,0 +1,99 @@
+# id: 09-k04-quellen
+# start: 2026-12-13T22:17:43Z
+# cwd: /home/claude/wt-int/qa/node_modules/playwright
+# cmd: sha256sum types/testReporter.d.ts lib/common/index.js lib/runner/index.js package.json; echo "--- types/testReporter.d.ts 267-282"; sed -n 267,282p types/testReporter.d.ts; echo "--- lib/common/index.js 1413-1418 (Laufzeitprüfung)"; sed -n 1413,1418p lib/common/index.js; echo "--- lib/common/index.js 586-591 (Standardwert)"; sed -n 586,591p lib/common/index.js; echo "--- lib/runner/index.js 2584-2587 (CLI-Override)"; sed -n 2584,2587p lib/runner/index.js; echo "--- lib/runner/index.js 2667-2678 (Erzeugung der Wiederholungen)"; sed -n 2667,2678p lib/runner/index.js; echo "--- lib/common/index.js 2023-2033 / 2058-2066 (Test-ID je Wiederholung)"; sed -n 2023,2033p lib/common/index.js | cat -v; sed -n 2058,2066p lib/common/index.js | cat -v; echo "--- lib/runner/index.js 4141-4158 (JSON-Reporter: Zusammenführung gleicher Specs)"; sed -n 4141,4158p lib/runner/index.js
+0304f69294f8221b82ec6b4c75511dd6d824f04b1a0999409c79931cd33219e3  types/testReporter.d.ts
+f4a6b14f5ba21a118b58a6a25eb0b281a3acc4157023b014e0197145056124a4  lib/common/index.js
+7a2e4e1114d3237d61b87723b4d86a37944c9143f3ce2fb0b2e8867e0c612a5e  lib/runner/index.js
+8bc2ddebe8d9b051b9ecb87d62c6c63877e59d08617f32c3215681ca8bb70998  package.json
+--- types/testReporter.d.ts 267-282
+export interface JSONReport {
+  config: Omit<FullConfig, 'projects'> & {
+    projects: {
+      outputDir: string,
+      repeatEach: number,
+      retries: number,
+      metadata: Metadata,
+      id: string,
+      name: string,
+      testDir: string,
+      testIgnore: string[],
+      testMatch: string[],
+      timeout: number,
+    }[],
+  };
+  suites: JSONReportSuite[];
+--- lib/common/index.js 1413-1418 (Laufzeitprüfung)
+      throw errorWithFile(file2, `${title}.outputDir must be a string`);
+  }
+  if ("repeatEach" in project && project.repeatEach !== void 0) {
+    if (typeof project.repeatEach !== "number" || project.repeatEach < 0)
+      throw errorWithFile(file2, `${title}.repeatEach must be a non-negative number`);
+  }
+--- lib/common/index.js 586-591 (Standardwert)
+      grepInvert: takeFirst(projectConfig.grepInvert, config.grepInvert, null),
+      outputDir: takeFirst(configCLIOverrides.outputDir, pathResolve(configDir, projectConfig.outputDir), pathResolve(configDir, config.outputDir), import_path3.default.join(packageJsonDir, "test-results")),
+      // Note: we either apply the cli override for repeatEach or not, depending on whether the
+      // project is top-level vs dependency. See collectProjectsAndTestFiles in loadUtils.
+      repeatEach: takeFirst(projectConfig.repeatEach, config.repeatEach, 1),
+      retries: takeFirst(configCLIOverrides.retries, projectConfig.retries, config.retries, 0),
+--- lib/runner/index.js 2584-2587 (CLI-Override)
+  for (const [project, type] of projectClosure) {
+    if (type === "top-level") {
+      project.project.repeatEach = project.fullConfig.configCLIOverrides.repeatEach ?? project.project.repeatEach;
+      rootSuite._addSuite(buildProjectSuite(project, filteredProjectSuites.get(project)));
+--- lib/runner/index.js 2667-2678 (Erzeugung der Wiederholungen)
+  result._fullProject = project;
+  if (project.fullyParallel)
+    result._parallelMode = "parallel";
+  for (const fileSuite of projectSuite.suites) {
+    result._addSuite(fileSuite);
+    for (let repeatEachIndex = 1; repeatEachIndex < project.project.repeatEach; repeatEachIndex++) {
+      const clone = fileSuite._deepClone();
+      import_common4.suiteUtils.applyRepeatEachIndex(project, clone, repeatEachIndex);
+      result._addSuite(clone);
+    }
+  }
+  return result;
+--- lib/common/index.js 2023-2033 / 2058-2066 (Test-ID je Wiederholung)
+function bindFileSuiteToProject(project, suite) {
+  const relativeFile = import_path8.default.relative(project.project.testDir, suite.location.file);
+  const fileId = calculateSha13(toPosixPath(relativeFile)).slice(0, 20);
+  const result2 = suite._deepClone();
+  result2._fileId = fileId;
+  result2.forEachTest((test, suite2) => {
+    suite2._fileId = fileId;
+    const [file2, ...titles] = test.titlePath();
+    const testIdExpression = `[project=${project.id}]${toPosixPath(file2)}^^${titles.join("^^")}`;
+    const testId = fileId + "-" + calculateSha13(testIdExpression).slice(0, 20);
+    test.id = testId;
+function applyRepeatEachIndex(project, fileSuite, repeatEachIndex) {
+  fileSuite.forEachTest((test, suite) => {
+    if (repeatEachIndex) {
+      const [file2, ...titles] = test.titlePath();
+      const testIdExpression = `[project=${project.id}]${toPosixPath(file2)}^^${titles.join("^^")} (repeat:${repeatEachIndex})`;
+      const testId = suite._fileId + "-" + calculateSha13(testIdExpression).slice(0, 20);
+      test.id = testId;
+      test.repeatEachIndex = repeatEachIndex;
+      if (test._poolDigest)
+--- lib/runner/index.js 4141-4158 (JSON-Reporter: Zusammenführung gleicher Specs)
+  _mergeTestsFromSuite(to, from) {
+    for (const fromSuite of from.suites || []) {
+      const toSuite = (to.suites || []).find((s) => s.title === fromSuite.title && this._locationMatches(s, fromSuite));
+      if (toSuite) {
+        this._mergeTestsFromSuite(toSuite, fromSuite);
+      } else {
+        if (!to.suites)
+          to.suites = [];
+        to.suites.push(fromSuite);
+      }
+    }
+    for (const spec of from.specs || []) {
+      const toSpec = to.specs.find((s) => s.title === spec.title && s.file === toPosixPath3(import_path9.default.relative(this.config.rootDir, spec.file)) && s.line === spec.line && s.column === spec.column);
+      if (toSpec)
+        toSpec.tests.push(...spec.tests);
+      else
+        to.specs.push(spec);
+    }
+# end: 2026-12-13T22:17:43Z
+# exit: 0

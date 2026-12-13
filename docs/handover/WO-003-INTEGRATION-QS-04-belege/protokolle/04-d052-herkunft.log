@@ -1,0 +1,22 @@
+# id: 04-d052-herkunft
+# start: 2026-12-13T22:10:27Z
+# cwd: /home/claude/wt-int
+# cmd: for r in e3736f2bf12e4221e8ed21892d96af5c13a57579 231d36fb00bff636d4f49aa92e678b8b0aac66c2 origin/main; do echo "== $r"; for f in docs/DECISION_LOG.md CLAUDE.md docs/PROJECT_STATUS.md; do printf "%s: " $f; git show $r:$f 2>/dev/null | grep -c "^## D-052"; done; done; grep -n "D-052" docs/handover/WO-003-INTEGRATION-QS-03.md
+== e3736f2bf12e4221e8ed21892d96af5c13a57579
+docs/DECISION_LOG.md: 1
+CLAUDE.md: 1
+docs/PROJECT_STATUS.md: 1
+== 231d36fb00bff636d4f49aa92e678b8b0aac66c2
+docs/DECISION_LOG.md: 1
+CLAUDE.md: 1
+docs/PROJECT_STATUS.md: 1
+== origin/main
+docs/DECISION_LOG.md: 1
+CLAUDE.md: 1
+docs/PROJECT_STATUS.md: 1
+1:# Übergabebericht WO-003-INTEGRATION-QS-03 (D-051, D-052)
+9:- **Freigaben:** fachlich D-051, technisch D-052, Startsignal von Nilesh am 13.12.2026.
+21:- In `docs/PROJECT_STATUS.md` beschreibt der Abschnitt „Aktueller verbindlicher Stand“ noch den Stand vor D-052. Der Text zu D-052 steht unter „Historische Statusmeldungen“.
+22:- Im DECISION_LOG steht D-052 zweimal.
+# end: 2026-12-13T22:10:27Z
+# exit: 0

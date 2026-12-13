@@ -1,0 +1,36 @@
+# id: 03-auftrag-abgleich
+# start: 2026-12-13T22:10:20Z
+# cwd: /home/claude/wt-int
+# cmd: git show origin/main:docs/work-orders/WO-003-INTEGRATION-QS-04.md > /home/claude/qs04/WO-main.md; sha256sum /home/claude/qs04/WO-main.md /home/claude/WO-003-INTEGRATION-QS-04.md; diff /home/claude/WO-003-INTEGRATION-QS-04.md /home/claude/qs04/WO-main.md; echo diff-exit $?; git show origin/main:CLAUDE.md | tail -5; cd qa && rm -rf node_modules && npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tail -3; npm ls @playwright/test playwright playwright-core --all 2>&1; git -C .. status --porcelain | wc -l
+d49e2f7d56711e19a3a1237196652d5b85cfa7c9f57d357a14ce3791b6ac133f  /home/claude/qs04/WO-main.md
+42b3ad8937c2419683ee93c9a42af02826481d1b433cef33707f5c905addafd1  /home/claude/WO-003-INTEGRATION-QS-04.md
+5,6c5,6
+< **Status:** Finale Fassung mit fachlichen Präzisierungen Kim (K-01 bis K-06), 13.12.2026
+< **Technische Arbeitsfreigabe:** Noch nicht erteilt – erfolgt gesondert durch Nilesh
+---
+> **Status:** Fachlich und technisch arbeitsfreigegebene Fassung (D-055), 13.12.2026
+> **Technische Arbeitsfreigabe:** Erteilt durch Nilesh am 13.12.2026 (D-055).
+190a191,192
+> Ergänzung D-055: Bezeichnung der Summary-Fälle 124–145 von „22 falsche Typen“ in „22 ungültige Typen und Werte“ ändern. Einzelbeschreibungen nach Möglichkeit nach Formatfehlern und Projektregelverstößen differenzieren; sämtliche Prüfziele erhalten und Umbenennungen in der Selbsttest-Zuordnung dokumentieren.
+> 
+308c310
+< Dieser Auftrag stellt keine technische Arbeitsfreigabe dar.
+---
+> Die technische Arbeitsfreigabe ist ausschließlich im Umfang dieses Auftrags durch D-055 erteilt. Keine Merge- oder Produktivfreigabe.
+diff-exit 1
+Nilesh erteilt die fachliche Freigabe für WO-003-INTEGRATION-QS-03 (NK-01–12). B01/B03 auf Grundlage des unabhängigen Work-Berichts positiv bewertet; B02-Restbefund (acht fehlende Pflichtfelder in config.projects[]) nicht als zulässige Einschränkung akzeptiert. D-046 bleibt erhalten, Gesamtabnahme zurückgestellt. Historische Prozessnachweise und vollständige semantische Gleichwertigkeit nicht abschließend belegt. AB-001-Herkunft laut Work 96/96 bestätigt, Registerstatus/gesonderter Werkzeugschutz nicht geändert. Ausschließlich B02 nach gesonderter technischer Freigabe, Ausgangscommit 3aa2cf01e1de53c94e71818b7efeaf6d720698dd, integration/wo-002-wo-003. Keine technische Arbeits-, Merge- oder Produktivfreigabe. D-045/D-050 und bisherige Grenzen bleiben verbindlich.
+
+
+## D-052 – Technische Arbeitsfreigabe WO-003-INTEGRATION-QS-03 (13.12.2026)
+Nilesh erteilt ausdrücklich die technische Arbeitsfreigabe gemäß D-051 und docs/work-orders/WO-003-INTEGRATION-QS-03.md, NK-01–12. Ausschließlich B02 auf integration/wo-002-wo-003, Ausgangscommit 3aa2cf01e1de53c94e71818b7efeaf6d720698dd. D-045/D-050 einschließlich Klarstellungen verbindlich. Keine Anwendungsänderung, kein WO-004, R-01/R-02, QS-INT-005/006, Repository-Einstellungsänderung, Merge oder Produktivsetzung. D-046 bleibt erhalten; unabhängige Nachprüfung durch Work, fachliche Bewertung Kim, Abnahme ausschließlich Nilesh.
+npm warn deprecated @secretlint/secretlint-rule-preset-recommend@9.3.4: Built into secretlint v14 and later. Remove this package; the rule id still works. https://github.com/secretlint/secretlint/blob/HEAD/docs/rules/preset-recommend.md
+
+added 116 packages in 2s
+computercampus-qa@ /home/claude/wt-int/qa
+`-- @playwright/test@1.63.0
+  `-- playwright@1.63.0
+    `-- playwright-core@1.63.0
+
+0
+# end: 2026-12-13T22:10:22Z
+# exit: 0

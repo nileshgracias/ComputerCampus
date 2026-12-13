@@ -1,0 +1,32 @@
+# id: 19-ci-berichte-nachher-12836a1
+# start: 2026-12-13T22:32:57Z
+# cwd: /home/claude/qs04
+# cmd: QA_DIR=/tmp/k04/qa bash /home/claude/qs04/ci-berichte.sh
+=== run1 (Lauf 49157983054, Commit ba0258b5af91a03316c17a38cd4a5f7af82082ee)
+qa-summary Exit 1
+| F – Funktionsprüfung (Pflicht) | 222 | 0 | 0 |
+| B – Bekannter Anwendungsfehler (Pflicht) | 0 | 30 | 0 |
+| R – Nicht erfüllte Anforderung (Pflicht) | 0 | 12 | 0 |
+| L – Repository-Prüfung (Pflicht) | 10 | 0 | 0 |
+| I – Informativ | 48 | 0 | 0 |
+rote Pflichtzeilen: 42
+ci-gate Exit 0
+# CI-Gate: ✅ GRÜN
+| Browser chromium | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 25.729 s nach Jobbeginn, Ende 0.295 s vor Metadaten |
+| Browser firefox | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 23.748 s nach Jobbeginn, Ende 0.376 s vor Metadaten |
+| Browser webkit | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 46.617 s nach Jobbeginn, Ende 0.292 s vor Metadaten |
+=== run2 (Lauf 49159238520, Commit 642ab1a59cf8544fdc1a479d8614897d69a7094c)
+qa-summary Exit 1
+| F – Funktionsprüfung (Pflicht) | 222 | 0 | 0 |
+| B – Bekannter Anwendungsfehler (Pflicht) | 0 | 30 | 0 |
+| R – Nicht erfüllte Anforderung (Pflicht) | 0 | 12 | 0 |
+| L – Repository-Prüfung (Pflicht) | 10 | 0 | 0 |
+| I – Informativ | 48 | 0 | 0 |
+rote Pflichtzeilen: 42
+ci-gate Exit 0
+# CI-Gate: ✅ GRÜN
+| Browser chromium | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 19.125 s nach Jobbeginn, Ende 0.256 s vor Metadaten |
+| Browser firefox | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 27.553 s nach Jobbeginn, Ende 0.406 s vor Metadaten |
+| Browser webkit | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 47.958 s nach Jobbeginn, Ende 0.238 s vor Metadaten |
+# end: 2026-12-13T22:32:58Z
+# exit: 0

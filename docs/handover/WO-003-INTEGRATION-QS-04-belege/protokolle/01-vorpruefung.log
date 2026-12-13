@@ -1,0 +1,44 @@
+# id: 01-vorpruefung
+# start: 2026-12-13T22:10:09Z
+# cwd: /home/claude/wt-int
+# cmd: git remote -v; git fetch origin 2>&1; echo "HEAD $(git rev-parse HEAD)"; echo "BRANCH $(git rev-parse --abbrev-ref HEAD)"; echo "REMOTE $(git rev-parse origin/integration/wo-002-wo-003)"; echo "MAIN $(git rev-parse origin/main)"; test "$(git rev-parse HEAD)" = 642ab1a59cf8544fdc1a479d8614897d69a7094c && echo AUSGANG_OK; git status --porcelain=v1 --untracked-files=all | wc -l; git status -sb | head -3; git log --oneline -4; node --version; npm --version; cat package.json; ls qa/tools; ls .github/workflows
+origin	https://github.com/nileshgracias/computercampus (fetch)
+origin	https://github.com/nileshgracias/computercampus (push)
+From https://github.com/nileshgracias/computercampus
+ * branch            integration/wo-002-wo-003 -> FETCH_HEAD
+   1167a09..50ee9da  main       -> origin/main
+HEAD 642ab1a59cf8544fdc1a479d8614897d69a7094c
+BRANCH integration/wo-002-wo-003
+fatal: ambiguous argument 'origin/integration/wo-002-wo-003': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+REMOTE origin/integration/wo-002-wo-003
+MAIN 50ee9dadd9a16349dcc09dba35d6168db717a0b9
+AUSGANG_OK
+0
+## integration/wo-002-wo-003
+642ab1a WO-003-INTEGRATION-QS-03 (D-051/D-052): Übergabebericht und CI-Auszug
+ba0258b WO-003-INTEGRATION-QS-03 (D-051/D-052): B02-Restbefund config.projects[]
+3aa2cf0 WO-003-INTEGRATION-QS-02: CI-Auszug ergänzt, Berichtsangaben zu den Commits korrigiert
+4467dd1 WO-003-INTEGRATION-QS-02 (D-048/D-049): Übergabebericht
+v22.23.5
+10.9.9
+cat: package.json: No such file or directory
+a11y-lib.mjs
+build-a11y-baseline.mjs
+check-manifest.mjs
+ci-gate.mjs
+make-manifest.mjs
+manifest-lib.mjs
+print-a11y-captures.mjs
+qa-summary.mjs
+report-lib.mjs
+run-local.mjs
+selftest-a11y.mjs
+selftest-ci-gate.mjs
+selftest-manifest.mjs
+selftest-summary.mjs
+static-server.mjs
+qa.yml
+# end: 2026-12-13T22:10:10Z
+# exit: 0

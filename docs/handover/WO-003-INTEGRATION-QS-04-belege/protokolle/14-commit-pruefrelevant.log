@@ -1,0 +1,30 @@
+# id: 14-commit-pruefrelevant
+# start: 2026-12-13T22:30:58Z
+# cwd: /home/claude/wt-int
+# cmd: git ls-remote origin refs/heads/integration/wo-002-wo-003; test "$(git rev-parse --abbrev-ref HEAD)" = integration/wo-002-wo-003 && echo BRANCH_OK; git diff --cached --name-only | grep -v "^qa/tools/" ; echo "nicht-tools: $?"; git -c user.name="Claude Code" -c user.email="noreply@anthropic.com" commit -q -F - <<MSG
+WO-003-INTEGRATION-QS-04 (D-054/D-055): Validierungsebenen und Wiederholungsauswertung
+
+- report-lib: Befunde getrennt nach [Format] / [Projektregel] / [Ausführung] (RE-01, RE-07);
+  repeatEach nach K-04 (Typ/Laufzeit 1.63.0 vs. Projektregel), erwarteter Wert nie aus dem Bericht (K-01);
+  Identifikation jeder Ausführung über die Playwright-Test-ID (K-05), Bündelung geplanter Wiederholungen,
+  Erkennung fehlender, zusätzlicher und doppelter Ausführungen (AP-04), flaky gesondert (K-02).
+- qa-summary/ci-gate: gemeinsame Auswertung, Stabilitätslauf nur ausdrücklich (--stability-repeat-each=N, N > 1,
+  Exit 4), Gate erkennt Wiederholungs- und Titelduplikate wie qa-summary (RE-AK-07).
+- Selbsttests: echte Test-IDs in Fixtures, Gate-Fälle 57–64 mit vollständig grünem Satz und positiver Kontrolle
+  (AP-05), Fälle 124–145 nach Ebenen benannt, Fall 146 gemäß K-01; neue Fälle inkl. echter Runner-Berichte.
+- tools/fixtures/runner: synthetische Testfunktionen, Generator, echte Playwright-1.63.0-Berichte (K-06).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TbRWeUdS3e17i4senfCdd1
+MSG
+git log --oneline -2; git show --stat --format=%H HEAD | tail -3
+642ab1a59cf8544fdc1a479d8614897d69a7094c	refs/heads/integration/wo-002-wo-003
+BRANCH_OK
+nicht-tools: 1
+12836a1 WO-003-INTEGRATION-QS-04 (D-054/D-055): Validierungsebenen und Wiederholungsauswertung
+642ab1a WO-003-INTEGRATION-QS-03 (D-051/D-052): Übergabebericht und CI-Auszug
+ qa/tools/selftest-ci-gate.mjs                      |  98 ++-
+ qa/tools/selftest-summary.mjs                      |  81 +-
+ 45 files changed, 10643 insertions(+), 64 deletions(-)
+# end: 2026-12-13T22:30:58Z
+# exit: 0

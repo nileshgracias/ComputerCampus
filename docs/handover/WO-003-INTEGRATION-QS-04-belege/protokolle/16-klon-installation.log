@@ -1,0 +1,14 @@
+# id: 16-klon-installation
+# start: 2026-12-13T22:31:35Z
+# cwd: /tmp/k04/qa
+# cmd: cd /tmp/k04/qa && git rev-parse HEAD && npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tail -1 && npm ls @playwright/test playwright playwright-core --all && node --version
+12836a13b28db7979d5e20bb5740af2dfd5823c8
+added 116 packages in 1s
+computercampus-qa@ /tmp/k04/qa
+`-- @playwright/test@1.63.0
+  `-- playwright@1.63.0
+    `-- playwright-core@1.63.0
+
+v22.23.5
+# end: 2026-12-13T22:31:37Z
+# exit: 0

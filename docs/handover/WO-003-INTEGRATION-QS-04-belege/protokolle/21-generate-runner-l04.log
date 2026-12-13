@@ -1,0 +1,31 @@
+# id: 21-generate-runner-l04
+# start: 2026-12-13T22:40:50Z
+# cwd: /home/claude/wt-int/qa
+# cmd: node tools/fixtures/runner/generate.mjs
+# Erzeugung synthetischer Runner-Berichte · 2026-12-13T22:40:50.488Z
+Versionen: {"node":"v22.23.5","@playwright/test":"1.63.0","playwright":"1.63.0","playwright-core":"1.63.0"}
+regulaer-r1 chromium (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=1 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+regulaer-r1 firefox (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=1 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+regulaer-r1 webkit (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=1 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+fehler-r1 chromium (Versuch 1): Exit 1 · Bericht erzeugt · cwd . · SYN_REPEAT=1 SYN_RETRIES=0 SYN_SCENARIO=fehler
+fehler-r1 firefox (Versuch 1): Exit 1 · Bericht erzeugt · cwd . · SYN_REPEAT=1 SYN_RETRIES=0 SYN_SCENARIO=fehler
+fehler-r1 webkit (Versuch 1): Exit 1 · Bericht erzeugt · cwd . · SYN_REPEAT=1 SYN_RETRIES=0 SYN_SCENARIO=fehler
+regulaer-r2 chromium (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=2 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+regulaer-r2 firefox (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=2 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+regulaer-r2 webkit (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=2 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+regulaer-r3 chromium (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=3 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+gemischt-r2 chromium (Versuch 1): Exit 1 · Bericht erzeugt · cwd . · SYN_REPEAT=2 SYN_RETRIES=0 SYN_SCENARIO=gemischt
+skipwdh-r2 chromium (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=2 SYN_RETRIES=0 SYN_SCENARIO=skipwdh
+flaky-retry1 chromium (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=1 SYN_RETRIES=1 SYN_SCENARIO=flaky
+regulaer-r2-zusammengefuehrt chromium (Versuch 1): Exit 0 · Bericht erzeugt · cwd tools/fixtures/runner/tests · SYN_REPEAT=2 SYN_RETRIES=0 SYN_SCENARIO=regulaer · L-04-Muster ["0429999999999"] → verworfen
+regulaer-r2-zusammengefuehrt chromium (Versuch 2): Exit 0 · Bericht erzeugt · cwd tools/fixtures/runner/tests · SYN_REPEAT=2 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+laufzeit-r0 chromium (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=0 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+laufzeit-r0.5 chromium (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=0.5 SYN_RETRIES=0 SYN_SCENARIO=regulaer · L-04-Muster ["01500000000004"] → verworfen
+laufzeit-r0.5 chromium (Versuch 2): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=0.5 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+laufzeit-r1.5 chromium (Versuch 1): Exit 0 · Bericht erzeugt · cwd . · SYN_REPEAT=1.5 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+laufzeit-r-1 chromium (Versuch 1): Exit 1 · Bericht nicht erzeugt · cwd . · SYN_REPEAT=-1 SYN_RETRIES=0 SYN_SCENARIO=regulaer
+  stderr: Error: tools/fixtures/runner/playwright.synthetic.config.mjs: config.projects[0].repeatEach must be a non-negative number |     at errorWithFile (/home/claude/wt-int/qa/node_modules/playwright/lib/common/index.js:368:10) |     at validateProject (/home/claude/wt-int/qa/node_modules/playwright/lib/common/index.js:1417:13)
+Abschlusskontrolle L-04-Muster: keine Treffer.
+38 Prüfsummen geschrieben (berichte/SHA256SUMS).
+# end: 2026-12-13T22:41:15Z
+# exit: 0

@@ -1,0 +1,49 @@
+# CI-Auszüge WO-003-INTEGRATION-QS-04 (gefiltert aus den Joblogs; keine vollständigen Joblogs)
+
+## Lauf 49172901691 (Commit 12836a1) – Gesamtstatus-Job 151270511948, Selbsttest-Job 151267610980
+SELBSTTEST AUSWERTUNG BESTANDEN (212 Fälle)
+SELBSTTEST MANIFEST BESTANDEN (86 Fälle)
+SELBSTTEST CI-GATE BESTANDEN (105 Fälle)
+SELBSTTEST BARRIEREFREIHEIT BESTANDEN (14 Fälle)
+# Manifestprüfung: ✅ formal gültig
+- Pflichtprüfungen der Referenz 0d288bf unverändert vorhanden: 80 von 80.
+- Pflichtprüfungen der Integrationsreferenz 76575b0 unverändert vorhanden: 98 von 98.
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+| F – Funktionsprüfung (Pflicht) | 222 | 0 | 0 |
+| B – Bekannter Anwendungsfehler (Pflicht) | 0 | 30 | 0 |
+| R – Nicht erfüllte Anforderung (Pflicht) | 0 | 12 | 0 |
+| L – Repository-Prüfung (Pflicht) | 9 | 1 | 0 |
+| I – Informativ | 48 | 0 | 0 |
+| L | chromium | L-04 Testdaten: keine E-Mail-Adressen oder Telefonnummern in Prüfwerkzeugen | ROT – failed | Error: qa/tools/fixtures/runner/berichte/regulaer-r2/results-webkit.json: 0010000000002 |
+# CI-Gate: ✅ GRÜN
+| Browser chromium | gültig, Exitcode 1: regulärer Testfehler (15 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 26.616 s nach Jobbeginn, Ende 0.316 s vor Metadaten |
+| Browser firefox | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 22.715 s nach Jobbeginn, Ende 0.403 s vor Metadaten |
+| Browser webkit | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 42.868 s nach Jobbeginn, Ende 0.247 s vor Metadaten |
+qa-summary Exit 1 · ci-gate Exit 0
+
+## Lauf 49174219164 (Commit 05b775d) – Gesamtstatus-Job 151274747324, Selbsttest-Job 151271858427
+SELBSTTEST AUSWERTUNG BESTANDEN (212 Fälle)
+SELBSTTEST MANIFEST BESTANDEN (86 Fälle)
+SELBSTTEST CI-GATE BESTANDEN (105 Fälle)
+SELBSTTEST BARRIEREFREIHEIT BESTANDEN (14 Fälle)
+# Manifestprüfung: ✅ formal gültig
+- Pflichtprüfungen der Referenz 0d288bf unverändert vorhanden: 80 von 80.
+- Pflichtprüfungen der Integrationsreferenz 76575b0 unverändert vorhanden: 98 von 98.
+# QA-Gesamtstatus: ❌ NICHT BESTANDEN
+| F – Funktionsprüfung (Pflicht) | 221 | 1 | 0 |
+| B – Bekannter Anwendungsfehler (Pflicht) | 0 | 30 | 0 |
+| R – Nicht erfüllte Anforderung (Pflicht) | 0 | 12 | 0 |
+| L – Repository-Prüfung (Pflicht) | 10 | 0 | 0 |
+| I – Informativ | 48 | 0 | 0 |
+| F | firefox | F-40 Barrierefreiheit challenge:maus:drag: keine neuen serious/critical-Verstöße gegenüber Altbestand | ROT – failed | Error: Neue serious/critical-Verstöße in firefox/challenge:maus:drag: color-contrast\|serious\|.score-popup |
+# CI-Gate: ✅ GRÜN
+| Browser chromium | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 27.752 s nach Jobbeginn, Ende 0.362 s vor Metadaten |
+| Browser firefox | gültig, Exitcode 1: regulärer Testfehler (15 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 32.676 s nach Jobbeginn, Ende 0.335 s vor Metadaten |
+| Browser webkit | gültig, Exitcode 1: regulärer Testfehler (14 unerwartet) – Auswertung durch qa-summary · Zeitfenster: Beginn 48.334 s nach Jobbeginn, Ende 0.246 s vor Metadaten |
+qa-summary Exit 1 · ci-gate Exit 0
+Lauf 49172901691 Job 151267610916: Playwright-Exitcode: 1 · 90 passed (6.5m)
+Lauf 49172901691 Job 151267610991: Playwright-Exitcode: 1 · 99 passed (5.9m)
+Lauf 49172901691 Job 151267611127: Playwright-Exitcode: 1 · 90 passed (7.5m)
+Lauf 49174219164 Job 151271858165: Playwright-Exitcode: 1 · 100 passed (6.0m) · 14 failed · 
+Lauf 49174219164 Job 151271858460: Playwright-Exitcode: 1 · 89 passed (6.1m) · 15 failed · 10 skipped
+Lauf 49174219164 Job 151271858483: Playwright-Exitcode: 1 · 90 passed (7.6m) · 14 failed · 10 skipped

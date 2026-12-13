@@ -1,0 +1,13 @@
+# id: 15-schutz-und-push
+# start: 2026-12-13T22:31:03Z
+# cwd: /home/claude/wt-int
+# cmd: git ls-tree -r HEAD | grep -v "	qa/tools/" > /tmp/schutz-head.txt; diff /home/claude/qs04/schutz-basis-642ab1a.txt /tmp/schutz-head.txt && echo "GESCHUETZT_UNVERAENDERT ($(wc -l < /tmp/schutz-head.txt) Dateien)"; git diff --name-status 642ab1a HEAD | grep -v "qa/tools/" ; git ls-remote origin refs/heads/integration/wo-002-wo-003; git -c push.negotiate=true push origin integration/wo-002-wo-003 2>&1 | tail -3; git ls-remote origin refs/heads/integration/wo-002-wo-003; git rev-parse HEAD
+GESCHUETZT_UNVERAENDERT (124 Dateien)
+642ab1a59cf8544fdc1a479d8614897d69a7094c	refs/heads/integration/wo-002-wo-003
+remote:   https://github.com/nileshgracias/ComputerCampus.git        
+To https://github.com/nileshgracias/computercampus
+   642ab1a..12836a1  integration/wo-002-wo-003 -> integration/wo-002-wo-003
+12836a13b28db7979d5e20bb5740af2dfd5823c8	refs/heads/integration/wo-002-wo-003
+12836a13b28db7979d5e20bb5740af2dfd5823c8
+# end: 2026-12-13T22:31:06Z
+# exit: 0

@@ -1,0 +1,9 @@
+Hinweis zur Nachweislücke (QS-04, AP-01/AP-07):
+Der erste Lauf von selftest-manifest im frischen Klon /tmp/k04 (Commit 12836a1) erfolgte, bevor origin/main im Klon
+verfügbar war (Klon aus dem lokalen Arbeitsbaum, Referenzen der verbindlichen main-Belege fehlten). Ergebnis laut
+Sitzungsausgabe: Exit 1, 78 bestanden / 8 nicht bestanden (Fälle 46, 47, 54, 56, 61, 62, 64, 81 – alle auf
+main-Referenzen angewiesen). Das Originalprotokoll dieses Erstlaufs wurde versehentlich durch den Wiederholungslauf
+mit derselben Protokoll-ID überschrieben (Protokollskript überschrieb damals vorhandene Dateien). Dieser Hinweis ist
+KEIN Originalprotokoll und ersetzt es nicht. Ursache (fehlende Referenz) behoben durch git fetch origin main;
+Wiederholungslauf 17-nachher-selftest-manifest: Exit 0, 86/86. Seitdem überschreibt das Protokollskript nicht mehr.
+Die Werkzeuge des Manifest-Selbsttests sind in QS-04 unverändert (Blobvergleich).

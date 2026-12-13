@@ -1,0 +1,52 @@
+# id: 10-laufzeitregeln-projekt
+# start: 2026-12-13T22:23:14Z
+# cwd: /home/claude/wt-int/qa/node_modules/playwright
+# cmd: sed -n 1405,1450p lib/common/index.js
+  if (typeof project !== "object" || !project)
+    throw errorWithFile(file2, `${title} must be an object`);
+  if ("name" in project && project.name !== void 0) {
+    if (typeof project.name !== "string")
+      throw errorWithFile(file2, `${title}.name must be a string`);
+  }
+  if ("outputDir" in project && project.outputDir !== void 0) {
+    if (typeof project.outputDir !== "string")
+      throw errorWithFile(file2, `${title}.outputDir must be a string`);
+  }
+  if ("repeatEach" in project && project.repeatEach !== void 0) {
+    if (typeof project.repeatEach !== "number" || project.repeatEach < 0)
+      throw errorWithFile(file2, `${title}.repeatEach must be a non-negative number`);
+  }
+  if ("retries" in project && project.retries !== void 0) {
+    if (typeof project.retries !== "number" || project.retries < 0)
+      throw errorWithFile(file2, `${title}.retries must be a non-negative number`);
+  }
+  if ("testDir" in project && project.testDir !== void 0) {
+    if (typeof project.testDir !== "string")
+      throw errorWithFile(file2, `${title}.testDir must be a string`);
+  }
+  for (const prop of ["testIgnore", "testMatch"]) {
+    if (prop in project && project[prop] !== void 0) {
+      const value = project[prop];
+      if (Array.isArray(value)) {
+        value.forEach((item, index) => {
+          if (typeof item !== "string" && !isRegExp2(item))
+            throw errorWithFile(file2, `${title}.${prop}[${index}] must be a string or a RegExp`);
+        });
+      } else if (typeof value !== "string" && !isRegExp2(value)) {
+        throw errorWithFile(file2, `${title}.${prop} must be a string or a RegExp`);
+      }
+    }
+  }
+  if ("timeout" in project && project.timeout !== void 0) {
+    if (typeof project.timeout !== "number" || project.timeout < 0)
+      throw errorWithFile(file2, `${title}.timeout must be a non-negative number`);
+  }
+  if ("use" in project && project.use !== void 0) {
+    if (!project.use || typeof project.use !== "object")
+      throw errorWithFile(file2, `${title}.use must be an object`);
+  }
+  if ("ignoreSnapshots" in project && project.ignoreSnapshots !== void 0) {
+    if (typeof project.ignoreSnapshots !== "boolean")
+      throw errorWithFile(file2, `${title}.ignoreSnapshots must be a boolean`);
+# end: 2026-12-13T22:23:14Z
+# exit: 0

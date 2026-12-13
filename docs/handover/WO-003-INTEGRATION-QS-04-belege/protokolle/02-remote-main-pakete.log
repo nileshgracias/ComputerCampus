@@ -1,0 +1,77 @@
+# id: 02-remote-main-pakete
+# start: 2026-12-13T22:10:14Z
+# cwd: /home/claude/wt-int
+# cmd: git ls-remote origin refs/heads/integration/wo-002-wo-003 refs/heads/main; git fetch -q origin main; git log --oneline 1167a09..origin/main; git diff --stat 1167a09 origin/main; git show origin/main:docs/DECISION_LOG.md | grep -n "D-05[5-9]"; git show origin/main:docs/DECISION_LOG.md | sed -n "/## D-055/,\$p"; ls qa; cat qa/package.json; grep -n "\"node_modules/\(@playwright/test\|playwright\|playwright-core\)\"" -A2 qa/package-lock.json; grep -n "node-version\|repeat\|qa-summary\|ci-gate" .github/workflows/qa.yml
+642ab1a59cf8544fdc1a479d8614897d69a7094c	refs/heads/integration/wo-002-wo-003
+50ee9dadd9a16349dcc09dba35d6168db717a0b9	refs/heads/main
+50ee9da docs: record D-055 QS-04 authorization
+5bb47a2 docs: record D-055 QS-04 authorization
+ac8853d docs: record D-055 QS-04 authorization
+ce5bbbb docs: add approved QS-04 work order D-055
+ CLAUDE.md                                    |   2 +-
+ docs/DECISION_LOG.md                         |   3 +
+ docs/PROJECT_STATUS.md                       |   2 +-
+ docs/work-orders/WO-003-INTEGRATION-QS-04.md | 310 +++++++++++++++++++++++++++
+ 4 files changed, 315 insertions(+), 2 deletions(-)
+185:## D-055 – Fachliche und technische Arbeitsfreigabe WO-003-INTEGRATION-QS-04 (13.12.2026)
+## D-055 – Fachliche und technische Arbeitsfreigabe WO-003-INTEGRATION-QS-04 (13.12.2026)
+Nilesh erteilt die Zustimmung zur fachlichen Bewertung und ausdrücklich zur technischen Arbeitsfreigabe des finalen Auftrags docs/work-orders/WO-003-INTEGRATION-QS-04.md einschließlich K-01–06, RE-AK-01–12, Schutzumfang und Ergänzung AP-07: Summary-Fälle 124–145 „22 ungültige Typen und Werte“ statt „22 falsche Typen“, Einzelbeschreibungen nach Möglichkeit differenzieren, Prüfziele erhalten und Umbenennungen dokumentieren. QS-03-Bericht und Nachweisarchiv unverändert verwenden, nicht ins Repository übernehmen. Ausschließlich integration/wo-002-wo-003 ab 642ab1a59cf8544fdc1a479d8614897d69a7094c. D-008/D-045/D-050 und D-054 verbindlich. D-046 bleibt erhalten. Keine Änderungen außerhalb des Auftrags, kein Merge, keine Produktivsetzung. Work unabhängige Nachprüfung, Kim fachliche Bewertung, Nilesh abschließende Abnahme.
+README.md
+a11y-baseline.json
+legacy
+manifest-changes.json
+node_modules
+package-lock.json
+package.json
+playwright.config.mjs
+qa-manifest.json
+reports
+test-results
+tests
+tools
+{
+  "name": "computercampus-qa",
+  "private": true,
+  "description": "Automatisierte Qualitätssicherung ComputerCampus (WO-003). Kein Anwendungscode.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "summary": "node tools/qa-summary.mjs reports/results-chromium.json reports/results-firefox.json reports/results-webkit.json",
+    "secrets": "cd .. && git ls-files --cached --others --exclude-standard | grep -v package-lock.json | xargs qa/node_modules/.bin/secretlint --secretlintrc qa/.secretlintrc.json",
+    "qa:local": "node tools/run-local.mjs",
+    "summary:partial:chromium": "node tools/qa-summary.mjs --partial=chromium reports/results-chromium.json",
+    "selftest": "node tools/selftest-summary.mjs && node tools/selftest-manifest.mjs && node tools/selftest-ci-gate.mjs && node tools/selftest-a11y.mjs",
+    "manifest:check": "node tools/check-manifest.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@secretlint/secretlint-rule-preset-recommend": "9.3.4",
+    "axe-core": "4.14.1",
+    "secretlint": "9.3.4"
+  }
+}
+99:    "node_modules/@playwright/test": {
+100-      "version": "1.63.0",
+101-      "resolved": "https://registry.npmjs.org/@playwright/test/-/test-1.63.0.tgz",
+--
+1012:    "node_modules/playwright": {
+1013-      "version": "1.63.0",
+1014-      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.63.0.tgz",
+--
+1028:    "node_modules/playwright-core": {
+1029-      "version": "1.63.0",
+1030-      "resolved": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.63.0.tgz",
+6:#   - die Auswertung aller Pflichtprüfungen bestanden ist (qa-summary).
+41:          node-version: '22'
+50:        run: node tools/selftest-ci-gate.mjs
+91:          node-version: '22'
+157:        with: { node-version: '22' }
+179:          node qa/tools/qa-summary.mjs "${REPORTS[@]}"; s=$?
+180:          node qa/tools/ci-gate.mjs "${METAS[@]}"; g=$?
+181:          echo "qa-summary Exit $s · ci-gate Exit $g"
+# end: 2026-12-13T22:10:15Z
+# exit: 0

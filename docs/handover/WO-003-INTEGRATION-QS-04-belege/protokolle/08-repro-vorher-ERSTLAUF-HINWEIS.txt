@@ -1,0 +1,9 @@
+Hinweis zur Nachweislücke (QS-04, AP-02):
+Der erste Lauf von 08-repro-vorher (repro.mjs gegen 642ab1a) lieferte für alle Fälle qa-summary/ci-gate Exit 1 ohne
+Ausgabe. Ursache war ein Fehler im Reproduktionsskript selbst: `git ls-tree <ref>:qa/tools` aus dem Unterverzeichnis qa
+lieferte ohne --full-tree keine Dateinamen, die Werkzeuge wurden daher nicht kopiert ("Cannot find module …").
+Nach Korrektur (--full-tree) wurde der Lauf unter derselben Protokoll-ID wiederholt; das Protokoll des Erstlaufs wurde
+dabei überschrieben. Dieser Hinweis ist KEIN Originalprotokoll. Der maßgebliche Lauf ist 08-repro-vorher.log.
+Zusätzlich nicht als Originalprotokolle archiviert: Entwicklungsläufe während der Umsetzung (direkte Aufrufe von
+Selbsttests und repro.mjs mit Ref "ARBEITSBAUM", Ad-hoc-Analysen der Runner-Berichte). Maßgeblich sind ausschließlich
+die nummerierten Protokolle und die Läufe gegen den Commit 12836a1 in einem frischen Klon.

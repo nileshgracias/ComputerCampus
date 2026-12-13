@@ -1,0 +1,78 @@
+# id: 08-repro-vorher
+# start: 2026-12-13T22:17:33Z
+# cwd: /home/claude/qs04
+# cmd: node /home/claude/qs04/repro.mjs 642ab1a59cf8544fdc1a479d8614897d69a7094c /home/claude/wt-int/qa
+# Reproduktion WO-003-INTEGRATION-QS-04 · Werkzeugstand 642ab1a59cf8544fdc1a479d8614897d69a7094c
+
+## RP-01 regulär repeatEach 1, alle bestanden
+qa-summary Exit 0 · ci-gate Exit 0
+  Summary: # QA-Gesamtstatus: ✅ BESTANDEN
+  Gate:    # CI-Gate: ✅ GRÜN
+
+## RP-02 regulär repeatEach 1, regulärer Anwendungsfehler F-01
+qa-summary Exit 1 · ci-gate Exit 0
+  Summary: # QA-Gesamtstatus: ❌ NICHT BESTANDEN ⏎ ## Rote Pflichtprüfungen ⏎ | F | chromium | F-01 Funktion | ROT – failed | Error: Synthetischer Fehler | ⏎ | F | firefox | F-01 Funktion | ROT – failed | Error: Synthetischer Fehler | ⏎ | F | webkit | F-01 Funktion | ROT – failed | Error: Synthetischer Fehler |
+  Gate:    # CI-Gate: ✅ GRÜN
+
+## RP-03 echter Lauf repeatEach 2 im regulären Pflichtlauf (Befund Work)
+qa-summary Exit 1 · ci-gate Exit 0
+  Summary: # QA-Gesamtstatus: ❌ NICHT BESTANDEN ⏎ - Doppeltes Ergebnis für "F-01 Funktion" [chromium]: results-chromium.json:passed, results-chromium.json:passed ⏎ - Doppeltes Ergebnis für "F-02 Ähnlich" [chromium]: results-chromium.json:passed, results-chromium.json:passed ⏎ - Doppeltes Ergebnis für "F-02a Ähnlich" [chromium]: results-chromium.json:passed, results-chromium.json:passed ⏎ - Doppeltes Ergebnis für "B-01 Bekannter Fehler" [chromium]: results-chromium.json:passed, results-chromium.json:passed ⏎ - Doppeltes Ergebnis für "R-01 Anforderung" [chromium]: results-chromium.json:passed, results-chromium.json:passed ⏎ - Doppeltes Ergebnis für "I-01 Info" [chromium]: results-chromium.json:passed, results-chromium.json:passed ⏎ - Doppeltes Ergebnis für "L-01 Repo" [chromium]: results-chromium.json:passed, results-chromium.json:passed
+  Gate:    # CI-Gate: ✅ GRÜN
+
+## RP-04 chromium repeatEach 1,5 (zwei Ausführungen) im regulären Pflichtlauf
+qa-summary Exit 1 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ❌ NICHT BESTANDEN ⏎ - Bericht abgelehnt (3 Strukturfehler): results-chromium.json ⏎ -   results-chromium.json: Projekt chromium: repeatEach ist keine positive Ganzzahl ⏎ -   results-chromium.json: Projekt firefox: repeatEach ist keine positive Ganzzahl ⏎ -   results-chromium.json: Projekt webkit: repeatEach ist keine positive Ganzzahl ⏎ - Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt. ⏎ ## Rote Pflichtprüfungen ⏎ | F | chromium | F-01 Funktion | ROT – nicht ausgeführt |  |
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Browser chromium: Bericht ungültig (3 Befunde, z. B. results-chromium.json: Projekt chromium: repeatEach ist keine positive Ganzzahl)
+
+## RP-05 chromium repeatEach 0 im regulären Pflichtlauf
+qa-summary Exit 1 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ❌ NICHT BESTANDEN ⏎ - Bericht abgelehnt (3 Strukturfehler): results-chromium.json ⏎ -   results-chromium.json: Projekt chromium: repeatEach ist keine positive Ganzzahl ⏎ -   results-chromium.json: Projekt firefox: repeatEach ist keine positive Ganzzahl ⏎ -   results-chromium.json: Projekt webkit: repeatEach ist keine positive Ganzzahl ⏎ - Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt. ⏎ ## Rote Pflichtprüfungen ⏎ | F | chromium | F-01 Funktion | ROT – nicht ausgeführt |  |
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Browser chromium: Bericht ungültig (3 Befunde, z. B. results-chromium.json: Projekt chromium: repeatEach ist keine positive Ganzzahl)
+
+## RP-06 chromium repeatEach 0,5 im regulären Pflichtlauf
+qa-summary Exit 1 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ❌ NICHT BESTANDEN ⏎ - Bericht abgelehnt (3 Strukturfehler): results-chromium.json ⏎ -   results-chromium.json: Projekt chromium: repeatEach ist keine positive Ganzzahl ⏎ -   results-chromium.json: Projekt firefox: repeatEach ist keine positive Ganzzahl ⏎ -   results-chromium.json: Projekt webkit: repeatEach ist keine positive Ganzzahl ⏎ - Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt. ⏎ ## Rote Pflichtprüfungen ⏎ | F | chromium | F-01 Funktion | ROT – nicht ausgeführt |  |
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Browser chromium: Bericht ungültig (3 Befunde, z. B. results-chromium.json: Projekt chromium: repeatEach ist keine positive Ganzzahl)
+
+## RP-07 chromium flaky (retries 1)
+qa-summary Exit 1 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ❌ NICHT BESTANDEN ⏎ - Bericht abgelehnt (4 Strukturfehler): results-chromium.json ⏎ -   results-chromium.json: Projekt chromium: retries=1 (erwartet 0) ⏎ -   results-chromium.json: Projekt firefox: retries=1 (erwartet 0) ⏎ -   results-chromium.json: Projekt webkit: retries=1 (erwartet 0) ⏎ -   results-chromium.json: "F-01 Funktion" tests[0]: 2 Ergebnisse trotz retries=0 (Wiederholungsversuche) ⏎ - Kein Bericht für gefordertes Browserprojekt "chromium" – alle Pflichtprüfungen dort gelten als nicht ausgeführt. ⏎ ## Rote Pflichtprüfungen
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Browser chromium: Bericht ungültig (4 Befunde, z. B. results-chromium.json: Projekt chromium: retries=1 (erwartet 0))
+
+## RP-08 Stabilitätslauf 2, alle bestanden [--stability-repeat-each=2]
+qa-summary Exit 2 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ⛔ AUFRUF- ODER KONFIGURATIONSFEHLER (nicht bestanden) ⏎ - Unbekannte Option --stability-repeat-each=2
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Unzulässiger Metadatei-Name: --stability-repeat-each=2
+
+## RP-09 Stabilitätslauf 2, chromium Wiederholung 1 fehlgeschlagen [--stability-repeat-each=2]
+qa-summary Exit 2 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ⛔ AUFRUF- ODER KONFIGURATIONSFEHLER (nicht bestanden) ⏎ - Unbekannte Option --stability-repeat-each=2
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Unzulässiger Metadatei-Name: --stability-repeat-each=2
+
+## RP-10 Stabilitätslauf 2, chromium Wiederholung 1 übersprungen [--stability-repeat-each=2]
+qa-summary Exit 2 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ⛔ AUFRUF- ODER KONFIGURATIONSFEHLER (nicht bestanden) ⏎ - Unbekannte Option --stability-repeat-each=2
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Unzulässiger Metadatei-Name: --stability-repeat-each=2
+
+## RP-11 Stabilitätslauf 2, chromium dreimal ausgeführt [--stability-repeat-each=2]
+qa-summary Exit 2 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ⛔ AUFRUF- ODER KONFIGURATIONSFEHLER (nicht bestanden) ⏎ - Unbekannte Option --stability-repeat-each=2
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Unzulässiger Metadatei-Name: --stability-repeat-each=2
+
+## RP-12 Stabilitätslauf 2, chromium nur einmal ausgeführt (repeatEach 1) [--stability-repeat-each=2]
+qa-summary Exit 2 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ⛔ AUFRUF- ODER KONFIGURATIONSFEHLER (nicht bestanden) ⏎ - Unbekannte Option --stability-repeat-each=2
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Unzulässiger Metadatei-Name: --stability-repeat-each=2
+
+## RP-13 Stabilitätslauf 2, chromium zusammengeführte Form (cwd = rootDir) [--stability-repeat-each=2]
+qa-summary Exit 2 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ⛔ AUFRUF- ODER KONFIGURATIONSFEHLER (nicht bestanden) ⏎ - Unbekannte Option --stability-repeat-each=2
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Unzulässiger Metadatei-Name: --stability-repeat-each=2
+
+## RP-14 Stabilitätslauf 2, chromium repeatEach 1,5 (zwei Ausführungen, gebrochen) [--stability-repeat-each=2]
+qa-summary Exit 2 · ci-gate Exit 1
+  Summary: # QA-Gesamtstatus: ⛔ AUFRUF- ODER KONFIGURATIONSFEHLER (nicht bestanden) ⏎ - Unbekannte Option --stability-repeat-each=2
+  Gate:    # CI-Gate: ❌ ROT ⏎ - Unzulässiger Metadatei-Name: --stability-repeat-each=2 ⏎ - Browser chromium: Bericht ungültig (3 Befunde, z. B. results-chromium.json: Projekt chromium: repeatEach ist keine positive Ganzzahl)
+
+# end: 2026-12-13T22:17:34Z
+# exit: 0

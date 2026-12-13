@@ -1,0 +1,86 @@
+[
+ {
+  "name": "RP-01 regulär repeatEach 1, alle bestanden",
+  "args": "",
+  "summary": 0,
+  "gate": 0
+ },
+ {
+  "name": "RP-02 regulär repeatEach 1, regulärer Anwendungsfehler F-01",
+  "args": "",
+  "summary": 1,
+  "gate": 0
+ },
+ {
+  "name": "RP-03 echter Lauf repeatEach 2 im regulären Pflichtlauf (Befund Work)",
+  "args": "",
+  "summary": 1,
+  "gate": 1
+ },
+ {
+  "name": "RP-04 chromium repeatEach 1,5 (zwei Ausführungen) im regulären Pflichtlauf",
+  "args": "",
+  "summary": 1,
+  "gate": 1
+ },
+ {
+  "name": "RP-05 chromium repeatEach 0 im regulären Pflichtlauf",
+  "args": "",
+  "summary": 1,
+  "gate": 1
+ },
+ {
+  "name": "RP-06 chromium repeatEach 0,5 im regulären Pflichtlauf",
+  "args": "",
+  "summary": 1,
+  "gate": 1
+ },
+ {
+  "name": "RP-07 chromium flaky (retries 1)",
+  "args": "",
+  "summary": 1,
+  "gate": 1
+ },
+ {
+  "name": "RP-08 Stabilitätslauf 2, alle bestanden",
+  "args": "--stability-repeat-each=2",
+  "summary": 4,
+  "gate": 4
+ },
+ {
+  "name": "RP-09 Stabilitätslauf 2, chromium Wiederholung 1 fehlgeschlagen",
+  "args": "--stability-repeat-each=2",
+  "summary": 1,
+  "gate": 4
+ },
+ {
+  "name": "RP-10 Stabilitätslauf 2, chromium Wiederholung 1 übersprungen",
+  "args": "--stability-repeat-each=2",
+  "summary": 1,
+  "gate": 4
+ },
+ {
+  "name": "RP-11 Stabilitätslauf 2, chromium dreimal ausgeführt",
+  "args": "--stability-repeat-each=2",
+  "summary": 1,
+  "gate": 1
+ },
+ {
+  "name": "RP-12 Stabilitätslauf 2, chromium nur einmal ausgeführt (repeatEach 1)",
+  "args": "--stability-repeat-each=2",
+  "summary": 1,
+  "gate": 1
+ },
+ {
+  "name": "RP-13 Stabilitätslauf 2, chromium zusammengeführte Form (cwd = rootDir)",
+  "args": "--stability-repeat-each=2",
+  "summary": 4,
+  "gate": 4
+ },
+ {
+  "name": "RP-14 Stabilitätslauf 2, chromium repeatEach 1,5 (zwei Ausführungen, gebrochen)",
+  "args": "--stability-repeat-each=2",
+  "summary": 1,
+  "gate": 1
+ }
+]

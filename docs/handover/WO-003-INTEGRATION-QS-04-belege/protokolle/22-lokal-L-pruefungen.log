@@ -1,0 +1,21 @@
+# id: 22-lokal-L-pruefungen
+# start: 2026-12-13T22:41:55Z
+# cwd: /home/claude/wt-int/qa
+# cmd: QA_REPORT_NAME=lokal-l npx playwright test tests/06-repo.spec.mjs --project=chromium --reporter=list 2>&1 | tail -15
+        at /home/claude/wt-int/qa/tests/06-repo.spec.mjs:53:33
+
+    Error Context: test-results/06-repo-L-04-Testdaten-kei-0490b-onnummern-in-Prüfwerkzeugen-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/06-repo-L-04-Testdaten-kei-0490b-onnummern-in-Prüfwerkzeugen-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/06-repo-L-04-Testdaten-kei-0490b-onnummern-in-Prüfwerkzeugen-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/06-repo.spec.mjs:41:1 › L-04 Testdaten: keine E-Mail-Adressen oder Telefonnummern in Prüfwerkzeugen @repo 
+  9 passed (1.3s)
+# end: 2026-12-13T22:41:57Z
+# exit: 0

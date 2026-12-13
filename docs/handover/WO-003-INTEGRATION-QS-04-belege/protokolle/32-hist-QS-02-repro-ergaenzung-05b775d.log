@@ -1,0 +1,42 @@
+# id: 32-hist-QS-02-repro-ergaenzung-05b775d
+# start: 2026-12-13T22:44:19Z
+# cwd: /home/claude/qs04
+# cmd: cd /tmp/k05 && node docs/handover/WO-003-INTEGRATION-QS-02-repro-ergaenzung.mjs /tmp/k05
+Werkzeugstand: /tmp/k05
+=== QS-NP-B03 (Jobbeginn 10:00:00.000, Berichtsbeginn 10:00:30.000, Metadaten 10:05:00.000) ===
+--- B03-R Reproduktionsfall: Dauer 60 min (firefox stats.duration = 3600000 ms)
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser firefox | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser firefox: Bericht ungültig (1 Befunde; Format 0 · Projektregel 0 · Ausführung 1; z. B. results-firefox.json: [Ausführung] suites[0]/specs[0] "F-01 Fiktive Funktion" tests[0]: Ausführung nicht eindeutig identifizierbar (spec.id "a1" passt zu keiner Playwright-Test-ID für Projekt firefox, Titelpfad und Wiederholungsindex))
+- Browser firefox: Ausführungsbefund: suites[0]/specs[0] "F-01 Fiktive Funktion" tests[0]: Ausführung nicht eindeutig identifizierbar (spec.id "a1" passt zu keiner Playwright-Test-ID für Projekt firefox, Titelpfad und Wiederholungsindex)
+--- B03-K Kontrollbericht: Dauer 10 ms (firefox stats.duration = 10 ms)
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser firefox | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser firefox: Bericht ungültig (1 Befunde; Format 0 · Projektregel 0 · Ausführung 1; z. B. results-firefox.json: [Ausführung] suites[0]/specs[0] "F-01 Fiktive Funktion" tests[0]: Ausführung nicht eindeutig identifizierbar (spec.id "a1" passt zu keiner Playwright-Test-ID für Projekt firefox, Titelpfad und Wiederholungsindex))
+- Browser firefox: Ausführungsbefund: suites[0]/specs[0] "F-01 Fiktive Funktion" tests[0]: Ausführung nicht eindeutig identifizierbar (spec.id "a1" passt zu keiner Playwright-Test-ID für Projekt firefox, Titelpfad und Wiederholungsindex)
+--- B03-G1 Grenzwert: Ende = Metadaten + 2000 ms (firefox stats.duration = 272000 ms)
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser firefox | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser firefox: Bericht ungültig (1 Befunde; Format 0 · Projektregel 0 · Ausführung 1; z. B. results-firefox.json: [Ausführung] suites[0]/specs[0] "F-01 Fiktive Funktion" tests[0]: Ausführung nicht eindeutig identifizierbar (spec.id "a1" passt zu keiner Playwright-Test-ID für Projekt firefox, Titelpfad und Wiederholungsindex))
+- Browser firefox: Ausführungsbefund: suites[0]/specs[0] "F-01 Fiktive Funktion" tests[0]: Ausführung nicht eindeutig identifizierbar (spec.id "a1" passt zu keiner Playwright-Test-ID für Projekt firefox, Titelpfad und Wiederholungsindex)
+--- B03-G2 Grenzwert: Ende = Metadaten + 2001 ms (firefox stats.duration = 272001 ms)
+$ node tools/ci-gate.mjs <3 Metadateien> → Exit 1
+# CI-Gate: ❌ ROT
+| Browser firefox | ungültig (Ausführungs-/Nachweisfehler) |
+- Browser firefox: Bericht ungültig (1 Befunde; Format 0 · Projektregel 0 · Ausführung 1; z. B. results-firefox.json: [Ausführung] suites[0]/specs[0] "F-01 Fiktive Funktion" tests[0]: Ausführung nicht eindeutig identifizierbar (spec.id "a1" passt zu keiner Playwright-Test-ID für Projekt firefox, Titelpfad und Wiederholungsindex))
+- Browser firefox: Ausführungsbefund: suites[0]/specs[0] "F-01 Fiktive Funktion" tests[0]: Ausführung nicht eindeutig identifizierbar (spec.id "a1" passt zu keiner Playwright-Test-ID für Projekt firefox, Titelpfad und Wiederholungsindex)
+
+=== QS-NP-B01-T03 mit gebundenem Beleg (isoliert, synthetisch) ===
+kanonischer Datensatzhash: 5e7b8e33d6bb275b3eae314e12dc84a1222d7e7dcc100782dea9ec1317e819af
+Beleg-Auszug: MC-001 Datensatz-SHA-256 5e7b8e33d6bb275b3eae314e12dc84a1222d7e7dcc100782dea9ec1317e819af einzeln geprüft und inhaltlich als gleichwertig bestätigt
+checkChangeRegistry → violations: []
+Kontrolle B01-T01a mit demselben gebundenen Beleg (Nachfolger F-08) → violations: ["MC-001: behauptete Bestätigung nicht belegt: Beleg nennt den kanonischen Datensatzhash 916944440048624d1bfc766b7a3a873d25e1cf569966f41bf76d7561f10b935e nicht (Bestätigung nicht an diesen Datensatz gebunden)"]
+
+=== Zusammenfassung ===
+B03 Reproduktionsfall: Exit 1 (erwartet 1 = rot) · Kontrollbericht: Exit 1 (erwartet 0) · Grenzwert +2000 ms: Exit 1 (erwartet 0) · Grenzwert +2001 ms: Exit 1 (erwartet 1)
+B01-T03 gebunden: angenommen (erwartet: Annahme) · Kontrolle T01a: abgelehnt (erwartet: Ablehnung)
+# end: 2026-12-13T22:44:20Z
+# exit: 0

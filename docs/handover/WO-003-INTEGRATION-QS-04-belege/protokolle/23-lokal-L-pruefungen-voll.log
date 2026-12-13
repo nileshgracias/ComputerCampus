@@ -1,0 +1,60 @@
+# id: 23-lokal-L-pruefungen-voll
+# start: 2026-12-13T22:42:03Z
+# cwd: /home/claude/wt-int/qa
+# cmd: QA_REPORT_NAME=lokal-l npx playwright test tests/06-repo.spec.mjs --project=chromium --reporter=list 2>&1
+
+Running 10 tests using 1 worker
+
+  ✓   1 [chromium] › tests/06-repo.spec.mjs:16:3 › L-01 games/maus: Lizenztext im Spielverzeichnis vorhanden @repo (5ms)
+  ✓   2 [chromium] › tests/06-repo.spec.mjs:21:3 › L-02 games/maus: in ATTRIBUTION.md mit Status zugeordnet @repo (2ms)
+  ✓   3 [chromium] › tests/06-repo.spec.mjs:16:3 › L-01 games/tastatur: Lizenztext im Spielverzeichnis vorhanden @repo (1ms)
+  ✓   4 [chromium] › tests/06-repo.spec.mjs:21:3 › L-02 games/tastatur: in ATTRIBUTION.md mit Status zugeordnet @repo (1ms)
+  ✓   5 [chromium] › tests/06-repo.spec.mjs:16:3 › L-01 games/tipp-rennen: Lizenztext im Spielverzeichnis vorhanden @repo (1ms)
+  ✓   6 [chromium] › tests/06-repo.spec.mjs:21:3 › L-02 games/tipp-rennen: in ATTRIBUTION.md mit Status zugeordnet @repo (1ms)
+  ✓   7 [chromium] › tests/06-repo.spec.mjs:16:3 › L-01 games/touchpad: Lizenztext im Spielverzeichnis vorhanden @repo (1ms)
+  ✓   8 [chromium] › tests/06-repo.spec.mjs:21:3 › L-02 games/touchpad: in ATTRIBUTION.md mit Status zugeordnet @repo (0ms)
+  ✓   9 [chromium] › tests/06-repo.spec.mjs:28:1 › L-03 Secret-Scan (secretlint, empfohlene Regeln) ohne Treffer @repo (651ms)
+  ✘  10 [chromium] › tests/06-repo.spec.mjs:41:1 › L-04 Testdaten: keine E-Mail-Adressen oder Telefonnummern in Prüfwerkzeugen @repo (14ms)
+
+
+  1) [chromium] › tests/06-repo.spec.mjs:41:1 › L-04 Testdaten: keine E-Mail-Adressen oder Telefonnummern in Prüfwerkzeugen @repo 
+
+    Error: qa/tools/fixtures/runner/berichte/generate.log: 0429999999999
+    qa/tools/fixtures/runner/berichte/generate.log: 01500000000004
+    qa/tools/fixtures/runner/generate.mjs: 0010000000002
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "qa/tools/fixtures/runner/berichte/generate.log: 0429999999999",
+    +   "qa/tools/fixtures/runner/berichte/generate.log: 01500000000004",
+    +   "qa/tools/fixtures/runner/generate.mjs: 0010000000002",
+    + ]
+
+      51 |     for (const m of t.matchAll(/\+49[\d\s/-]{6,}|\b0\d{3,4}[\s/-]?\d{5,}\b/g)) hits.push(`${path.relative(ROOT, f)}: ${m[0]}`);
+      52 |   }
+    > 53 |   expect(hits, hits.join('\n')).toEqual([]);
+         |                                 ^
+      54 | });
+      55 |
+        at /home/claude/wt-int/qa/tests/06-repo.spec.mjs:53:33
+
+    Error Context: test-results/06-repo-L-04-Testdaten-kei-0490b-onnummern-in-Prüfwerkzeugen-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/06-repo-L-04-Testdaten-kei-0490b-onnummern-in-Prüfwerkzeugen-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/06-repo-L-04-Testdaten-kei-0490b-onnummern-in-Prüfwerkzeugen-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/06-repo.spec.mjs:41:1 › L-04 Testdaten: keine E-Mail-Adressen oder Telefonnummern in Prüfwerkzeugen @repo 
+  9 passed (1.2s)
+# end: 2026-12-13T22:42:05Z
+# exit: 1

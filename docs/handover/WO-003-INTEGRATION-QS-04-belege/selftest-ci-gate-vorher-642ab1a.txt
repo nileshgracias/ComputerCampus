@@ -1,0 +1,75 @@
+# id: 06-basis-selftest-ci-gate
+# start: 2026-12-13T22:10:48Z
+# cwd: /home/claude/wt-int/qa
+# cmd: node tools/selftest-ci-gate.mjs
+[PASS]  1 Alle Jobs erfolgreich, Metadaten gültig (Testfehler ausgewertet durch qa-summary): Exit 0 (erwartet 0) · Meldung ✓
+[PASS]  2 Browser-Job fehlgeschlagen: Exit 1 (erwartet 1) · Meldung ✓
+[PASS]  3 Browser-Job abgebrochen: Exit 1 (erwartet 1) · Meldung ✓
+[PASS]  4 Browser-Job übersprungen: Exit 1 (erwartet 1) · Meldung ✓
+[PASS]  5 Browser-Job fehlt in needs: Exit 1 (erwartet 1) · Meldung ✓
+[PASS]  6 Selbsttest-Job fehlgeschlagen: Exit 1 (erwartet 1) · Meldung ✓
+[PASS]  7 Laufmetadaten für webkit fehlen (nur Berichte vorhanden): Exit 1 (erwartet 1) · Meldung ✓
+[PASS]  8 Bericht aus anderem Commit: Exit 1 (erwartet 1) · Meldung ✓
+[PASS]  9 Bericht aus anderem Workflow-Lauf: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 10 Bericht aus anderem Versuch: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 11 Metadaten mit falschem Projekt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 12 Doppelte Metadaten für chromium: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 13 Metadaten beschädigt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 14 Bericht fehlt trotz Metadaten: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 15 Bericht nachträglich verändert (Prüfsumme): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 16 Playwright-Exitcode fehlt (Testschritt nicht gelaufen): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 17 Metadaten für unzulässiges Projekt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 18 INT-004 Positiv: alle Tests erwartungsgemäß, Exit 0: Exit 0 (erwartet 0) · Meldung ✓
+[PASS] 19 INT-004 Positiv: reguläre Testfehler in einem Browser bleiben auswertbar: Exit 0 (erwartet 0) · Meldung ✓
+[PASS] 20 INT-004 N1 Unerwarteter Exitcode 2 trotz vollständig aussehendem Bericht: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 21 INT-004 N1b Exitcode 3 trotz Bericht: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 22 INT-004 N2 Prozessabbruch (Exit 137/SIGKILL) trotz Berichtsdatei: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 23 INT-004 N2b Abbruch durch Signal ohne Exitcode: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 24 INT-004 N2c Prozessabschluss nicht belegt: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 25 INT-004 N3 Exit 0, aber Bericht mit Testfehlern: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 26 INT-004 N3b Exit 1, aber Bericht vollständig bestanden: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 27 INT-004 N3c Exit 0, aber globaler Fehler im Bericht: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 28 INT-004 N4 Fehlgeschlagener Browser-Job trotz vollständiger Berichte: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 29 INT-004 N5 Metadaten mit altem Schema v1: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 30 INT-004 N5b Zeitstempel fehlen: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 31 INT-004 N5c Widersprüchliche Zeitstempel: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 32 INT-004 N5d Bericht außerhalb des Job-Zeitfensters (aus anderem Lauf): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 33 INT-004 N5e Bericht enthält Ergebnisse anderer Projekte: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 34 INT-004 N5f Bericht formal ungültig (passende Prüfsumme): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 35 INT-004 N5g Bericht beschädigt (passende Prüfsumme): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 36 INT-004 N6 Fehlender Browserbericht und Metadaten: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 37 INT-004 Metadaten sind ein Array (kontrolliert, kein Absturz): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 38 B03 Kontrollbericht gültig (Beginn 30 s nach Jobbeginn, Ende vor Metadaten) → grün: Exit 0 (erwartet 0) · Meldung ✓
+[PASS] 39 B03 Reproduktion: Dauer 60 min, Metadaten nach 5 min → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 40 B03 Grenzwert: Berichtsende genau Metadaten + 2000 ms → grün: Exit 0 (erwartet 0)
+[PASS] 41 B03 Grenzwert: Berichtsende Metadaten + 2001 ms → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 42 B03 Grenzwert: Berichtsbeginn genau 2000 ms vor Jobbeginn → grün: Exit 0 (erwartet 0)
+[PASS] 43 B03 Grenzwert: Berichtsbeginn 2001 ms vor Jobbeginn → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 44 B03 Berichtsbeginn nach dem Schreiben der Metadaten → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 45 B03 Ungültige Dauer: negativ → rot (Bericht ungültig): Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 46 B03 Ungültige Dauer: nicht endlich (JSON null) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 47 B03 Ungültige Dauer: Text → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 48 B03 Ergebnis endet nach den Metadaten (Ergebnisdauer 60 min) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 49 B03 Ergebnis beginnt vor dem Jobbeginn → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 50 B03 Ergebnis endet nach dem Berichtsende (Start-/Endzeitwiderspruch) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 51 B03 Metadaten-Zeitstempel ohne Zeitzone → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 52 B03 Berichtsbeginn ohne Zeitzone → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 53 B03 Toleranz nicht durch den Bericht erweiterbar (Angabe im Bericht wird ignoriert) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 54 B02 stdout enthält null (Prüfsumme passt) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 55 B02 Ungültiger Anhang (Prüfsumme passt) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 56 B02 Ungültige errorLocation (Prüfsumme passt) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 57 B02-NK05 config.projects[].id fehlt (Prüfsumme passt, alle Tests bestanden) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 58 B02-NK05 config.projects[].outputDir fehlt (Prüfsumme passt, alle Tests bestanden) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 59 B02-NK05 config.projects[].repeatEach fehlt (Prüfsumme passt, alle Tests bestanden) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 60 B02-NK05 config.projects[].metadata fehlt (Prüfsumme passt, alle Tests bestanden) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 61 B02-NK05 config.projects[].testDir fehlt (Prüfsumme passt, alle Tests bestanden) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 62 B02-NK05 config.projects[].testIgnore fehlt (Prüfsumme passt, alle Tests bestanden) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 63 B02-NK05 config.projects[].testMatch fehlt (Prüfsumme passt, alle Tests bestanden) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 64 B02-NK05 config.projects[].timeout fehlt (Prüfsumme passt, alle Tests bestanden) → rot: Exit 1 (erwartet 1) · Meldung ✓
+[PASS] 65 B02-NK05 Positive Kontrolle: vollständige Berichte, alle Tests bestanden → grün: Exit 0 (erwartet 0) · Meldung ✓
+[PASS] 66 NEEDS_JSON fehlt: Exit 2 (erwartet 2) · Meldung ✓
+[PASS] 67 NEEDS_JSON beschädigt: Exit 2 (erwartet 2) · Meldung ✓
+[PASS] 68 EXPECTED_SHA fehlt: Exit 2 (erwartet 2) · Meldung ✓
+SELBSTTEST CI-GATE BESTANDEN (68 Fälle)
+# end: 2026-12-13T22:10:50Z
+# exit: 0
