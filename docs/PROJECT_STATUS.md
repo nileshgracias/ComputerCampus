@@ -5,6 +5,8 @@ Phase M-00; AK-01/02 fachlich abgeschlossen (2/20), AK-03 in Konzeption. WO-003-
 
 AK-03: D-053, CE-001–058 fachlich freigegeben (docs/concepts/CAMPUS-EDITOR.md); Architekturberatung vorbereitet, keine Implementierung. Projektkoordination Claude als zukünftige Entwicklungsstrategie vorgemerkt, nicht aktiviert. D-056: AR-01 Variante C und GK-01–12 fachlich freigegeben; frei positionierbare dreidimensionale Geländekörper im gemeinsamen Datenmodell vorsehen. Technische Machbarkeit, Leistungsgrenzen und konkrete Phasenzuordnung offen; keine technische Freigabe für den Editor.  D-057: AR-02 und GT-01–16 fachlich freigegeben. Ergebnisoffener Vergleich A (PixiJS/three.js), B (PixiJS/Babylon.js), C (gemeinsame 3D-Technologie three.js oder Babylon.js) durch Messprototypen; endgültige Technologieentscheidung gesondert nach Messung. Performance-Grenzwerte in AR-08. Keine technische Arbeitsfreigabe für Messprototypen oder Editor. AR-03–08 offen.
 
+D-058 ergänzt D-050 verbindlich um AP-R09–12. Die bereits erteilte Arbeitsfreigabe für QS-04 bleibt gültig; laufenden Auftrag unverändert fortsetzen, redundante zweite Startnachricht nicht versenden. Keine neue technische Freigabe, kein Neustart, keine Änderung der bisherigen Freigabegrenzen.
+
 ## Historische Statusmeldungen (nicht als aktueller Stand interpretieren)
 Phase: M-00 / Anforderungsdefinition und Vorbereitung Stabilisierung.
 Ausgangscommit: dec3fbaf211bc92749d2b4ad0c30edc3346861af. Vier Lernspiele; Maus und Touchpad angepasst, Tastatur und Tipp-Rennen nicht vollständig integriert. Kein Backend im Ausgangsstand.
