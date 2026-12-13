@@ -190,3 +190,11 @@ Nilesh bestätigt Variante C und alle zwölf Anforderungen GK-01–12 gemäß do
 
 ## D-057 – Fachliche Freigabe AR-02
 Nilesh bestätigt GT-01–16 und den ergebnisoffenen Technologievergleich gemäß docs/concepts/CAMPUS-EDITOR.md. D-057: AR-02 und GT-01–16 fachlich freigegeben. Ergebnisoffener Vergleich A (PixiJS/three.js), B (PixiJS/Babylon.js), C (gemeinsame 3D-Technologie three.js oder Babylon.js) durch Messprototypen; endgültige Technologieentscheidung gesondert nach Messung. Performance-Grenzwerte in AR-08. Keine technische Arbeitsfreigabe für Messprototypen oder Editor. AR-03–08 offen. D-055/D-056 und bisherige Freigabegrenzen bleiben erhalten.
+
+## D-058 – Vermeidung redundanter Arbeitsaufträge
+D-058 ergänzt D-050 verbindlich um AP-R09–12. Die bereits erteilte Arbeitsfreigabe für QS-04 bleibt gültig; laufenden Auftrag unverändert fortsetzen, redundante zweite Startnachricht nicht versenden. Keine neue technische Freigabe, kein Neustart, keine Änderung der bisherigen Freigabegrenzen.
+
+- AP-R09: Vor der Formulierung eines neuen Arbeitsauftrags prüfen, ob dieser bereits erteilt wurde oder sich in Bearbeitung befindet.
+- AP-R10: Nachträgliche Dokumentationen bereits erteilter Freigaben lösen keinen erneuten Arbeitsauftrag aus.
+- AP-R11: Ergänzungen zu laufenden Arbeitsaufträgen ausschließlich als eindeutig gekennzeichnete Änderungs- oder Informationsmitteilungen formulieren.
+- AP-R12: Einen laufenden Arbeitsauftrag nur nach ausdrücklicher Entscheidung unterbrechen oder neu starten.
