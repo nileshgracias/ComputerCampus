@@ -198,3 +198,6 @@ D-058 ergänzt D-050 verbindlich um AP-R09–12. Die bereits erteilte Arbeitsfre
 - AP-R10: Nachträgliche Dokumentationen bereits erteilter Freigaben lösen keinen erneuten Arbeitsauftrag aus.
 - AP-R11: Ergänzungen zu laufenden Arbeitsaufträgen ausschließlich als eindeutig gekennzeichnete Änderungs- oder Informationsmitteilungen formulieren.
 - AP-R12: Einen laufenden Arbeitsauftrag nur nach ausdrücklicher Entscheidung unterbrechen oder neu starten.
+
+## D-059 – Fachliche Freigabe AR-03
+Nilesh bestätigt Variante C und RS-01–18 gemäß docs/concepts/CAMPUS-EDITOR.md. D-059: AR-03 Variante C und RS-01–18 fachlich freigegeben. ComputerCampus bleibt zentrale Projektsteuerung; separates ComputerCampus-Editor-Repository vorgesehen, Core nur bei nachgewiesenem Bedarf und gesonderter Freigabe. Paketverwaltung, Sichtbarkeit, große Grafikdateien und endgültige Modulstruktur offen. Keine Repository-Erstellung, Implementierung oder neue technische Arbeitsfreigabe. AR-04–08 offen; vor AR-04 projektbegleitende Kosten- und Leistungsrechnung konzipieren und einführen. Laufender QS-04-Auftrag unverändert (D-058).
